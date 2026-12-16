@@ -300,9 +300,9 @@
   "footer": {
     "links": [
       { "label": "Deccan Herald home", "href": "https://www.deccanherald.com/" },
-      { "label": "About us", "href": "https://www.deccanherald.com/about-us", "verify": true },
-      { "label": "Privacy policy", "href": "https://www.deccanherald.com/privacy-policy", "verify": true },
-      { "label": "Terms of use", "href": "https://www.deccanherald.com/terms-of-use", "verify": true },
+      { "label": "About us", "href": "https://printersmysore.com/" },
+      { "label": "Privacy policy", "href": "https://www.deccanherald.com/privacy-policy" },
+      { "label": "Terms and conditions", "href": "https://www.deccanherald.com/terms" },
       { "label": "Prajavani", "href": "https://www.prajavani.net/" }
     ],
     "copyright": "The Printers (Mysore) Private Limited. All rights reserved."

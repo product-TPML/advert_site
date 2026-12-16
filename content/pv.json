@@ -301,9 +301,9 @@
   "footer": {
     "links": [
       { "label": "ಪ್ರಜಾವಾಣಿ ಮುಖಪುಟ", "href": "https://www.prajavani.net/" },
-      { "label": "ನಮ್ಮ ಬಗ್ಗೆ", "href": "https://www.prajavani.net/about-us", "verify": true },
-      { "label": "ಗೌಪ್ಯತಾ ನೀತಿ", "href": "https://www.prajavani.net/privacy-policy", "verify": true },
-      { "label": "ಬಳಕೆಯ ನಿಯಮಗಳು", "href": "https://www.prajavani.net/terms-of-use", "verify": true },
+      { "label": "ನಮ್ಮ ಬಗ್ಗೆ", "href": "https://printersmysore.com/" },
+      { "label": "ಗೌಪ್ಯತಾ ನೀತಿ", "href": "https://www.prajavani.net/privacy-policy" },
+      { "label": "ನಿಯಮ ಮತ್ತು ಷರತ್ತುಗಳು", "href": "https://www.prajavani.net/terms" },
       { "label": "ಡೆಕ್ಕನ್ ಹೆರಾಲ್ಡ್", "href": "https://www.deccanherald.com/" }
     ],
     "copyright": "ದಿ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್. ಸರ್ವ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ."
