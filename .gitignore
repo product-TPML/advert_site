@@ -1,0 +1,5 @@
+# Test build for GitHub Pages (made by `node build.mjs --preview`, built again in CI)
+preview/
+node_modules/
+.DS_Store
+Thumbs.db

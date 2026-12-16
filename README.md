@@ -1,0 +1,207 @@
+# "Advertise with us" pages: Deccan Herald and Prajavani
+
+Two SEO-first static pages for **digital advertisers**, built from one shared template:
+
+| Brand | Language | Live URL (planned) | Build output |
+|---|---|---|---|
+| Deccan Herald | English (`en-IN`) | `https://www.deccanherald.com/advertise-with-us` | `dist/deccanherald/advertise-with-us.html` |
+| Prajavani | Kannada (`kn`) | `https://www.prajavani.net/advertise-with-us` | `dist/prajavani/advertise-with-us.html` |
+
+Each output file is a **complete, self-contained HTML document**: CSS, JS and JSON-LD are inlined, so it can be pasted into the CMS as a standalone static page. The only external requests are Google Fonts and, once you add them, photos and logos.
+
+The competitive research behind the design is in [`docs/competitive-analysis.md`](docs/competitive-analysis.md).
+
+---
+
+## Quick start
+
+Requires Node 18+ and nothing else (no npm install).
+
+```bash
+node build.mjs            # build both pages, run SEO checks, list placeholders still to fill
+node serve.mjs            # preview at http://localhost:4173/prototype/
+node build.mjs --strict   # before go-live: fails if any placeholder remains
+node build.mjs --preview  # test copy in preview/: noindex, root opens the prototype
+```
+
+The **prototype** (`dist/prototype/index.html`) is a review shell with:
+- a **Deccan Herald | ಪ್ರಜಾವಾಣಿ** toggle,
+- **Desktop / Tablet / Mobile** viewport buttons.
+
+It is `noindex` and is **not** deployed. Only the two `advertise-with-us.html` files go to the CMS.
+
+### Test link on GitHub Pages
+
+Every push to `main` runs `.github/workflows/pages.yml`. It builds with `--preview` and publishes `preview/` to GitHub Pages:
+
+| URL | Opens |
+|---|---|
+| `https://<account>.github.io/<repo>/` | redirects to the prototype |
+| `…/prototype/` | the DH / ಪ್ರಜಾವಾಣಿ toggle (add `#pv` to open Prajavani first) |
+| `…/deccanherald/advertise-with-us` | the DH page on its own |
+| `…/prajavani/advertise-with-us` | the PV page on its own |
+
+The preview copy differs from `dist/` in one way: every page says `noindex, nofollow`, so the github.io copy, with its placeholder contacts, stays out of Google. The `dist/` files you paste into the CMS keep `index, follow`.
+
+**One-time setup:** in the repo, go to *Settings → Pages → Build and deployment → Source* and choose **GitHub Actions**. Then re-run the workflow from the *Actions* tab, or push again.
+
+**Keep in mind:**
+- A Pages site is public, even when the repo is private.
+- Turn it off (*Settings → Pages → Unpublish*) once testing is done.
+
+---
+
+## Page journey
+
+The page is deliberately short. It leads advertisers to **Get in touch** in about 3½ desktop screens (≈2,900–3,300px), down from about 10½ in the first version.
+
+| Step | Section | What's in it |
+|---|---|---|
+| **Hook** | Hero | H1, value line, *Get in touch* and *Media kit* buttons. On the right, a **quick-contact card** (lead contact, Email / Call / Send a brief). Below, a 4-number stat strip. |
+| **Proof** | `#why` | One band, three columns: legacy milestones · audience (geography + device) · platforms with reach. Then persona chips. |
+| | `#work` | One featured case study, plus a 3×2 client-logo grid. |
+| **Offers** | `#solutions` | Two solution cards (3 bullets each; targeting as one line), plus the **"Explore ad formats" drawer**. The interactive gallery and full spec table are collapsed by default but still in the HTML. |
+| **Contact** | `#contact` | A 4-step "what happens next" strip, 3 contact cards, and the brief form (name, company, interest, optional budget, message). |
+| Supporting | `#faq`, sister band, footer | The FAQ sits after Contact, for search and for objection handling. |
+
+**On mobile:**
+- The header shows the logo and *Get in touch* only.
+- The quick-contact card is replaced by a **sticky Call · Email · Send a brief bar**, which hides while Contact is on screen.
+- Persona chips and format chips scroll sideways.
+- Opening the formats drawer on a phone starts on the Mobile view.
+
+## How it's organised
+
+```
+content/dh.json      ← all Deccan Herald copy, numbers, contacts, colours, SEO fields
+content/pv.json      ← all Prajavani copy (Kannada), numbers, contacts, colours, SEO fields
+src/template.mjs     ← shared semantic HTML + JSON-LD (edit only for structural changes)
+src/styles.css       ← shared styles; brand colours/fonts come from the content files
+src/script.js        ← progressive enhancement only (count-up, nav highlight, email builder)
+src/icons.mjs        ← inline SVG icons
+build.mjs            ← renders, validates, writes dist/ (or preview/ with --preview)
+.github/workflows/   ← publishes the preview build to GitHub Pages
+serve.mjs            ← local preview server
+docs/                ← competitive analysis
+```
+
+**Day-to-day edits only touch `content/*.json`.** Change a number, name or line of copy, run `node build.mjs`, and upload the new HTML.
+
+### Placeholders
+
+Anything still to be supplied is written in the content files as:
+
+```
+{{ph:key|visible placeholder text}}
+```
+
+On the page it shows with a **yellow dashed highlight**, so it can't be missed in review. `node build.mjs` lists every remaining key. Replace the whole token with the real value, for example:
+
+```diff
+- "value": "{{ph:stat-users|XX}}", "unit": "M+",
++ "value": "21", "unit": "M+",
+- "source": "Source: {{ph:stat-users-src|GA4, Month YYYY}}"
++ "source": "Source: Google Analytics 4, November 2026"
+```
+
+Plain numbers in hero stats (like `"21"`) animate with a count-up. The final number is always in the HTML for search engines and no-JS readers.
+
+The build also flags:
+- `example.com` emails and `00000` phone numbers,
+- placeholder photos and the logo,
+- footer links marked `"verify": true`,
+- the media-kit link while it still points to `#contact`.
+
+Other fields to update in `content/*.json`:
+- **Contacts:** `contact.people[]` takes `name`, `role`, `area`, `email`, `phone` and `photo` (an image URL, ideally square, ≥176×176). **The first person is the hero's quick-contact card**, and their phone number is used by the mobile "Call" button. Set `contact.enquiry.to` to the shared ad-sales inbox; the mobile "Email" button uses it.
+- **Reply promise:** `hero.quick.note`, e.g. "We reply within one working day". Only keep it if sales can honour it.
+- **Audience bars:** in `why.audience.blocks[].rows[]`, set `"value"` to the real percentage and set `"ph": false`. Update `why.audience.source`.
+- **Platform reach:** `why.platforms.items[].metric`.
+- **Case study:** `work.cases[0]` is the single featured case. Extra cases in the list are ignored by design.
+- **Logo:** `brand.logoImg` is the header and footer logo (currently the official Quintype-hosted SVGs). `logoWidth` and `logoHeight` are its native proportions, used to reserve space. `brand.logoUrl` is the logo used in structured data.
+- **Brand colours:** `brand.colors`. These are the official website colours: **DH #0091AC** and **PV #B82831**.
+  - `brand` is the exact brand colour. It's used for icons, bars, borders, large stat numbers, accents and the browser `theme-color`.
+  - `brandSolid` is used wherever small white text sits on the colour (buttons, the solution card, the sister band, selected chips) and for small brand-coloured text and links.
+    - **DH:** `brandSolid` is #007D94, a slightly deeper shade of the same teal. #0091AC gives only 3.72:1 against white, and WCAG AA needs 4.5:1 for normal-size text.
+    - **PV:** `brandSolid` is #B82831 itself, which already passes (6.2:1).
+  - `brandStrong` (the dark legacy card), `brandTint` (light backgrounds) and `barTrack` are derived from the brand colour.
+  - If you change `brand`, keep white-on-`brandSolid` at 4.5:1 or above.
+- **Social profiles:** `brand.sameAs` takes official profile URLs for the Organization schema.
+- **Media kit:** `hero.mediaKitHref` takes a PDF URL. Or remove the button in `src/template.mjs` if there is no kit.
+
+---
+
+## SEO architecture (what's built in)
+
+- **URL:** `/advertise-with-us` on each main domain. A main-domain path, not a subdomain, so it inherits domain authority.
+- **Head:**
+  - unique `<title>` (DH ≤ 60 chars),
+  - meta description,
+  - absolute canonical, `robots: index, follow`,
+  - Open Graph and Twitter cards, `theme-color`,
+  - `lang` set per brand.
+- **Structured data:** one JSON-LD `@graph` containing:
+  - `NewsMediaOrganization`: founding date, founder, parent organisation The Printers (Mysore) Pvt Ltd, and an `advertising sales` ContactPoint,
+  - `WebPage`, `BreadcrumbList` and `FAQPage`. The build checks that the FAQ schema matches the visible FAQ.
+- **Content:** all copy is server-rendered in the HTML, with no client-side rendering. The page is fully usable with JavaScript off. The format gallery runs on CSS only; the enquiry form falls back to a plain `mailto:` link.
+- **Semantics and accessibility:**
+  - one H1 and a logical H2/H3 order,
+  - landmarks, breadcrumb, skip link, labelled form fields,
+  - keyboard-operable gallery (native radio buttons),
+  - visible focus states, WCAG AA text contrast,
+  - `prefers-reduced-motion` respected.
+- **Performance:**
+  - one HTML request plus fonts,
+  - no hero image, so the H1 is the LCP element,
+  - images carry `width`/`height` and lazy loading,
+  - fonts use `font-display: swap`,
+  - the Prajavani page loads only Kannada Noto fonts.
+- **Analytics hooks:** every CTA, email and phone link carries `data-track`. If GTM/GA4's `dataLayer` exists, clicks push an `advertise_page_click` event with `click_name`.
+
+### Build checks (`node build.mjs`)
+
+The build checks:
+- exactly one H1,
+- title and description length,
+- canonical matches the planned URL,
+- `og:*` tags are present,
+- every `<img>` has `alt`, `width` and `height`,
+- JSON-LD parses and contains all four types,
+- FAQ schema count equals the visible FAQ count,
+- no duplicate ids, no broken in-page anchors, every `<label for>` points at a real control,
+- no heading-level jumps,
+- no unrendered `{{tokens}}`.
+
+---
+
+## Go-live checklist
+
+1. [ ] Fill every placeholder. `node build.mjs --strict` must pass.
+2. [ ] The Prajavani editorial desk reviews all Kannada copy.
+3. [ ] Brand team confirms colours, logo and share image (1200×630).
+4. [ ] Ad-ops confirms the format list and specs. Sales confirms lead times, minimum budget and budget brackets.
+5. [ ] Create the static pages in the CMS at `/advertise-with-us` on both domains, and paste the matching `dist/…/advertise-with-us.html`.
+   If the CMS adds its own `<title>`, meta or canonical tags, make sure they don't duplicate the page's. Either fill the CMS SEO fields with the same values or switch them off for this page.
+6. [ ] Add **"Advertise with us"** to the global footer of both sites (internal links are the strongest ranking signal for a new page).
+7. [ ] Add both URLs to the XML sitemaps. Request indexing in Google Search Console.
+8. [ ] Validate in the [Rich Results Test](https://search.google.com/test/rich-results) and the [Schema Markup Validator](https://validator.schema.org/).
+9. [ ] Run Lighthouse on mobile. Targets: SEO 100, Accessibility ≥ 95, Performance ≥ 90.
+10. [ ] Check the GA4/GTM `advertise_page_click` event fires, and set "enquiry-submit", "contact-email" and "contact-phone" as conversions.
+11. [ ] Optional: 301-redirect any older advertise or contact-ads URLs to the new page.
+12. [ ] Optional: point printersmysore.com "Partner with us" to these pages.
+
+## Notes and decisions
+
+- **Compact journey (Hook → Proof → Offers → Contact), agreed with the product team.** Removed on purpose:
+  - the 6-card timeline and pull quote (now 3 milestones),
+  - age and gender bars,
+  - targeting and process as standalone sections (folded into Solutions and Contact),
+  - case studies 2–3,
+  - the second logo row,
+  - the per-section "Talk to our team" links,
+  - the objective and timeline form fields. Budget is kept as optional.
+
+- **Prajavani is Kannada only, by decision.** The one exception is the `<title>`, which keeps "Prajavani" in Latin script so the page matches English-script searches like "advertise in Prajavani". Remove it if you want the title in Kannada only.
+- **No `hreflang` between the pages.** They are two different brands, not translations of one page, so they cross-link with a normal link (the sister-brand band) instead.
+- Google currently shows FAQ rich results only for a small set of sites. The FAQPage markup is still valid and helps search and AI answer engines understand the page.
+- **Historical facts:** DH launched on 17 June 1948, founded by K. N. Guruswamy. Prajavani launched later in 1948 (sources disagree on the month). Sudha launched in 1965 and Mayura in 1968. Please verify these with the archives before publishing.

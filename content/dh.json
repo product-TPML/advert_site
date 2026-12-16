@@ -1,0 +1,310 @@
+{
+  "brand": {
+    "key": "dh",
+    "outDir": "deccanherald",
+    "name": "Deccan Herald",
+    "shortName": "DH",
+    "logoText": "Deccan Herald",
+    "logoImg": "https://images.assettype.com/deccanherald/2025-08-20/h9a4ohs5/DH-Logo",
+    "logoWidth": 66,
+    "logoHeight": 58,
+    "siteUrl": "https://www.deccanherald.com",
+    "pageUrl": "https://www.deccanherald.com/advertise-with-us",
+    "lang": "en-IN",
+    "ogLocale": "en_IN",
+    "foundingDate": "1948-06-17",
+    "foundingYear": 1948,
+    "founder": "K. N. Guruswamy",
+    "logoUrl": "https://images.assettype.com/deccanherald/2025-08-20/h9a4ohs5/DH-Logo",
+    "favicon": "https://www.deccanherald.com/favicon.ico",
+    "twitter": "@DeccanHerald",
+    "sameAs": [],
+    "availableLanguage": ["English"],
+    "colors": {
+      "brand": "#0091AC",
+      "brandSolid": "#007D94",
+      "brandStrong": "#0A3C49",
+      "brandTint": "#E0F2F6",
+      "accent": "#B8400E",
+      "bar": "#0091AC",
+      "barTrack": "#D2ECF2"
+    },
+    "fonts": {
+      "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap",
+      "display": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "body": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    }
+  },
+
+  "seo": {
+    "title": "Advertise with Deccan Herald | Digital Ads in Karnataka",
+    "ogTitle": "Advertise with Deccan Herald – reach Karnataka's English news readers",
+    "description": "Reach engaged English news readers across Bengaluru and Karnataka. Display, high-impact and branded content ads on Deccan Herald, trusted since 1948.",
+    "ogImage": "https://www.example.com/deccanherald-advertise-og-1200x630.jpg",
+    "ogImageAlt": "Advertise with Deccan Herald – digital advertising solutions"
+  },
+
+  "ui": {
+    "skip": "Skip to content",
+    "home": "Home",
+    "navLabel": "On this page",
+    "getInTouch": "Get in touch",
+    "breadcrumbLabel": "Breadcrumb",
+    "breadcrumbPage": "Advertise with us",
+    "mediaKit": "Download media kit",
+    "email": "Email",
+    "emailUs": "Email us",
+    "phone": "Phone",
+    "call": "Call",
+    "sendBrief": "Send a brief",
+    "optional": "(optional)",
+    "photoOf": "Photo of {name}",
+    "choose": "Select…"
+  },
+
+  "nav": [
+    { "id": "why", "label": "Why DH" },
+    { "id": "work", "label": "Our work" },
+    { "id": "solutions", "label": "Solutions" },
+    { "id": "contact", "label": "Contact" },
+    { "id": "faq", "label": "FAQ" }
+  ],
+
+  "hero": {
+    "eyebrow": "Advertise with us · Digital",
+    "h1": "Advertise with Deccan Herald",
+    "lede": "Put your brand in front of an engaged, English-reading audience in Bengaluru and across Karnataka: professionals, decision-makers and families who have trusted Deccan Herald since 1948.",
+    "mediaKitHref": "#contact",
+    "quick": {
+      "label": "Talk to us directly",
+      "briefHint": "2-minute form, opens your email",
+      "note": "{{ph:reply-time|We reply within one working day.}}"
+    },
+    "stats": [
+      { "value": "{{ph:stat-users|XX}}", "unit": "M+", "label": "Monthly unique users", "source": "Source: {{ph:stat-users-src|GA4, Month YYYY}}" },
+      { "value": "{{ph:stat-pageviews|XX}}", "unit": "M+", "label": "Monthly page views", "source": "Source: {{ph:stat-pageviews-src|GA4, Month YYYY}}" },
+      { "value": "{{ph:stat-social|XX}}", "unit": "M+", "label": "Social followers", "source": "Source: {{ph:stat-social-src|Platform insights, Month YYYY}}" },
+      { "value": "{{years}}", "unit": "", "label": "Years of trusted journalism", "source": "First edition: 17 June 1948" }
+    ]
+  },
+
+  "why": {
+    "eyebrow": "Why Deccan Herald",
+    "title": "Seven decades of trust, on every screen",
+    "intro": "Your message appears next to journalism Karnataka has believed in since 1948, reaching readers wherever they are.",
+    "legacy": {
+      "title": "A Karnataka institution",
+      "items": [
+        { "year": "1948", "text": "First edition rolls off the press in Bengaluru, founded by K. N. Guruswamy" },
+        { "year": "1948", "text": "Sister daily Prajavani launches, making us the state's first bilingual publisher" },
+        { "year": "2023", "text": "Website and apps rebuilt on a modern digital platform" }
+      ],
+      "quote": "People remember brands by the company they keep."
+    },
+    "audience": {
+      "title": "Who you'll reach",
+      "source": "Source: {{ph:aud-src|GA4, Month YYYY. Illustrative placeholder figures}}",
+      "blocks": [
+        {
+          "key": "geo",
+          "title": "Where they are",
+          "rows": [
+            { "label": "Bengaluru", "value": 46, "ph": true },
+            { "label": "Rest of Karnataka", "value": 22, "ph": true },
+            { "label": "Rest of India", "value": 20, "ph": true },
+            { "label": "International", "value": 12, "ph": true }
+          ]
+        },
+        {
+          "key": "device",
+          "title": "How they read",
+          "rows": [
+            { "label": "Mobile web", "value": 68, "ph": true },
+            { "label": "Apps", "value": 17, "ph": true },
+            { "label": "Desktop", "value": 15, "ph": true }
+          ]
+        }
+      ]
+    },
+    "platforms": {
+      "title": "Where your ad runs",
+      "source": "Source: {{ph:pf-src|Internal analytics, Month YYYY}}",
+      "items": [
+        { "icon": "monitor", "name": "deccanherald.com", "metric": "{{ph:pf-web|XX M users}}" },
+        { "icon": "app", "name": "Android & iOS apps", "metric": "{{ph:pf-app|XX K users}}" },
+        { "icon": "paper", "name": "E-paper", "metric": "{{ph:pf-epaper|XX K readers}}" },
+        { "icon": "mail", "name": "Newsletters", "metric": "{{ph:pf-newsletter|XX K subs}}" },
+        { "icon": "share", "name": "Social", "metric": "{{ph:pf-social|XX M followers}}" },
+        { "icon": "play", "name": "YouTube & video", "metric": "{{ph:pf-video|XX K subs}}" },
+        { "icon": "bell", "name": "WhatsApp & push", "metric": "{{ph:pf-push|XX K subs}}" }
+      ]
+    },
+    "personasTitle": "Audiences brands come to us for:",
+    "personas": [
+      { "icon": "building", "title": "Urban professionals" },
+      { "icon": "briefcase", "title": "Business decision-makers" },
+      { "icon": "cap", "title": "Students & aspirants" },
+      { "icon": "home", "title": "Families & homemakers" }
+    ]
+  },
+
+  "work": {
+    "eyebrow": "Our work",
+    "title": "Campaigns that delivered",
+    "intro": "",
+    "labels": { "solution": "What we ran:" },
+    "cases": [
+      {
+        "sector": "Real estate",
+        "title": "{{ph:case1-title|Launching a Bengaluru residential project}}",
+        "brand": "{{ph:case1-brand|Client name}}",
+        "solution": "{{ph:case1-solution|Homepage roadblock + DH Brandspot content series}}",
+        "results": [
+          { "value": "{{ph:case1-r1|X.X×}}", "label": "CTR vs benchmark" },
+          { "value": "{{ph:case1-r2|XX K}}", "label": "Site visits" }
+        ]
+      }
+    ],
+    "logosTitle": "Brands that advertise with us",
+    "logoCount": 6,
+    "logoPlaceholder": "Client logo"
+  },
+
+  "solutions": {
+    "eyebrow": "Solutions",
+    "title": "Two ways to grow with Deccan Herald",
+    "intro": "",
+    "pillars": [
+      {
+        "id": "display",
+        "icon": "megaphone",
+        "tag": "Visibility & reach",
+        "name": "Display & high-impact",
+        "text": "Premium placements across the homepage, sections and articles, booked directly or through programmatic deals.",
+        "points": [
+          "Masthead and billboard takeovers on the homepage",
+          "Roadblocks, skinners and interstitials for launch days",
+          "Takeovers around elections, cricket, the Budget and city events"
+        ],
+        "extra": "Target by city or district, section, device and audience segment.",
+        "cta": "Plan a display campaign",
+        "formatsLink": "Explore ad formats"
+      },
+      {
+        "id": "branded",
+        "icon": "pen",
+        "tag": "Storytelling & trust",
+        "name": "Branded content & native (DH Brandspot)",
+        "text": "DH Brandspot, our branded-content studio, creates clearly labelled stories crafted to editorial standards.",
+        "points": [
+          "Sponsored articles, explainers and content series",
+          "Native in-feed placements across web and app",
+          "Video, photo stories and social amplification"
+        ],
+        "cta": "Brief DH Brandspot"
+      }
+    ]
+  },
+
+  "formats": {
+    "summary": "Explore ad formats",
+    "summaryHint": "See exactly where each ad appears on desktop and mobile, with sizes and specs",
+    "labels": {
+      "device": "Device",
+      "desktop": "Desktop",
+      "mobile": "Mobile",
+      "format": "Format",
+      "size": "Size",
+      "placement": "Placement",
+      "files": "Files",
+      "weight": "Max weight",
+      "allSpecs": "See all ad specifications"
+    },
+    "note": "{{ph:specs-note|Indicative specifications. Final specs are confirmed by our ad-ops team at booking.}}",
+    "desktop": [
+      { "id": "billboard", "name": "Billboard / masthead", "size": "970 × 250", "short": "970 × 250", "desc": "The first thing readers see. Owns the top of the homepage or a section for maximum reach on launch days.", "placement": "Top of homepage and section pages, above the fold", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-billboard|150 KB}}" },
+      { "id": "leaderboard", "name": "Leaderboard", "size": "728 × 90", "short": "728 × 90", "desc": "A versatile horizontal unit placed between content blocks and story sections.", "placement": "Between sections and within article pages", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-leaderboard|150 KB}}" },
+      { "id": "mpu", "name": "Medium rectangle", "size": "300 × 250", "short": "300 × 250", "desc": "The workhorse unit. Sits in the right rail and within articles, and runs across the site.", "placement": "Right rail and in-article", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-mpu|150 KB}}" },
+      { "id": "halfpage", "name": "Half page", "size": "300 × 600", "short": "300 × 600", "desc": "A tall, sticky unit with room for storytelling and strong viewability.", "placement": "Right rail, sticky on scroll", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-halfpage|200 KB}}" },
+      { "id": "skinner", "name": "Skinner / wallpaper", "size": "2 × 160 × 600", "short": "Skin", "desc": "Frames the whole page in your brand. A high-impact choice for takeovers.", "placement": "Left and right page gutters", "files": "JPG, PNG", "weight": "{{ph:w-skinner|250 KB}}" },
+      { "id": "interstitial", "name": "Interstitial", "size": "800 × 600", "short": "800 × 600", "desc": "A full-attention unit shown between page views, with a clear close button.", "placement": "Overlay between page views, frequency-capped", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-interstitial|250 KB}}" },
+      { "id": "native", "name": "Native in-feed", "size": "1200 × 628 + headline", "short": "Native", "desc": "Matches the look of our story cards, so your content is read as well as seen. Labelled as sponsored.", "placement": "Within homepage and section story lists", "files": "Image + headline (≤ 70 chars) + brand name", "weight": "{{ph:w-native|300 KB}}" }
+    ],
+    "mobile": [
+      { "id": "m-banner", "name": "Mobile top banner", "size": "320 × 100 / 320 × 50", "short": "320 × 100", "desc": "Top-of-page visibility on every mobile page view.", "placement": "Below the header on mobile web and app", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-m-banner|80 KB}}" },
+      { "id": "m-mrec", "name": "Mobile medium rectangle", "size": "300 × 250", "short": "300 × 250", "desc": "In-article placement that appears in the natural reading flow.", "placement": "Within articles and section lists", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-m-mrec|150 KB}}" },
+      { "id": "m-scroll", "name": "Scroll reveal", "size": "320 × 480", "short": "320 × 480", "desc": "A full-bleed creative revealed as readers scroll. Memorable without blocking content.", "placement": "In-article, mid-story", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-m-scroll|200 KB}}" },
+      { "id": "m-native", "name": "Native in-feed", "size": "1200 × 628 + headline", "short": "Native", "desc": "A sponsored story card in the mobile feed.", "placement": "Within story lists on mobile web and app", "files": "Image + headline (≤ 70 chars) + brand name", "weight": "{{ph:w-m-native|300 KB}}" },
+      { "id": "m-sticky", "name": "Sticky anchor", "size": "320 × 50", "short": "320 × 50", "desc": "Stays at the bottom of the screen while readers scroll, for high time in view.", "placement": "Bottom of screen, all pages", "files": "JPG, PNG, GIF", "weight": "{{ph:w-m-sticky|50 KB}}" },
+      { "id": "m-interstitial", "name": "Mobile interstitial", "size": "320 × 480", "short": "320 × 480", "desc": "A full-screen unit between page views, frequency-capped for a good reader experience.", "placement": "Overlay between page views", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-m-interstitial|200 KB}}" }
+    ]
+  },
+
+  "contact": {
+    "eyebrow": "Get in touch",
+    "title": "Talk to our advertising team",
+    "intro": "Reach the right person directly, or send a quick brief and we'll come back with a plan.",
+    "stepsLabel": "What happens next",
+    "steps": [
+      { "title": "Share your brief", "time": "Takes 2 minutes" },
+      { "title": "Get a plan", "time": "{{ph:lt-plan|Within 2 working days}}" },
+      { "title": "Go live", "time": "{{ph:lt-live|In 3–5 working days}}" },
+      { "title": "See results", "time": "Live and final reports" }
+    ],
+    "people": [
+      { "name": "{{ph:contact1-name|Full name}}", "role": "Head – Digital Ad Sales", "area": "National brands & agencies", "email": "name.one@example.com", "phone": "+91 00000 00001", "photo": "" },
+      { "name": "{{ph:contact2-name|Full name}}", "role": "Senior Manager", "area": "Bengaluru & Karnataka advertisers", "email": "name.two@example.com", "phone": "+91 00000 00002", "photo": "" },
+      { "name": "{{ph:contact3-name|Full name}}", "role": "Lead – DH Brandspot", "area": "Branded content & partnerships", "email": "name.three@example.com", "phone": "+91 00000 00003", "photo": "" }
+    ],
+    "enquiry": {
+      "title": "Send us a quick brief",
+      "intro": "We'll open a pre-filled email in your mail app. This page doesn't store anything.",
+      "to": "advertise@example.com",
+      "subject": "Advertising enquiry – Deccan Herald",
+      "submit": "Open email with my brief",
+      "fallback": "Prefer to write it yourself? Email",
+      "fields": [
+        { "name": "name", "label": "Your name", "type": "text", "required": true, "autocomplete": "name" },
+        { "name": "company", "label": "Company / agency", "type": "text", "required": true, "autocomplete": "organization" },
+        { "name": "solution", "label": "Interested in", "type": "select", "options": ["Display & high-impact", "Branded content (DH Brandspot)", "Both / not sure"] },
+        { "name": "budget", "label": "Indicative budget", "type": "select", "optional": true, "options": ["Under ₹2 lakh", "₹2–5 lakh", "₹5–15 lakh", "Above ₹15 lakh", "Not sure yet"] },
+        { "name": "message", "label": "Tell us about your campaign", "type": "textarea", "wide": true }
+      ]
+    }
+  },
+
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Common questions",
+    "intro": "Can't find your answer? Call or email us; we're happy to help.",
+    "items": [
+      { "q": "How do I advertise on the Deccan Herald website and app?", "a": "Share your brief with our team using the contacts or the enquiry form on this page. We'll recommend formats, targeting and a media plan, usually within {{ph:faq-plan-time|two working days}}." },
+      { "q": "What is the minimum budget for a digital campaign?", "a": "{{ph:faq-min-budget|Digital campaigns start from ₹X lakh}}. We plan every campaign around your goals and can combine display, high-impact and branded content." },
+      { "q": "How much lead time do you need?", "a": "Standard display campaigns can go live within {{ph:faq-lt-display|3–5 working days}} of creative approval. High-impact takeovers and branded content need {{ph:faq-lt-bc|1–2 weeks}}." },
+      { "q": "What creative specifications do you accept?", "a": "We accept standard IAB sizes in JPG, PNG, GIF and HTML5. Open 'Explore ad formats' on this page for sizes and placements; our ad-ops team shares the full specification sheet at booking." },
+      { "q": "Can I target only Bengaluru or specific districts of Karnataka?", "a": "Yes. You can target by city, district or state, and also by section, device and audience segment." },
+      { "q": "Do you offer programmatic deals?", "a": "Yes. Display inventory is available through programmatic guaranteed and private marketplace deals. Contact our team for deal IDs." },
+      { "q": "What reporting will I receive?", "a": "You'll get impressions, viewability, clicks and CTR for display, plus reads and time spent for branded content, during the campaign and in a final report." },
+      { "q": "Can I advertise on Deccan Herald and Prajavani together?", "a": "Yes. Combined packages reach Karnataka's English and Kannada readers in a single plan. Ask our team for details." }
+    ]
+  },
+
+  "sister": {
+    "title": "Reach Karnataka in English and Kannada",
+    "text": "Pair Deccan Herald with Prajavani, our Kannada daily, in one combined package.",
+    "link": "Advertise with Prajavani",
+    "url": "https://www.prajavani.net/advertise-with-us",
+    "hreflang": "kn"
+  },
+
+  "footer": {
+    "links": [
+      { "label": "Deccan Herald home", "href": "https://www.deccanherald.com/" },
+      { "label": "About us", "href": "https://www.deccanherald.com/about-us", "verify": true },
+      { "label": "Privacy policy", "href": "https://www.deccanherald.com/privacy-policy", "verify": true },
+      { "label": "Terms of use", "href": "https://www.deccanherald.com/terms-of-use", "verify": true },
+      { "label": "Prajavani", "href": "https://www.prajavani.net/" }
+    ],
+    "copyright": "The Printers (Mysore) Private Limited. All rights reserved."
+  }
+}
