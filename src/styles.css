@@ -64,6 +64,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   box-decoration-break: clone;
 }
 
+/* Review mode: hide the marker without removing it (?ph=off, or the prototype toggle).
+   The spans and data-ph keys stay, so the build still reports every placeholder. */
+.ph-off .ph { background: none; outline: 0; color: inherit; padding: 0; }
+
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--ink); color: #fff; border-radius: var(--radius-sm); }
 .skip:focus { top: 12px; }
 

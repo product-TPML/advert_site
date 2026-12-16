@@ -103,6 +103,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   box-decoration-break: clone;
 }
 
+/* Review mode: hide the marker without removing it (?ph=off, or the prototype toggle).
+   The spans and data-ph keys stay, so the build still reports every placeholder. */
+.ph-off .ph { background: none; outline: 0; color: inherit; padding: 0; }
+
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--ink); color: #fff; border-radius: var(--radius-sm); }
 .skip:focus { top: 12px; }
 
@@ -1565,6 +1569,15 @@ tbody th { font-weight: 600; }
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
   var compact = window.matchMedia('(max-width: 900px)'); // the header hides on scroll at this width
+
+  /* 0. Review aid: switch the yellow placeholder highlight off with ?ph=off,
+        or live from the prototype toolbar (messages from the parent frame only). */
+  function setPlaceholderHighlight(on) { doc.classList.toggle('ph-off', !on); }
+  if (/[?&]ph=off(&|$)/.test(location.search)) setPlaceholderHighlight(false);
+  window.addEventListener('message', function (e) {
+    if (e.source !== window.parent || window.parent === window) return;
+    if (e.data && e.data.type === 'adv-ph') setPlaceholderHighlight(e.data.on !== false);
+  });
 
   /* 1. One scroll handler (rAF-throttled):
         - header shadow

@@ -7,6 +7,15 @@
   var hasIO = 'IntersectionObserver' in window;
   var compact = window.matchMedia('(max-width: 900px)'); // the header hides on scroll at this width
 
+  /* 0. Review aid: switch the yellow placeholder highlight off with ?ph=off,
+        or live from the prototype toolbar (messages from the parent frame only). */
+  function setPlaceholderHighlight(on) { doc.classList.toggle('ph-off', !on); }
+  if (/[?&]ph=off(&|$)/.test(location.search)) setPlaceholderHighlight(false);
+  window.addEventListener('message', function (e) {
+    if (e.source !== window.parent || window.parent === window) return;
+    if (e.data && e.data.type === 'adv-ph') setPlaceholderHighlight(e.data.on !== false);
+  });
+
   /* 1. One scroll handler (rAF-throttled):
         - header shadow
         - mobile: header slides away going down, returns on a small scroll up

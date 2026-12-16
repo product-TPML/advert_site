@@ -204,13 +204,20 @@ async function writePrototype(pages) {
   .seg button:focus-visible { outline: 2px solid #E8B04B; outline-offset: 2px; }
   .spacer { flex: 1; }
   .bar a { color: var(--ink); }
-  .legend { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
-  .legend i { display: inline-block; width: 14px; height: 10px; background: #FFF1A8; outline: 1px dashed #B39200; }
+  .ph-toggle { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border: 1px solid #3A3733; border-radius: 999px; background: #24221F; color: var(--muted); font-weight: 600; }
+  .ph-toggle .sw { position: relative; width: 30px; height: 18px; border-radius: 999px; background: #4A4640; transition: background-color .2s; flex: none; }
+  .ph-toggle .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .2s; }
+  .ph-toggle[aria-pressed="true"] { color: #fff; }
+  .ph-toggle[aria-pressed="true"] .sw { background: #C9A400; }
+  .ph-toggle[aria-pressed="true"] .sw::after { transform: translateX(12px); }
+  .ph-toggle i { display: inline-block; width: 14px; height: 10px; background: #FFF1A8; outline: 1px dashed #B39200; }
+  .ph-toggle[aria-pressed="false"] i { background: transparent; outline-color: #6A655C; }
+  .ph-toggle:focus-visible { outline: 2px solid #E8B04B; outline-offset: 2px; }
   .stage { display: flex; justify-content: center; padding: 0; height: calc(100% - 56px); }
   iframe { border: 0; width: 100%; height: 100%; background: #fff; transition: width .3s; }
   .stage.is-framed { padding: 20px 0; }
   .stage.is-framed iframe { border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
-  @media (max-width: 700px) { .bar .tag, .legend { display: none; } }
+  @media (max-width: 700px) { .bar .tag, .ph-toggle .lbl-long { display: none; } }
 </style>
 </head>
 <body>
@@ -225,7 +232,7 @@ async function writePrototype(pages) {
     <button type="button" data-vp="820px" aria-pressed="false">Tablet</button>
     <button type="button" data-vp="390px" aria-pressed="false">Mobile</button>
   </div>
-  <span class="legend"><i></i> = placeholder to replace</span>
+  <button type="button" class="ph-toggle" id="ph-toggle" aria-pressed="true" title="Show or hide the yellow marker on placeholder text"><span class="sw" aria-hidden="true"></span><i aria-hidden="true"></i> Highlight<span class="lbl-long">&nbsp;placeholders</span></button>
   <span class="spacer"></span>
   <a id="open" href="../${dh.outRel}" target="_blank" rel="noopener">Open page ↗</a>
 </div>
@@ -235,10 +242,29 @@ async function writePrototype(pages) {
   var frame = document.getElementById('frame');
   var open = document.getElementById('open');
   var stage = document.getElementById('stage');
+  var phBtn = document.getElementById('ph-toggle');
+  var phOn = true;
+  try { phOn = localStorage.getItem('adv-proto-ph') !== 'off'; } catch (e) {}
+  var brand = 'dh';
+  function pageUrl(b) { return PAGES[b] + (phOn ? '' : '?ph=off'); }
+  function setPh(on) {
+    phOn = on;
+    phBtn.setAttribute('aria-pressed', String(on));
+    open.href = pageUrl(brand);
+    try { localStorage.setItem('adv-proto-ph', on ? 'on' : 'off'); } catch (e) {}
+    // live switch inside the page, no reload (works when both are served from the same site)
+    try { frame.contentWindow.postMessage({ type: 'adv-ph', on: on }, '*'); } catch (e) {}
+  }
+  phBtn.addEventListener('click', function () { setPh(!phOn); });
+  // a newly loaded page gets the current state too
+  frame.addEventListener('load', function () {
+    try { frame.contentWindow.postMessage({ type: 'adv-ph', on: phOn }, '*'); } catch (e) {}
+  });
   function setBrand(b) {
     if (!PAGES[b]) b = 'dh';
-    frame.src = PAGES[b];
-    open.href = PAGES[b];
+    brand = b;
+    frame.src = pageUrl(b);
+    open.href = pageUrl(b);
     document.querySelectorAll('[data-brand]').forEach(function (el) { el.setAttribute('aria-pressed', String(el.dataset.brand === b)); });
     try { localStorage.setItem('adv-proto-brand', b); } catch (e) {}
     if (location.hash !== '#' + b) history.replaceState(null, '', '#' + b);
@@ -252,6 +278,7 @@ async function writePrototype(pages) {
   document.querySelectorAll('[data-vp]').forEach(function (el) { el.addEventListener('click', function () { setVp(el.dataset.vp); }); });
   var initial = location.hash.slice(1);
   if (!PAGES[initial]) { try { initial = localStorage.getItem('adv-proto-brand'); } catch (e) {} }
+  phBtn.setAttribute('aria-pressed', String(phOn));
   setBrand(initial || 'dh');
 </script>
 </body>

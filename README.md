@@ -102,7 +102,12 @@ Anything still to be supplied is written in the content files as:
 {{ph:key|visible placeholder text}}
 ```
 
-On the page it shows with a **yellow dashed highlight**, so it can't be missed in review. `node build.mjs` lists every remaining key. Replace the whole token with the real value, for example:
+On the page it shows with a **yellow dashed highlight**, so it can't be missed in review. To see the page as it will look once filled in, switch the marker off:
+- in the prototype, use the **Highlight placeholders** switch in the toolbar (it remembers your choice),
+- or add `?ph=off` to a page URL, e.g. `…/deccanherald/advertise-with-us?ph=off`.
+
+This only hides the marker. The placeholders are still there and the build still lists them.
+ `node build.mjs` lists every remaining key. Replace the whole token with the real value, for example:
 
 ```diff
 - "value": "{{ph:stat-users|XX}}", "unit": "M+",
