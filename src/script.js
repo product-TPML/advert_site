@@ -5,14 +5,68 @@
   doc.classList.add('js');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
+  var compact = window.matchMedia('(max-width: 900px)'); // the header hides on scroll at this width
 
-  /* 1. Sticky header shadow */
+  /* 1. One scroll handler (rAF-throttled):
+        - header shadow
+        - mobile: header slides away going down, returns on a small scroll up
+        - sticky section bars get .is-stuck while pinned */
   var header = document.querySelector('[data-header]');
-  if (header) {
-    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+  var bars = Array.prototype.slice.call(document.querySelectorAll('[data-bar]'));
+  var lastY = window.scrollY;
+  var hidden = false;
+  var jumpUntil = 0; // while an anchor jump is scrolling, keep the header out of the way
+  var ticking = false;
+
+  function setHidden(h) {
+    if (h === hidden) return;
+    hidden = h;
+    doc.classList.toggle('hdr-hidden', h);
   }
+
+  function headerHeight() { return header ? header.offsetHeight : 0; }
+
+  function onFrame() {
+    ticking = false;
+    var y = window.scrollY;
+    var hh = headerHeight();
+    if (header) header.classList.toggle('is-scrolled', y > 8);
+
+    if (compact.matches && header) {
+      var dy = y - lastY;
+      var focusInHeader = header.contains(document.activeElement);
+      if (y <= hh || focusInHeader) { setHidden(false); lastY = y; }
+      else if (Date.now() < jumpUntil) { setHidden(true); lastY = y; }
+      else if (dy > 8) { setHidden(true); lastY = y; }
+      else if (dy < -6) { setHidden(false); lastY = y; }
+    } else {
+      setHidden(false);
+      lastY = y;
+    }
+
+    // a bar is "stuck" when its section has scrolled up under it
+    var stickTop = compact.matches && hidden ? 0 : hh;
+    for (var i = 0; i < bars.length; i++) {
+      var sec = bars[i].parentElement.getBoundingClientRect();
+      bars[i].classList.toggle('is-stuck', sec.top < stickTop - 1 && sec.bottom > stickTop + bars[i].offsetHeight);
+    }
+  }
+  function requestFrame() {
+    if (!ticking) { ticking = true; requestAnimationFrame(onFrame); }
+  }
+  window.addEventListener('scroll', requestFrame, { passive: true });
+  window.addEventListener('resize', requestFrame, { passive: true });
+  onFrame();
+
+  // In-page links on mobile: hide the header so the section's own bar is what you see.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (!a || !compact.matches) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!id || !document.getElementById(id)) return;
+    jumpUntil = Date.now() + (reduceMotion ? 150 : 1000);
+    setHidden(true);
+  });
 
   /* 2. Count-up for numeric stats (placeholders are left untouched) */
   var counters = document.querySelectorAll('[data-count]');
@@ -39,17 +93,17 @@
     counters.forEach(function (el) { cio.observe(el); });
   }
 
-  /* 3. Bars grow in when scrolled into view */
-  var bars = document.querySelectorAll('.bars');
+  /* 3. Audience bars grow in when scrolled into view */
+  var barCards = document.querySelectorAll('.bars');
   if (hasIO && !reduceMotion) {
     var bio = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('is-in'); bio.unobserve(e.target); }
       });
     }, { threshold: 0.3 });
-    bars.forEach(function (el) { bio.observe(el); });
+    barCards.forEach(function (el) { bio.observe(el); });
   } else {
-    bars.forEach(function (el) { el.classList.add('is-in'); });
+    barCards.forEach(function (el) { el.classList.add('is-in'); });
   }
 
   /* 4. Highlight the current section in the nav */
@@ -62,13 +116,7 @@
         if (!e.isIntersecting) return;
         navLinks.forEach(function (a) { a.removeAttribute('aria-current'); });
         var link = byId[e.target.id];
-        if (link) {
-          link.setAttribute('aria-current', 'true');
-          if (link.scrollIntoView && window.innerWidth < 860) {
-            var list = link.closest('ul');
-            if (list) list.scrollTo({ left: link.offsetLeft - 16, behavior: reduceMotion ? 'auto' : 'smooth' });
-          }
-        }
+        if (link) link.setAttribute('aria-current', 'true');
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     Object.keys(byId).forEach(function (id) {
@@ -77,37 +125,67 @@
     });
   }
 
-  /* 5. Ad-formats drawer: open from links, default to the mobile view on phones */
-  var drawer = document.getElementById('formats');
-  function openFormats(scroll) {
-    if (!drawer) return;
-    drawer.open = true;
-    if (scroll) drawer.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-  }
-  if (drawer) {
-    drawer.addEventListener('toggle', function () {
-      if (drawer.open && window.innerWidth < 760 && !drawer.dataset.seen) {
-        var mob = document.getElementById('dev-mobile');
-        if (mob) mob.checked = true;
+  /* 5. "Why us" swipe carousel on phones: dots follow the visible card, tap a dot to go to it */
+  var carousel = document.querySelector('[data-carousel]');
+  var dots = document.querySelector('[data-dots]');
+  if (carousel && dots) {
+    var cards = Array.prototype.slice.call(carousel.children);
+    var dotEls = Array.prototype.slice.call(dots.children);
+    var setDot = function (n) { dotEls.forEach(function (d, i) { d.classList.toggle('is-on', i === n); }); };
+    if (hasIO) {
+      var kio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) setDot(cards.indexOf(e.target)); });
+      }, { root: carousel, threshold: 0.6 });
+      cards.forEach(function (c) { kio.observe(c); });
+    }
+    dotEls.forEach(function (d, i) {
+      d.addEventListener('click', function () {
+        carousel.scrollTo({ left: cards[i].offsetLeft - carousel.offsetLeft - parseFloat(getComputedStyle(carousel).paddingLeft), behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
+    // only a scrolling carousel needs to be a keyboard-focusable region
+    var markRegion = function () {
+      var scrolls = carousel.scrollWidth > carousel.clientWidth + 4;
+      if (scrolls) {
+        carousel.setAttribute('tabindex', '0');
+        carousel.setAttribute('role', 'region');
+        carousel.setAttribute('aria-label', carousel.getAttribute('data-label') || '');
+      } else {
+        carousel.removeAttribute('tabindex');
+        carousel.removeAttribute('role');
+        carousel.removeAttribute('aria-label');
       }
-      if (drawer.open) drawer.dataset.seen = '1';
-    });
-    document.querySelectorAll('[data-open-formats]').forEach(function (a) {
-      a.addEventListener('click', function (ev) { ev.preventDefault(); openFormats(true); });
-    });
-    if (location.hash === '#formats') openFormats(false);
+    };
+    markRegion();
+        window.addEventListener('resize', markRegion, { passive: true });
   }
 
-  /* 6. Sticky mobile action bar: step aside while the contact section is on screen */
-  var bar = document.querySelector('[data-action-bar]');
+  /* 6. Format explorer: phones start on the mobile view; the highlight pulse runs only on screen */
+  var gallery = document.querySelector('[data-gallery]');
+  if (gallery) {
+    if (window.innerWidth < 760) {
+      var mob = document.getElementById('dev-mobile');
+      if (mob) mob.checked = true;
+    }
+    if (hasIO) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { gallery.classList.toggle('is-live', e.isIntersecting); });
+      }).observe(gallery);
+    } else {
+      gallery.classList.add('is-live');
+    }
+  }
+
+  /* 7. Sticky mobile action bar: step aside while the contact section is on screen */
+  var actionBar = document.querySelector('[data-action-bar]');
   var contact = document.getElementById('contact');
-  if (bar && contact && hasIO) {
+  if (actionBar && contact && hasIO) {
     new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { bar.classList.toggle('is-hidden', e.isIntersecting); });
+      entries.forEach(function (e) { actionBar.classList.toggle('is-hidden', e.isIntersecting); });
     }, { rootMargin: '0px 0px -30% 0px' }).observe(contact);
   }
 
-  /* 7. Enquiry form → pre-filled email (nothing is sent or stored by this page) */
+  /* 8. Enquiry form → pre-filled email (nothing is sent or stored by this page) */
   var form = document.getElementById('enquiry');
   if (form) {
     form.addEventListener('submit', function (ev) {
@@ -131,7 +209,7 @@
     });
   }
 
-  /* 8. Analytics hooks: pushes to dataLayer (GA4 / GTM) if present */
+  /* 9. Analytics hooks: pushes to dataLayer (GA4 / GTM) if present */
   function track(name) {
     if (window.dataLayer && typeof window.dataLayer.push === 'function') {
       window.dataLayer.push({ event: 'advertise_page_click', click_name: name, page_brand: document.body.className });

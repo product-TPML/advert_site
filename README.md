@@ -53,22 +53,29 @@ The preview copy differs from `dist/` in one way: every page says `noindex, nofo
 
 ## Page journey
 
-The page is deliberately short. It leads advertisers to **Get in touch** in about 3½ desktop screens (≈2,900–3,300px), down from about 10½ in the first version.
+**One section per screen.** Every section is sized to fit one screen on a 1366×768 laptop and on a 390px phone (Contact takes two screens on phones). Each section after the hero opens with a **sticky heading bar**: it pins under the header while you're in that section, and the next section's bar pushes it out.
 
 | Step | Section | What's in it |
 |---|---|---|
-| **Hook** | Hero | H1, value line, *Get in touch* and *Media kit* buttons. On the right, a **quick-contact card** (lead contact, Email / Call / Send a brief). Below, a 4-number stat strip. |
-| **Proof** | `#why` | One band, three columns: legacy milestones · audience (geography + device) · platforms with reach. Then persona chips. |
+| **Hook** | Hero | H1, value line, *Get in touch* and *Media kit*. On the right, a **quick-contact card** (lead contact, Email / Call / Send a brief). Below, a 4-number stat strip. |
+| **Proof** | `#why` | Legacy milestones and quote · audience (geography + device) · platforms with reach, then persona chips. |
 | | `#work` | One featured case study, plus a 3×2 client-logo grid. |
-| **Offers** | `#solutions` | Two solution cards (3 bullets each; targeting as one line), plus the **"Explore ad formats" drawer**. The interactive gallery and full spec table are collapsed by default but still in the HTML. |
-| **Contact** | `#contact` | A 4-step "what happens next" strip, 3 contact cards, and the brief form (name, company, interest, optional budget, message). |
-| Supporting | `#faq`, sister band, footer | The FAQ sits after Contact, for search and for objection handling. |
+| **Offers** | `#formats` | **Display & high-impact**: the interactive ad-format explorer, always open. Desktop/Mobile switch, a format list, a page wireframe that highlights the chosen slot, and a spec card (size, files, weight, placement). The full spec table sits in a collapsed row below. |
+| | `#branded` | **Branded content** (DH Brandspot / PV's studio): short pitch, 3 points, and a story-feed wireframe with the sponsored card highlighted. |
+| **Contact** | `#contact` | A 4-step "what happens next" row, 3 contact cards, and the brief form (name, company, interest, optional budget, message). |
+| Supporting | `#faq`, sister band, footer | 8 FAQs in two columns, for search and for objection handling. |
 
 **On mobile:**
-- The header shows the logo and *Get in touch* only.
+- The header shows the logo and *Get in touch* only. It **slides away while you scroll down and comes back on a small scroll up**; the sticky section bar moves up and down with it.
 - The quick-contact card is replaced by a **sticky Call · Email · Send a brief bar**, which hides while Contact is on screen.
-- Persona chips and format chips scroll sideways.
-- Opening the formats drawer on a phone starts on the Mobile view.
+- The hero stats, the "why us" cards (with dots) and the format chips **swipe sideways**.
+- The format explorer starts on the Mobile view, with the phone wireframe next to its spec card.
+
+**Smoothness:**
+- On phones nothing uses backdrop blur.
+- The highlighted ad slot pulses with a transform/opacity ring that pauses off screen.
+- One rAF-throttled scroll listener drives the header and the "stuck" shadow. Everything else uses IntersectionObserver.
+- `prefers-reduced-motion` turns all motion off.
 
 ## How it's organised
 
@@ -77,7 +84,7 @@ content/dh.json      ← all Deccan Herald copy, numbers, contacts, colours, SEO
 content/pv.json      ← all Prajavani copy (Kannada), numbers, contacts, colours, SEO fields
 src/template.mjs     ← shared semantic HTML + JSON-LD (edit only for structural changes)
 src/styles.css       ← shared styles; brand colours/fonts come from the content files
-src/script.js        ← progressive enhancement only (count-up, nav highlight, email builder)
+src/script.js        ← progressive enhancement only (header hide/show, stuck bars, count-up, nav highlight, carousel dots, email builder)
 src/icons.mjs        ← inline SVG icons
 build.mjs            ← renders, validates, writes dist/ (or preview/ with --preview)
 .github/workflows/   ← publishes the preview build to GitHub Pages
@@ -118,6 +125,8 @@ Other fields to update in `content/*.json`:
 - **Audience bars:** in `why.audience.blocks[].rows[]`, set `"value"` to the real percentage and set `"ph": false`. Update `why.audience.source`.
 - **Platform reach:** `why.platforms.items[].metric`.
 - **Case study:** `work.cases[0]` is the single featured case. Extra cases in the list are ignored by design.
+- **Offers:** `display` holds the explorer's heading, meta chips, hint and CTA. `branded` holds the branded-content pitch, `points`, CTA and the feed-mock labels. Ad formats live in `formats.desktop[]` / `formats.mobile[]` (`name`, `size`, `short` label on the wireframe, `placement`, `files`, `weight`).
+- **Section headings:** each section's `eyebrow` + `title` become its sticky bar. Keep titles short (they sit on one line on phones).
 - **Logo:** `brand.logoImg` is the header and footer logo (currently the official Quintype-hosted SVGs). `logoWidth` and `logoHeight` are its native proportions, used to reserve space. `brand.logoUrl` is the logo used in structured data.
 - **Brand colours:** `brand.colors`. These are the official website colours: **DH #0091AC** and **PV #B82831**.
   - `brand` is the exact brand colour. It's used for icons, bars, borders, large stat numbers, accents and the browser `theme-color`.
@@ -170,6 +179,7 @@ The build checks:
 - FAQ schema count equals the visible FAQ count,
 - no duplicate ids, no broken in-page anchors, every `<label for>` points at a real control,
 - no heading-level jumps,
+- every section after the hero starts with a sticky heading bar holding its H2,
 - no unrendered `{{tokens}}`.
 
 ---
@@ -195,11 +205,12 @@ The build checks:
 - **Compact journey (Hook → Proof → Offers → Contact), agreed with the product team.** Removed on purpose:
   - the 6-card timeline and pull quote (now 3 milestones),
   - age and gender bars,
-  - targeting and process as standalone sections (folded into Solutions and Contact),
+  - targeting and process as standalone sections (folded into the format explorer's chips and Contact),
   - case studies 2–3,
   - the second logo row,
   - the per-section "Talk to our team" links,
   - the objective and timeline form fields. Budget is kept as optional.
+- **One section per screen (second round).** Also removed: the section intro lines, and the ad-format descriptions (the formats are standard across the industry; size, files, weight and placement stay). The "Explore ad formats" drawer became its own always-open section, and Solutions split into **Ad formats** and **Branded content**.
 
 - **Prajavani is Kannada only, by decision.** The one exception is the `<title>`, which keeps "Prajavani" in Latin script so the page matches English-script searches like "advertise in Prajavani". Remove it if you want the title in Kannada only.
 - **No `hreflang` between the pages.** They are two different brands, not translations of one page, so they cross-link with a normal link (the sister-brand band) instead.

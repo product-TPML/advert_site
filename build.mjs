@@ -152,6 +152,13 @@ function validate(html, content) {
     }
   }
 
+  // every content section (all but the hero) opens with a sticky heading bar holding its H2
+  for (const m of html.matchAll(/<section id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)) {
+    const first = m[2].trimStart();
+    if (!first.startsWith('<div class="section-bar"')) errors.push(`#${m[1]} does not start with a .section-bar`);
+    else if (!new RegExp(`<h2 id="${m[1]}-title">`).test(first.slice(0, 600))) errors.push(`#${m[1]} bar has no <h2 id="${m[1]}-title">`);
+  }
+
   // leftover template tokens
   if (/\{\{(?!ph:)[^}]*\}\}/.test(html)) errors.push('Unrendered {{token}} found in output');
 

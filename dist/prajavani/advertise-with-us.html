@@ -40,6 +40,8 @@
 /* =========================================================
    Advertise with us — shared styles (brand set via :root vars)
    Journey: Hook → Proof → Offers → Contact
+   Each section after the hero has a sticky heading bar and is sized
+   to fit one screen (target: 1366×768 laptop, 390×664 phone).
    ========================================================= */
 :root {
   color-scheme: light;
@@ -51,18 +53,21 @@
   --rule: #E3DDD2;
   --rule-strong: #CFC7B8;
   --radius: 14px;
-  --radius-lg: 20px;
+  --radius-lg: 18px;
   --radius-sm: 8px;
   --shadow: 0 1px 2px rgba(26, 25, 22, .06), 0 8px 24px rgba(26, 25, 22, .06);
   --shadow-lg: 0 2px 6px rgba(26, 25, 22, .08), 0 24px 48px rgba(26, 25, 22, .14);
   --wrap: 1200px;
-  --gutter: clamp(18px, 4vw, 40px);
-  --section-y: clamp(48px, 6vw, 80px);
+  --gutter: clamp(16px, 4vw, 40px);
   --header-h: 72px;
+  --stick-top: var(--header-h);   /* where section bars stick; 0 while the mobile header is hidden */
+  --bar-h: 60px;                  /* sticky section bar height */
+  --sec-pad: clamp(18px, 3.6vh, 44px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -104,10 +109,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; gap: .55em;
-  padding: .85em 1.35em; border-radius: 999px;
+  padding: .8em 1.3em; border-radius: 999px;
   font: 600 1rem/1.2 var(--font-body); text-decoration: none;
   border: 1.5px solid transparent; cursor: pointer;
-  transition: background-color .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
 }
 .btn:hover { transform: translateY(-1px); }
 .btn-primary { background: var(--brand-solid); color: #fff; box-shadow: 0 6px 16px color-mix(in srgb, var(--brand) 28%, transparent); }
@@ -117,82 +122,113 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn-light { background: #fff; color: var(--brand-strong); }
 .btn-light:hover { background: var(--brand-tint); }
 .btn-sm { padding: .6em 1.1em; font-size: .9375rem; }
-.text-link { display: inline-flex; align-items: center; gap: .45em; font-weight: 600; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 1px; }
 
 /* ---------- header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
-  backdrop-filter: saturate(1.4) blur(10px);
-  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  background: color-mix(in srgb, var(--paper) 97%, transparent);
   border-bottom: 1px solid var(--rule);
-  transition: box-shadow .2s;
+  transition: transform .25s var(--ease), box-shadow .2s;
+}
+@media (min-width: 901px) {
+  .site-header { background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
 }
 .site-header.is-scrolled { box-shadow: 0 6px 20px rgba(26, 25, 22, .08); }
-.header-inner { display: flex; align-items: center; gap: 28px; min-height: var(--header-h); }
+.header-inner { display: flex; align-items: center; gap: 24px; min-height: var(--header-h); }
 .logo { display: block; flex: none; text-decoration: none; color: var(--ink); }
 .logo img { height: 46px; width: auto; }
 .brand-pv .logo img { height: 50px; }
 .logo-word { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; color: var(--brand-strong); }
 .main-nav { flex: 1; min-width: 0; }
-.main-nav ul { display: flex; gap: 4px; }
+.main-nav ul { display: flex; gap: 2px; }
 .main-nav a {
-  display: block; white-space: nowrap; padding: 8px 12px; border-radius: 999px;
+  display: block; white-space: nowrap; padding: 8px 11px; border-radius: 999px;
   color: var(--ink-2); text-decoration: none; font-size: .9375rem; font-weight: 500;
+  transition: background-color .2s, color .2s;
 }
 .main-nav a:hover { background: var(--brand-tint); color: var(--brand-strong); }
 .main-nav a[aria-current="true"] { background: var(--brand-solid); color: #fff; }
+.header-cta { flex: none; }
+@media (max-width: 1100px) { .main-nav a { padding: 8px 8px; font-size: .875rem; } }
 @media (max-width: 900px) {
-  :root { --header-h: 60px; }
+  :root { --header-h: 60px; --bar-h: 50px; }
   .main-nav { display: none; }
   .header-inner { justify-content: space-between; }
   .logo img { height: 38px; }
   .brand-pv .logo img { height: 42px; }
+  /* header scrolls away going down, comes back on a small scroll up (script.js) */
+  html { scroll-padding-top: 0; }
+  html.hdr-hidden { --stick-top: 0px; }
+  html.hdr-hidden .site-header { transform: translateY(-100%); box-shadow: none; }
 }
 
-/* ---------- section scaffolding ---------- */
-.section { padding-block: var(--section-y); }
-.section-head { max-width: 760px; margin-bottom: clamp(24px, 3.5vw, 40px); }
+/* ---------- section scaffolding + sticky bar ---------- */
+.section { background: var(--sec-bg, var(--paper)); }
+.section-body { padding-block: var(--sec-pad) calc(var(--sec-pad) + 8px); }
+.section-bar {
+  position: sticky; top: var(--stick-top); z-index: 30;
+  background: var(--sec-bg, var(--paper));
+  transition: top .25s var(--ease), box-shadow .2s;
+}
+.section-bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--rule); opacity: 0; transition: opacity .2s; }
+.section-bar.is-stuck { box-shadow: 0 10px 18px -14px rgba(26, 25, 22, .35); }
+.section-bar.is-stuck::after { opacity: 1; }
+.bar-inner { display: flex; align-items: center; gap: 16px; min-height: var(--bar-h); padding-block: 8px; }
+.bar-inner h2 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.65rem); letter-spacing: -.01em; line-height: 1.2; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
   font: 700 .8125rem/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase;
   color: var(--accent); margin-bottom: 12px;
 }
-.eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; }
-.section-head h2 { font-size: clamp(1.75rem, 3.2vw, 2.6rem); letter-spacing: -.015em; margin-bottom: .35em; }
-.intro { font-size: clamp(1rem, 1.5vw, 1.15rem); color: var(--ink-2); margin: 0; }
+.eyebrow::before { content: ""; width: 24px; height: 2px; background: currentColor; }
+.bar-inner .eyebrow { margin: 0; flex: none; padding-right: 16px; border-right: 1px solid var(--rule-strong); }
 .note, .src { font-size: .8125rem; color: var(--muted); }
 
+.why { --sec-bg: var(--paper); }
+.work { --sec-bg: var(--surface); }
+.formats { --sec-bg: var(--paper); }
+.branded { --sec-bg: var(--surface); }
+.contact { --sec-bg: var(--brand-tint); }
+.faq { --sec-bg: var(--paper); }
+.section + .section { border-top: 1px solid var(--rule); }
+
+@media (max-width: 759px) {
+  :root { --sec-pad: 16px; }
+  .section-body { padding-bottom: calc(var(--sec-pad) + 4px); }
+}
+@media (max-width: 900px) {
+  .bar-inner .eyebrow { display: none; }
+  .bar-inner h2 { font-size: 1.125rem; }
+}
+
 /* =========================================================
-   HOOK — hero + quick contact + stats
+   HOOK — hero + quick contact + stats (first screen, no bar)
    ========================================================= */
 .hero {
-  padding-block: clamp(20px, 3vw, 36px) clamp(40px, 5vw, 64px);
+  padding-block: clamp(14px, 2.6vh, 32px) clamp(20px, 4vh, 48px);
   background:
     radial-gradient(circle at 1px 1px, rgba(26, 25, 22, .07) 1px, transparent 0) 0 0 / 18px 18px,
     linear-gradient(180deg, var(--paper), var(--brand-tint));
 }
-.hero-grid { display: grid; grid-template-columns: 1.3fr .8fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
-.crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; font-size: .875rem; color: var(--muted); margin-bottom: 22px; }
+.hero-copy { min-width: 0; }
+.hero-grid { display: grid; grid-template-columns: 1.3fr .8fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; font-size: .8125rem; color: var(--muted); margin-bottom: clamp(10px, 2vh, 20px); }
 .crumbs li + li::before { content: "/"; margin-right: 6px; color: var(--rule-strong); }
 .crumbs a { color: var(--muted); }
-.hero h1 { font-size: clamp(2.3rem, 5.4vw, 4.2rem); letter-spacing: -.025em; line-height: 1.03; margin-bottom: 18px; }
-.lede { font-size: clamp(1.0625rem, 1.7vw, 1.25rem); color: var(--ink-2); max-width: 36em; margin-bottom: 0; }
-.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero h1 { font-size: clamp(2.1rem, min(5.2vw, 7.6vh), 4rem); letter-spacing: -.025em; line-height: 1.04; margin-bottom: clamp(10px, 2vh, 18px); }
+.lede { font-size: clamp(1.0625rem, 1.6vw, 1.2rem); color: var(--ink-2); max-width: 36em; margin-bottom: 0; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: clamp(16px, 3vh, 28px); }
 
 /* quick-contact card */
-.quick {
-  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg); padding: 24px;
-}
-.quick-label { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-.quick-person { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-.quick-person .person-photo { width: 64px; height: 64px; }
-.quick-name { font: 700 1.15rem/1.25 var(--font-display); margin: 0 0 2px; }
+.quick { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 20px; }
+.quick-label { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.quick-person { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.quick-person .person-photo { width: 56px; height: 56px; }
+.quick-name { font: 700 1.1rem/1.25 var(--font-display); margin: 0 0 2px; }
 .quick-role { font-size: .875rem; color: var(--muted); margin: 0; line-height: 1.35; }
-.quick-actions { display: grid; gap: 8px; }
+.quick-actions { display: grid; gap: 7px; }
 .qa {
-  display: flex; align-items: center; gap: 12px; padding: 11px 14px;
+  display: flex; align-items: center; gap: 12px; padding: 9px 13px;
   border: 1px solid var(--rule); border-radius: 12px; background: var(--paper);
   color: var(--ink); text-decoration: none; transition: border-color .2s, background-color .2s, transform .2s;
 }
@@ -204,20 +240,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .qa-primary { background: var(--brand-solid); border-color: var(--brand-solid); color: #fff; }
 .qa-primary > .ico, .qa-primary small { color: rgba(255, 255, 255, .88); }
 .qa-primary:hover { background: var(--brand-strong); }
-.quick-note { display: flex; align-items: center; gap: 6px; margin: 14px 0 0; font-size: .8125rem; color: var(--muted); }
+.quick-note { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; font-size: .8125rem; color: var(--muted); }
 
 /* stat strip */
 .stats {
   display: grid; grid-template-columns: repeat(4, 1fr);
-  margin-top: clamp(28px, 4vw, 48px);
+  margin-top: clamp(18px, 3.6vh, 44px);
   background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
-.stat { padding: 20px 24px; border-left: 1px solid var(--rule); }
+.stat { padding: clamp(12px, 2vh, 20px) 22px; border-left: 1px solid var(--rule); }
 .stat:first-child { border-left: 0; }
-.stat-value { font: 700 clamp(1.9rem, 3.2vw, 2.7rem)/1 var(--font-body); color: var(--brand); margin-bottom: 8px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.stat-value { font: 700 clamp(1.7rem, min(3vw, 5vh), 2.6rem)/1 var(--font-body); color: var(--brand); margin-bottom: 6px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .stat-unit { font-size: .55em; margin-left: .12em; font-weight: 700; }
-.stat-label { font-weight: 600; margin-bottom: 4px; line-height: 1.35; font-size: .9375rem; }
+.stat-label { font-weight: 600; margin-bottom: 2px; line-height: 1.35; font-size: .9375rem; }
 .stat-src { font-size: .75rem; color: var(--muted); margin: 0; }
 
 @media (max-width: 960px) {
@@ -229,161 +265,174 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 @media (max-width: 759px) {
   .quick { display: none; } /* the sticky action bar carries the same three actions */
-  .cta-row { margin-top: 22px; }
-  .cta-row .btn { flex: 1 1 auto; justify-content: center; }
-  .stat { padding: 14px 16px; }
+  .lede { font-size: 1rem; line-height: 1.55; }
+  .cta-row { gap: 4px 8px; }
+  .hero .btn-ghost { border-color: transparent; padding-inline: .4em; font-size: .9375rem; text-decoration: underline; text-underline-offset: .2em; }
+
+  .hero .btn-ghost:hover { background: none; color: var(--ink); }
+  .stats {
+    display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
+    background: none; border: 0; box-shadow: none; border-radius: 0; gap: 8px;
+    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .stats::-webkit-scrollbar { display: none; }
+  .stat, .stat:nth-child(n) { flex: 0 0 42%; scroll-snap-align: start; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); }
+  .stat-value { font-size: 1.6rem; margin-bottom: 4px; }
+  .stat-label { font-size: .8125rem; line-height: 1.3; }
+  .stat-src { font-size: .6875rem; line-height: 1.3; }
 }
 
 /* =========================================================
    PROOF — why us (legacy · audience · platforms) + work
    ========================================================= */
-.why-grid { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 20px; align-items: stretch; }
-.why-card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 24px; display: flex; flex-direction: column; }
-.why-card h3 { font-size: 1.2rem; margin-bottom: 16px; }
-.why-card .src { margin: auto 0 0; padding-top: 12px; }
+.why-grid { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 18px; align-items: stretch; }
+.why-card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 20px 22px; display: flex; flex-direction: column; min-width: 0; }
+.why-card h3 { font-size: 1.15rem; margin-bottom: 12px; }
+.why-card .src { margin: auto 0 0; padding-top: 10px; }
 
 .why-legacy { background: var(--brand-strong); border-color: var(--brand-strong); color: #fff; }
 .why-legacy h3 { color: #fff; }
-.milestones { display: grid; gap: 14px; }
-.milestones li { display: grid; grid-template-columns: 4.2em 1fr; gap: 12px; align-items: baseline; }
-.ms-year { font: 700 1.3rem/1 var(--font-display); color: #fff; }
-.ms-text { font-size: .9375rem; color: rgba(255, 255, 255, .86); line-height: 1.45; }
-.why-quote { margin: auto 0 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .2); margin-top: 18px; font: italic 600 1.02rem/1.45 var(--font-display); color: #fff; }
+.milestones { display: grid; gap: 12px; }
+.milestones li { display: grid; grid-template-columns: 3.6em 1fr; gap: 10px; align-items: baseline; }
+.ms-year { font: 700 1.25rem/1 var(--font-display); color: #fff; }
+.ms-text { font-size: .9063rem; color: rgba(255, 255, 255, .86); line-height: 1.45; }
+.why-quote { margin: auto 0 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .2); margin-top: 14px; font: italic 600 .98rem/1.45 var(--font-display); color: #fff; }
 
-.bar-block + .bar-block { margin-top: 14px; }
-.mini-title { font-size: .8125rem; font-weight: 700; color: var(--muted); margin: 0 0 6px; letter-spacing: .04em; text-transform: uppercase; }
-.bar-list li { display: grid; grid-template-columns: minmax(96px, 40%) 1fr 3.2em; align-items: center; gap: 10px; padding: 4px 0; }
+.bar-block + .bar-block { margin-top: 12px; }
+.mini-title { font-size: .75rem; font-weight: 700; color: var(--muted); margin: 0 0 4px; letter-spacing: .04em; text-transform: uppercase; }
+.bar-list li { display: grid; grid-template-columns: minmax(96px, 40%) 1fr 3.2em; align-items: center; gap: 10px; padding: 3px 0; }
 .bar-label { font-size: .875rem; color: var(--ink-2); line-height: 1.3; }
 .bar-track { height: 8px; background: var(--bar-track); border-radius: 999px; overflow: hidden; }
-.bar-fill { display: block; height: 100%; width: var(--v); background: var(--bar); border-radius: 0 4px 4px 0; transform-origin: left; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.bar-fill { display: block; height: 100%; width: var(--v); background: var(--bar); border-radius: 0 4px 4px 0; transform-origin: left; transition: transform .9s var(--ease); }
 .js .bars:not(.is-in) .bar-fill { transform: scaleX(0); }
 .bar-value { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; font-size: .875rem; }
 
-.pf-list li { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.pf-list li { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
 .pf-list li:first-child { padding-top: 0; }
-.pf-ico { color: var(--brand); width: 20px; height: 20px; }
-.pf-name { font-size: .9375rem; font-weight: 500; }
+.pf-ico { color: var(--brand); width: 18px; height: 18px; }
+.pf-name { font-size: .9063rem; font-weight: 500; line-height: 1.3; }
 .pf-metric { font-size: .8125rem; font-weight: 700; color: var(--brand-strong); text-align: right; }
 
-.personas { display: flex; align-items: center; gap: 12px 16px; margin-top: 20px; flex-wrap: wrap; }
+.carousel-dots { display: none; }
+.personas { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
 .personas-label { margin: 0; font-weight: 700; font-size: .9375rem; }
 .persona-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.persona-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--rule); font-size: .875rem; font-weight: 500; white-space: nowrap; }
+.persona-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; background: var(--surface); border: 1px solid var(--rule); font-size: .875rem; font-weight: 500; white-space: nowrap; }
 .persona-chips .ico { color: var(--brand); }
 
-@media (max-width: 1000px) {
+@media (max-width: 1000px) and (min-width: 681px) {
   .why-grid { grid-template-columns: 1fr 1fr; }
   .why-legacy { grid-column: 1 / -1; }
   .milestones { grid-template-columns: repeat(3, 1fr); }
   .milestones li { grid-template-columns: 1fr; gap: 4px; }
 }
 @media (max-width: 680px) {
-  .why-grid { grid-template-columns: 1fr; }
-  .milestones { grid-template-columns: 1fr; }
-  .milestones li { grid-template-columns: 4.2em 1fr; gap: 12px; }
-  .personas { flex-direction: column; align-items: flex-start; }
-  .persona-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: calc(100% + var(--gutter) * 2); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-snap-type: x proximity; }
-  .persona-chips::-webkit-scrollbar { display: none; }
-  .persona-chips li { scroll-snap-align: start; }
+  /* the three cards become a swipe carousel */
+  .why-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; gap: 12px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .why-grid::-webkit-scrollbar { display: none; }
+  .why-card { scroll-snap-align: start; padding: 16px; }
+  .why-card h3 { margin-bottom: 10px; }
+  .pf-list li { padding: 5px 0; }
+  .pf-name { font-size: .875rem; }
+  .ms-text { font-size: .875rem; }
+  .carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+  .carousel-dots i { width: 7px; height: 7px; border-radius: 99px; background: var(--rule-strong); transition: width .25s var(--ease), background-color .25s; cursor: pointer; }
+  .carousel-dots i.is-on { width: 20px; background: var(--brand); }
+  .personas { grid-column: auto; scroll-snap-align: start; flex-direction: column; align-items: stretch; justify-content: center; gap: 14px; padding: 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); }
+  .personas-label { font: 700 1.15rem/1.3 var(--font-display); }
+  .persona-chips { flex-direction: column; gap: 8px; }
+  .persona-chips li { white-space: normal; border-radius: 12px; padding: 10px 12px; background: var(--paper); }
 }
 
 /* work */
-.work { background: var(--surface); }
-.work-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: stretch; }
-.case { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 26px; }
+.work-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: stretch; }
+.case { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 24px; }
 .case-sector { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
-.case h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); margin-bottom: 10px; }
+.case h3 { font-size: clamp(1.25rem, 2.1vw, 1.55rem); margin-bottom: 10px; }
 .case-solution { font-size: .9375rem; margin: 0; color: var(--ink-2); }
 .case-solution strong { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; margin-right: 4px; }
-.case-results { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; padding-top: 16px; border-top: 1px solid var(--rule); }
+.case-results { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; padding-top: 14px; border-top: 1px solid var(--rule); }
 .case-results div { display: flex; flex-direction: column-reverse; }
 .case-results dt { font-size: .8125rem; color: var(--muted); }
-.case-results dd { margin: 0; font: 700 clamp(1.6rem, 2.6vw, 2.1rem)/1.15 var(--font-body); color: var(--brand); }
+.case-results dd { margin: 0; font: 700 clamp(1.5rem, 2.5vw, 2rem)/1.15 var(--font-body); color: var(--brand); }
 .logos-wrap { display: flex; flex-direction: column; }
-.logos-title { font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.logos-title { font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .logos { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.logos li { display: grid; place-items: center; min-height: 64px; border: 1px dashed var(--rule-strong); border-radius: var(--radius-sm); font-size: .75rem; color: var(--muted); filter: grayscale(1); text-align: center; padding: 6px; }
+.logos li { display: grid; place-items: center; min-height: 60px; border: 1px dashed var(--rule-strong); border-radius: var(--radius-sm); font-size: .75rem; color: var(--muted); filter: grayscale(1); text-align: center; padding: 6px; }
 @media (max-width: 860px) {
-  .work-grid { grid-template-columns: 1fr; }
-  .logos li { min-height: 52px; }
+  .work-grid { grid-template-columns: 1fr; gap: 16px; }
+  .case { padding: 18px; gap: 14px; }
+  .logos { gap: 8px; }
+  .logos li { min-height: 44px; }
 }
 
 /* =========================================================
-   OFFERS — solutions + ad-format drawer
+   OFFERS 1 — ad-format explorer (always open)
    ========================================================= */
-.pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.pillar { border-radius: var(--radius-lg); padding: clamp(24px, 3vw, 34px); display: flex; flex-direction: column; }
-.pillar-1 { background: var(--surface); border: 1px solid var(--rule); border-top: 5px solid var(--brand); }
-.pillar-2 { background: var(--brand-solid); color: #fff; }
-.pillar-2 h3 { color: #fff; }
-.pillar-top { display: flex; align-items: center; justify-content: space-between; color: var(--brand); }
-.pillar-2 .pillar-top { color: #fff; }
-.pillar-tag { margin: 0; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: var(--brand-tint); color: var(--brand-strong); }
-.pillar-2 .pillar-tag { background: rgba(255, 255, 255, .16); color: #fff; }
-.pillar h3 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); margin-top: 18px; }
-.pillar > p { margin-bottom: 14px; }
-.ticks { margin: 0 0 18px; display: grid; gap: 8px; }
-.ticks li { display: flex; gap: 10px; align-items: flex-start; font-size: .9688rem; }
-.ticks .ico { margin-top: .28em; color: var(--accent); }
-.pillar-2 .ticks .ico { color: #fff; }
-.pillar-extra { display: flex; gap: 8px; align-items: flex-start; font-size: .875rem; color: var(--muted); margin: 0 0 20px; }
-.pillar-extra .ico { margin-top: .2em; color: var(--brand); }
-.pillar-actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
-@media (max-width: 860px) { .pillars { grid-template-columns: 1fr; } }
-
-.formats-drawer { margin-top: 20px; border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; }
-.formats-drawer > summary {
-  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px;
-  padding: 18px 22px; transition: background-color .2s;
-}
-.formats-drawer > summary::-webkit-details-marker { display: none; }
-.formats-drawer > summary:hover { background: var(--brand-tint); }
-.fd-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--brand-tint); color: var(--brand); flex: none; }
-.fd-text { flex: 1; display: flex; flex-direction: column; line-height: 1.35; }
-.fd-text strong { font-size: 1.0625rem; }
-.fd-text small { font-size: .875rem; color: var(--muted); }
-.fd-chev { width: 12px; height: 12px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); margin: -6px 6px 0; transition: transform .25s; flex: none; }
-.formats-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
-.formats-drawer[open] .fd-chev { transform: rotate(225deg); margin-top: 6px; }
-.drawer-body { padding: clamp(16px, 2.5vw, 24px); background: var(--paper); }
-
-/* gallery */
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.dev-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: 4px; margin-bottom: 16px; }
+.fx-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 14px; }
+.dev-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: 3px; }
 .dev-switch input, .fmt-list input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.dev-switch label { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: .9375rem; color: var(--ink-2); }
+.dev-switch label { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: .9375rem; color: var(--ink-2); transition: background-color .2s, color .2s; }
 .dev-switch input:checked + label { background: var(--ink); color: #fff; }
 .dev-switch input:focus-visible + label, .fmt-list input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
-.dev + .dev { margin-top: 32px; }
-.fmt-legend { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-.fmt-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.meta-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.meta-chips li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--brand-tint); color: var(--brand-strong); font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+
+.dev { display: grid; grid-template-columns: 230px minmax(0, 1fr) 270px; gap: 20px; align-items: start; }
+.fmt-legend { font-size: .8125rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; padding: 0; }
+.fmt-list { display: flex; flex-direction: column; gap: 6px; }
 .fmt-list label {
-  display: inline-flex; flex-direction: column; gap: 2px; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
   padding: 8px 12px; border-radius: 10px; border: 1px solid var(--rule); background: var(--surface);
   transition: border-color .2s, background-color .2s, color .2s;
 }
 .fmt-list label:hover { border-color: var(--brand); }
 .fmt-name { font-weight: 600; font-size: .875rem; line-height: 1.3; }
-.fmt-size { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fmt-size { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fmt-list input:checked + label { background: var(--brand-solid); border-color: var(--brand-solid); color: #fff; }
 .fmt-list input:checked + label .fmt-size { color: rgba(255, 255, 255, .85); }
-.dev-stage { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: start; }
-@media (max-width: 860px) { .dev-stage { grid-template-columns: 1fr; } }
-@media (max-width: 680px) {
-  .fmt-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1 - 16px); padding-inline: calc(var(--gutter) + 16px); }
-  .fmt-list::-webkit-scrollbar { display: none; }
-  .fmt-list label { flex: none; }
-  .fmt-name { white-space: nowrap; }
-}
+
+/* spec card: no description, just the facts */
+.fmt-specs { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.spec { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px 18px; }
+.spec h3 { font-size: 1.15rem; margin-bottom: 10px; }
+.spec dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.spec dl > div { min-width: 0; }
+.spec .dl-wide { grid-column: 1 / -1; padding-top: 10px; border-top: 1px solid var(--rule); }
+.spec dt { font-size: .75rem; color: var(--muted); margin-bottom: 2px; }
+.spec dd { margin: 0; font-weight: 600; font-size: .875rem; line-height: 1.35; overflow-wrap: anywhere; }
+.spec-cta { align-self: flex-start; }
+
+.all-specs { margin-top: 14px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
+.all-specs summary { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 9px 16px; font-weight: 600; font-size: .9063rem; color: var(--brand-strong); }
+.all-specs summary .ico { color: var(--brand); }
+.table-scroll { overflow-x: auto; padding: 0 16px 4px; }
+table { border-collapse: collapse; width: 100%; font-size: .8438rem; min-width: 680px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+thead th { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+tbody th { font-weight: 600; }
+.all-specs .note { margin: 10px 16px 14px; }
 
 /* mock wireframes */
-.mock { container-type: inline-size; position: relative; border-radius: var(--radius); background: #EAE5DB; overflow: hidden; }
+.mock { container-type: inline-size; position: relative; border-radius: var(--radius); background: #EAE5DB; overflow: hidden; min-width: 0; }
+/* the desktop wireframe never grows taller than the screen allows */
+.dev-desktop .mock-desktop { width: min(100%, calc((100svh - var(--header-h) - var(--bar-h) - 2 * var(--sec-pad) - 150px) / .8)); min-width: 380px; justify-self: center; }
 .z {
+  position: relative;
   display: flex; align-items: center; justify-content: center;
   background: repeating-linear-gradient(135deg, #E9E3D8 0 6px, #F4F0E8 6px 12px);
   border: 1px dashed var(--rule-strong); border-radius: 6px; color: #8A8274;
   font-size: 12px; font-weight: 600; transition: background-color .3s, color .3s, opacity .3s, border-color .3s;
 }
+/* highlight ring on the selected slot: transform + opacity only, so it stays off the main thread */
+.z::after { position: absolute; inset: -3px; border: 2px solid var(--brand); border-radius: 8px; pointer-events: none; animation: ring 2.2s ease-out infinite; }
+.js .gallery:not(.is-live) .z::after { animation-play-state: paused; }
+@keyframes ring { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.05); } }
 .z-tag { padding: 2px 6px; white-space: nowrap; }
 .mock-desktop { display: grid; grid-template-columns: 7cqw 1fr 7cqw; gap: 1.4cqw; padding: 2cqw; }
 .m-skin { border-radius: 6px; }
@@ -409,18 +458,21 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   position: absolute; inset: 16% 24%; z-index: 2; border-style: solid;
   box-shadow: 0 0 0 100cqw rgba(20, 18, 15, .45), var(--shadow-lg); pointer-events: none;
 }
+.z-overlay::after { display: none; }
 .mock-desktop .z-overlay { inset: auto; top: 50%; left: 50%; width: 52%; aspect-ratio: 4 / 3; transform: translate(-50%, -50%); }
-.mock-mobile { display: flex; justify-content: center; padding: 24px 16px; }
+.mock-mobile { display: flex; justify-content: center; padding: 18px 12px; }
 .phone {
-  position: relative; width: min(280px, 86%); aspect-ratio: 9 / 18.5; overflow: hidden;
-  background: #fff; border: 10px solid #1D1C1A; border-radius: 36px; padding: 14px 12px 0;
+  position: relative; width: min(250px, 90%); aspect-ratio: 9 / 18.5; overflow: hidden;
+  background: #fff; border: 9px solid #1D1C1A; border-radius: 32px; padding: 12px 10px 0;
   display: flex; flex-direction: column; gap: 2cqw;
   container-type: inline-size;
 }
-.phone .m-nav { padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
-.phone .m-logo { font-size: 14px; }
-.phone .m-h { height: 10px; }
+.phone .z { font-size: clamp(8px, 4.6cqw, 12px); }
+.phone .m-nav { padding-bottom: 5px; border-bottom: 1px solid var(--rule); }
+.phone .m-logo { font-size: clamp(10px, 6cqw, 14px); }
+.phone .m-h { height: 4cqw; min-height: 6px; }
 .phone .m-img { aspect-ratio: 3 / 1; }
+.phone .m-lines i { height: 2.4cqw; min-height: 4px; margin-bottom: 2.4cqw; }
 .phone .m-short { display: none; }
 .z-m-banner { height: 15cqw; flex: none; }
 .z-m-mrec { height: 33cqw; flex: none; }
@@ -428,91 +480,149 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .z-m-scroll { height: 25cqw; flex: none; }
 .z-sticky { position: absolute; left: 0; right: 0; bottom: 0; height: 14cqw; border-radius: 0; z-index: 1; }
 .phone .z-overlay { inset: 12% 8%; }
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 45%, transparent); }
-  50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--brand) 0%, transparent); }
+
+/* mobile device view next to its spec */
+.dev-mobile { grid-template-columns: 230px minmax(0, 1fr) 270px; }
+
+@media (max-width: 1100px) and (min-width: 760px) {
+  .dev { grid-template-columns: 200px minmax(0, 1fr); }
+  .fmt-specs { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+  .fmt-specs .spec { flex: 1; }
+}
+@media (max-width: 759px) {
+  .fx-controls { flex-wrap: nowrap; gap: 8px; margin-bottom: 10px; }
+  .dev-switch { flex: none; }
+  .dev-switch label { padding: 6px 11px; font-size: .875rem; gap: 6px; }
+  .meta-chips { flex: 1; min-width: 0; margin-left: 0; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .meta-chips::-webkit-scrollbar { display: none; }
+  .meta-chips li { font-size: .75rem; padding: 4px 10px; }
+  .dev, .dev-mobile { grid-template-columns: minmax(0, 41%) minmax(0, 1fr); gap: 12px; }
+  .fmt-legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .fmt-list {
+    grid-column: 1 / -1; flex-direction: row; gap: 6px;
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .fmt-list::-webkit-scrollbar { display: none; }
+  .fmt-list label { flex: none; flex-direction: column; align-items: flex-start; gap: 0; padding: 6px 11px; }
+  .fmt-name { white-space: nowrap; font-size: .8125rem; }
+  .fmt-size { font-size: .6875rem; }
+  .mock-mobile { padding: 0; background: none; border-radius: 0; }
+  .phone { width: 100%; border-width: 7px; border-radius: 24px; padding: 8px 7px 0; }
+  .dev-desktop .mock-desktop { grid-column: 1 / -1; width: 100%; }
+  .dev-desktop .fmt-specs { grid-column: 1 / -1; }
+  .fmt-specs { gap: 10px; }
+  .spec { padding: 12px; }
+  .spec h3 { font-size: 1rem; margin-bottom: 8px; }
+  .spec dl { grid-template-columns: 1fr; gap: 8px; }
+  .spec .dl-wide { padding-top: 8px; }
+  .spec dd { font-size: .8125rem; }
+  .spec-cta { font-size: .875rem; padding: .6em .9em; }
+  .all-specs { margin-top: 12px; }
 }
 
-/* spec card + table */
-.fmt-specs { min-width: 0; }
-.spec { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 22px; }
-.spec + .spec { margin-top: 12px; }
-@supports selector(:has(*)) { .spec + .spec { margin-top: 0; } }
-.spec h3 { font-size: 1.25rem; }
-.spec p { color: var(--ink-2); font-size: .9375rem; }
-.spec dl { margin: 16px 0 0; display: grid; border-top: 1px solid var(--rule); }
-.spec dl > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: .9063rem; }
-.spec dt { color: var(--muted); }
-.spec dd { margin: 0; font-weight: 600; }
-.all-specs { margin-top: 18px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
-.all-specs summary { cursor: pointer; padding: 14px 18px; font-weight: 600; font-size: .9375rem; }
-.table-scroll { overflow-x: auto; padding: 0 18px 18px; }
-table { border-collapse: collapse; width: 100%; font-size: .8438rem; min-width: 680px; }
-th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-thead th { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-tbody th { font-weight: 600; }
-.drawer-body .note { margin: 12px 0 0; }
+/* =========================================================
+   OFFERS 2 — branded content
+   ========================================================= */
+.branded-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.branded-text { font-size: clamp(1.0625rem, 1.5vw, 1.2rem); color: var(--ink-2); margin-bottom: 16px; }
+.ticks { margin: 0 0 22px; display: grid; gap: 10px; }
+.ticks li { display: flex; gap: 10px; align-items: flex-start; font-size: .9688rem; line-height: 1.45; }
+.ticks .ico { margin-top: .22em; color: var(--accent); }
+.feed-mock { padding: clamp(12px, 2vw, 20px); max-width: 500px; justify-self: end; width: 100%; }
+.feed-page { background: #fff; border-radius: 10px; padding: 14px; display: grid; gap: 10px; }
+.feed-page .m-nav { padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.feed-page .m-logo { font-size: 15px; }
+.feed-page .m-navlines i { width: 34px; }
+.feed-row { display: grid; grid-template-columns: minmax(64px, 26%) 1fr; gap: 12px; align-items: center; padding: 6px; border-radius: 10px; border: 1px solid transparent; }
+.feed-thumb { aspect-ratio: 16 / 10; border-radius: 6px; background: linear-gradient(135deg, #DCD5C8, #EDE8DF); }
+.feed-lines { display: grid; gap: 6px; }
+.feed-lines i { display: block; height: 7px; border-radius: 4px; background: #E6E0D5; }
+.feed-lines i:first-child { background: #2B2925; height: 9px; width: 90%; }
+.feed-lines i:last-child { width: 60%; }
+.feed-sponsored { background: var(--brand-tint); border-color: var(--brand); box-shadow: 0 6px 18px color-mix(in srgb, var(--brand) 22%, transparent); }
+.feed-sponsored .feed-thumb { background: var(--brand-solid); }
+.feed-sponsored b { font-size: 11px; font-weight: 700; color: var(--brand-strong); letter-spacing: .02em; }
+.feed-sponsored .feed-lines i:first-of-type { background: var(--brand-strong); height: 9px; width: 90%; }
+.feed-fade { opacity: .45; }
+@media (max-height: 720px) { .feed-fade { display: none; } }
+@media (max-width: 860px) {
+  .branded-grid { grid-template-columns: 1fr; gap: 18px; }
+  .branded-text { font-size: 1rem; margin-bottom: 12px; }
+  .ticks { gap: 8px; margin-bottom: 16px; }
+  .ticks li { font-size: .9375rem; }
+  .feed-mock { padding: 10px; }
+  .feed-page { padding: 10px; gap: 6px; }
+  .feed-row { padding: 4px; }
+  .feed-mock { justify-self: stretch; max-width: none; }
+  .feed-row:not(.feed-sponsored) { display: none; }
+}
 
 /* =========================================================
    CONTACT — the destination
    ========================================================= */
-.contact { background: linear-gradient(180deg, var(--brand-tint), var(--paper)); }
-.steps-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 24px; }
-.steps-strip li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; }
-.ss-n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--brand-solid); color: #fff; font-weight: 700; font-size: .875rem; flex: none; }
-.ss-text { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
-.ss-text strong { font-size: .9375rem; }
-.ss-text small { font-size: .8125rem; color: var(--muted); }
+.section.contact { background: linear-gradient(180deg, var(--brand-tint), var(--paper)); }
+.steps-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.steps-strip li { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; flex: 1 1 0; min-width: max-content; }
+.ss-n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand-solid); color: #fff; font-weight: 700; font-size: .8125rem; flex: none; }
+.ss-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.ss-text strong { font-size: .875rem; }
+.ss-text small { font-size: .75rem; color: var(--muted); }
 
-.contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: start; }
-.people { display: grid; gap: 12px; }
-.person { display: flex; gap: 16px; align-items: flex-start; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; align-items: start; }
+.people { display: grid; gap: 10px; }
+.person { display: flex; gap: 14px; align-items: flex-start; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 13px 16px; box-shadow: var(--shadow); }
 .person-photo { border-radius: 50%; object-fit: cover; flex: none; border: 3px solid var(--brand-tint); }
-.person .person-photo { width: 64px; height: 64px; }
+.person .person-photo { width: 52px; height: 52px; }
 .person-body { min-width: 0; }
-.person-name { font-size: 1.125rem; margin-bottom: 2px; }
-.person-role { font-weight: 600; color: var(--brand-strong); margin-bottom: 8px; font-size: .9375rem; line-height: 1.4; }
+.person-name { font-size: 1.0625rem; margin-bottom: 1px; }
+.person-role { font-weight: 600; color: var(--brand-strong); margin-bottom: 6px; font-size: .875rem; line-height: 1.4; }
 .person-area { font-weight: 400; color: var(--muted); }
-.person-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.person-links a { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); text-decoration: none; font-size: .9063rem; overflow-wrap: anywhere; }
+.person-links { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.person-links a { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); text-decoration: none; font-size: .875rem; overflow-wrap: anywhere; min-height: 28px; }
 .person-links a:hover { color: var(--brand-solid); text-decoration: underline; }
 .person-links .ico { color: var(--brand); }
 
-.enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 30px); box-shadow: var(--shadow); scroll-margin-top: calc(var(--header-h) + 16px); }
-.enquiry h3, .form-intro, .enquiry .btn, .form-fallback, .field-wide { grid-column: 1 / -1; }
-.enquiry h3 { font-size: 1.4rem; margin: 0; }
-.form-intro { color: var(--muted); font-size: .875rem; margin: 0 0 4px; }
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field label { font-size: .875rem; font-weight: 600; color: var(--ink-2); }
+.enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: clamp(16px, 2.4vw, 24px); box-shadow: var(--shadow); scroll-margin-top: calc(var(--bar-h) + 12px); }
+.enquiry h3, .form-foot, .field-wide { grid-column: 1 / -1; }
+.enquiry h3 { font-size: 1.25rem; margin: 0; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: .8125rem; font-weight: 600; color: var(--ink-2); }
 .opt { font-weight: 400; color: var(--muted); }
 .field input, .field select, .field textarea {
   font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper);
-  border: 1px solid var(--rule-strong); border-radius: 10px; padding: 10px 12px; width: 100%;
+  border: 1px solid var(--rule-strong); border-radius: 10px; padding: 8px 11px; width: 100%;
 }
+.field textarea { resize: vertical; min-height: 64px; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid color-mix(in srgb, var(--brand) 30%, transparent); border-color: var(--brand); }
-.enquiry .btn { justify-self: start; margin-top: 4px; }
-.form-fallback { font-size: .8438rem; color: var(--muted); margin: 0; }
-@media (max-width: 960px) { .steps-strip { grid-template-columns: repeat(2, 1fr); } }
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 2px; }
+.form-fallback { font-size: .8125rem; color: var(--muted); margin: 0; flex: 1 1 220px; line-height: 1.45; }
 @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
-@media (max-width: 520px) {
-  .steps-strip li { padding: 10px; gap: 8px; }
-  .ss-n { width: 26px; height: 26px; }
-  .enquiry { grid-template-columns: 1fr; }
-  .enquiry .btn { justify-self: stretch; justify-content: center; }
-  .person { padding: 14px; gap: 12px; }
-  .person .person-photo { width: 52px; height: 52px; }
+@media (max-width: 759px) {
+  .steps-strip { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); margin-bottom: 12px; }
+  .steps-strip::-webkit-scrollbar { display: none; }
+  .steps-strip li { flex: none; }
+  .person { padding: 12px; gap: 12px; }
+  .person .person-photo { width: 44px; height: 44px; }
+  .person-name { font-size: 1rem; }
+  .person-role { font-size: .8125rem; margin-bottom: 4px; }
 }
+@media (max-width: 520px) {
+  .enquiry { gap: 8px 10px; padding: 14px; }
+  .form-foot .btn { width: 100%; justify-content: center; }
+  .field label { font-size: .75rem; }
+}
+@media (max-width: 339px) { .enquiry { grid-template-columns: 1fr; } }
 
 /* =========================================================
    SUPPORTING — FAQ, sister brand, footer
    ========================================================= */
-.faq-grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
-.faq-grid .section-head { position: sticky; top: calc(var(--header-h) + 24px); margin-bottom: 0; }
+.faq-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 4vw, 48px); align-items: start; }
 .faq-list { border-top: 1px solid var(--rule-strong); }
 .faq-item { border-bottom: 1px solid var(--rule-strong); }
 .faq-item summary {
   list-style: none; cursor: pointer; position: relative;
-  padding: 16px 40px 16px 0; font: 600 1.0625rem/1.4 var(--font-body);
+  padding: 13px 36px 13px 0; font: 600 1rem/1.4 var(--font-body);
 }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::after {
@@ -521,13 +631,14 @@ tbody th { font-weight: 600; }
   color: var(--brand); transition: transform .25s;
 }
 .faq-item[open] summary::after { transform: rotate(45deg); }
-.faq-item p { color: var(--ink-2); padding-right: 40px; margin-bottom: 18px; font-size: .9688rem; }
+.faq-item p { color: var(--ink-2); padding-right: 36px; margin-bottom: 14px; font-size: .9375rem; }
 @media (max-width: 860px) {
-  .faq-grid { grid-template-columns: 1fr; }
-  .faq-grid .section-head { position: static; margin-bottom: 8px; }
+  .faq-cols { grid-template-columns: 1fr; }
+  .faq-list + .faq-list { border-top: 0; }
+  .faq-item summary { padding-block: 10px; font-size: .9375rem; line-height: 1.35; }
 }
 
-.sister { background: var(--brand-solid); color: #fff; padding-block: 28px; }
+.sister { background: var(--brand-solid); color: #fff; padding-block: 26px; }
 .sister-inner { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
 .sister h2 { color: #fff; font-size: 1.3rem; margin: 0; }
 .sister p { margin: 0; color: rgba(255, 255, 255, .88); flex: 1 1 320px; font-size: .9688rem; }
@@ -551,10 +662,9 @@ tbody th { font-weight: 600; }
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
     display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px;
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-    background: color-mix(in srgb, var(--surface) 96%, transparent);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    background: var(--surface);
     border-top: 1px solid var(--rule); box-shadow: 0 -8px 24px rgba(26, 25, 22, .08);
-    transition: transform .25s ease;
+    transition: transform .25s var(--ease);
   }
   .action-bar.is-hidden { transform: translateY(110%); }
   .action-bar a {
@@ -567,15 +677,45 @@ tbody th { font-weight: 600; }
   .action-bar .ab-primary .ico { color: #fff; }
 }
 
+/* ---------- short laptop screens: tighten so each section still fits ---------- */
+@media (min-width: 901px) and (max-height: 720px) {
+  :root { --bar-h: 54px; --sec-pad: 16px; }
+  .why-card { padding: 16px 18px; }
+  .milestones { gap: 9px; }
+  .pf-list li { padding: 5px 0; }
+  .steps-strip { margin-bottom: 12px; }
+  .person { padding: 10px 14px; }
+  .people { gap: 8px; }
+  .enquiry { gap: 8px 14px; padding: 16px 18px; }
+  .field textarea { min-height: 54px; }
+  .hero-grid { gap: 32px; }
+  .quick { padding: 16px 18px; }
+  .quick-person { margin-bottom: 10px; }
+  .qa { padding: 7px 12px; }
+  .steps-strip li { padding-block: 4px; }
+}
+
+/* ---------- small phones ---------- */
+@media (max-width: 380px) {
+  .hero h1 { font-size: 1.95rem; }
+  .lede { font-size: .9688rem; }
+  .crumbs ol { margin-bottom: 8px; }
+  .eyebrow { margin-bottom: 8px; }
+  .why-card { padding: 14px; }
+  .milestones { gap: 9px; }
+  .spec { padding: 10px; }
+}
+
 /* ---------- Kannada typography ---------- */
-:lang(kn) body, body:lang(kn) { line-height: 1.75; }
+:lang(kn) body, body:lang(kn) { line-height: 1.7; }
 :lang(kn) h1, :lang(kn) h2, :lang(kn) h3, :lang(kn) h4 { line-height: 1.4; letter-spacing: 0; }
-:lang(kn) .hero h1 { font-size: clamp(2rem, 4.6vw, 3.5rem); line-height: 1.25; }
+:lang(kn) .hero h1 { font-size: clamp(1.75rem, min(4.4vw, 6.2vh), 3.3rem); line-height: 1.25; }
+:lang(kn) .bar-inner h2 { line-height: 1.35; }
 :lang(kn) .eyebrow, :lang(kn) .quick-label, :lang(kn) .mini-title, :lang(kn) .logos-title { letter-spacing: .02em; text-transform: none; }
-:lang(kn) .eyebrow { font-size: .9rem; }
-:lang(kn) .fmt-legend, :lang(kn) .pillar-tag, :lang(kn) .case-sector, :lang(kn) thead th, :lang(kn) .case-solution strong { letter-spacing: .02em; text-transform: none; }
-:lang(kn) .stat-label { line-height: 1.5; }
-:lang(kn) .ms-text, :lang(kn) .why-quote { line-height: 1.6; }
+:lang(kn) .eyebrow { font-size: .875rem; }
+:lang(kn) .case-sector, :lang(kn) thead th, :lang(kn) .case-solution strong { letter-spacing: .02em; text-transform: none; }
+:lang(kn) .stat-label { line-height: 1.45; }
+:lang(kn) .ms-text, :lang(kn) .why-quote { line-height: 1.55; }
 
 /* ---------- motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -586,8 +726,9 @@ tbody th { font-weight: 600; }
 
 /* ---------- print ---------- */
 @media print {
-  .site-header, .formats-drawer, .enquiry, .sister, .skip, .action-bar, .quick { display: none !important; }
-  .why-legacy, .pillar-2 { background: #fff !important; color: #000 !important; }
+  .site-header, .enquiry, .sister, .skip, .action-bar, .quick, .carousel-dots { display: none !important; }
+  .section-bar { position: static; }
+  .why-legacy { background: #fff !important; color: #000 !important; }
 }
 
 
@@ -618,10 +759,23 @@ tbody th { font-weight: 600; }
   .dev-mobile:has(#f-m-scroll:checked) .z-m-scroll,
   .dev-mobile:has(#f-m-native:checked) .z-m-native,
   .dev-mobile:has(#f-m-sticky:checked) .z-m-sticky,
-  .dev-mobile:has(#f-m-interstitial:checked) .z-m-interstitial { background: var(--brand-solid); border-color: var(--brand-solid); color: #fff; animation: pulse 2.4s ease-in-out infinite; }
+  .dev-mobile:has(#f-m-interstitial:checked) .z-m-interstitial { background: var(--brand-solid); border-color: var(--brand-solid); color: #fff; }
+  .dev-desktop:has(#f-billboard:checked) .z-billboard::after,
+  .dev-desktop:has(#f-leaderboard:checked) .z-leaderboard::after,
+  .dev-desktop:has(#f-mpu:checked) .z-mpu::after,
+  .dev-desktop:has(#f-halfpage:checked) .z-halfpage::after,
+  .dev-desktop:has(#f-skinner:checked) .z-skinner::after,
+  .dev-desktop:has(#f-interstitial:checked) .z-interstitial::after,
+  .dev-desktop:has(#f-native:checked) .z-native::after,
+  .dev-mobile:has(#f-m-banner:checked) .z-m-banner::after,
+  .dev-mobile:has(#f-m-mrec:checked) .z-m-mrec::after,
+  .dev-mobile:has(#f-m-scroll:checked) .z-m-scroll::after,
+  .dev-mobile:has(#f-m-native:checked) .z-m-native::after,
+  .dev-mobile:has(#f-m-sticky:checked) .z-m-sticky::after,
+  .dev-mobile:has(#f-m-interstitial:checked) .z-m-interstitial::after { content: ""; }
   .z-overlay { opacity: 0; }
   .dev-desktop:has(#f-interstitial:checked) .z-interstitial,
-  .dev-mobile:has(#f-m-interstitial:checked) .z-m-interstitial { opacity: 1; animation: none; }
+  .dev-mobile:has(#f-m-interstitial:checked) .z-m-interstitial { opacity: 1; }
   .gallery:has(#dev-mobile:checked) .dev-desktop,
   .gallery:has(#dev-desktop:checked) .dev-mobile { display: none; }
 }
@@ -755,7 +909,7 @@ tbody th { font-weight: 600; }
           "name": "ಯಾವ ಕ್ರಿಯೇಟಿವ್ ಅಳತೆಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತೀರಿ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ಪ್ರಮಾಣಿತ ಐಎಬಿ ಅಳತೆಗಳಲ್ಲಿ JPG, PNG, GIF ಮತ್ತು HTML5 ಕ್ರಿಯೇಟಿವ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತೇವೆ. ಈ ಪುಟದಲ್ಲಿ ‘ಜಾಹೀರಾತು ಮಾದರಿಗಳನ್ನು ನೋಡಿ’ ತೆರೆದು ಅಳತೆ ಮತ್ತು ಸ್ಥಾನಗಳನ್ನು ನೋಡಿ. ಬುಕಿಂಗ್ ವೇಳೆ ಆ್ಯಡ್-ಆಪ್ಸ್ ತಂಡ ಪೂರ್ಣ ವಿವರ ಹಂಚಿಕೊಳ್ಳುತ್ತದೆ."
+            "text": "ಪ್ರಮಾಣಿತ ಐಎಬಿ ಅಳತೆಗಳಲ್ಲಿ JPG, PNG, GIF ಮತ್ತು HTML5 ಕ್ರಿಯೇಟಿವ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತೇವೆ. ಅಳತೆ ಮತ್ತು ಸ್ಥಾನಗಳಿಗಾಗಿ ಈ ಪುಟದ ‘ಜಾಹೀರಾತು ಮಾದರಿ’ ವಿಭಾಗ ನೋಡಿ. ಬುಕಿಂಗ್ ವೇಳೆ ಆ್ಯಡ್-ಆಪ್ಸ್ ತಂಡ ಪೂರ್ಣ ವಿವರ ಹಂಚಿಕೊಳ್ಳುತ್ತದೆ."
           }
         },
         {
@@ -798,7 +952,8 @@ tbody th { font-weight: 600; }
       <ul>
         <li><a href="#why">ಪ್ರಜಾವಾಣಿ ಏಕೆ</a></li>
         <li><a href="#work">ಯಶೋಗಾಥೆ</a></li>
-        <li><a href="#solutions">ಪರಿಹಾರಗಳು</a></li>
+        <li><a href="#formats">ಜಾಹೀರಾತು ಮಾದರಿ</a></li>
+        <li><a href="#branded">ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್</a></li>
         <li><a href="#contact">ಸಂಪರ್ಕ</a></li>
         <li><a href="#faq">ಪ್ರಶ್ನೋತ್ತರ</a></li>
       </ul>
@@ -874,14 +1029,15 @@ tbody th { font-weight: 600; }
 
   <!-- PROOF -->
   <section id="why" class="section why" aria-labelledby="why-title">
-    <div class="wrap">
-      
-      <div class="section-head ">
+    
+    <div class="section-bar" data-bar>
+      <div class="wrap bar-inner">
         <p class="eyebrow">ಪ್ರಜಾವಾಣಿ ಏಕೆ?</p>
         <h2 id="why-title">ಏಳು ದಶಕಗಳ ವಿಶ್ವಾಸ, ಪ್ರತಿ ಪರದೆಯಲ್ಲೂ</h2>
-        <p class="intro">1948ರಿಂದ ಕರ್ನಾಟಕ ನಂಬಿರುವ ಪತ್ರಿಕೋದ್ಯಮದ ಜೊತೆಯಲ್ಲೇ ನಿಮ್ಮ ಸಂದೇಶ – ಓದುಗರು ಎಲ್ಲಿದ್ದರೂ ಅವರನ್ನು ತಲುಪುತ್ತದೆ.</p>
       </div>
-      <div class="why-grid">
+    </div>
+    <div class="wrap section-body">
+      <div class="why-grid" data-carousel data-label="ಏಳು ದಶಕಗಳ ವಿಶ್ವಾಸ, ಪ್ರತಿ ಪರದೆಯಲ್ಲೂ">
         <div class="why-card why-legacy">
           <h3>ಕರ್ನಾಟಕದ ಹೆಮ್ಮೆಯ ಸಂಸ್ಥೆ</h3>
           <ol class="milestones">
@@ -927,28 +1083,30 @@ tbody th { font-weight: 600; }
           </ul>
           <p class="src">ಮೂಲ: <span class="ph" data-ph="pf-src">ಆಂತರಿಕ ಅನಾಲಿಟಿಕ್ಸ್, ತಿಂಗಳು ವರ್ಷ</span></p>
         </div>
-      </div>
 
-      <div class="personas">
-        <p class="personas-label">ಬ್ರ್ಯಾಂಡ್‌ಗಳು ನಮ್ಮ ಮೂಲಕ ತಲುಪುವವರು:</p>
-        <ul class="persona-chips">
-          <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg><span>ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಉದ್ಯೋಗಾಕಾಂಕ್ಷಿಗಳು</span></li>
-          <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21v-9"/><path d="M12 12C12 7 8 5 4 5c0 4 3 7 8 7z"/><path d="M12 14c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><span>ರೈತರು ಮತ್ತು ಗ್ರಾಮೀಣ ಕುಟುಂಬಗಳು</span></li>
-          <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="10" height="18"/><path d="M14 9h6v12h-6M7 7h4M7 11h4M7 15h4"/></svg><span>ನಗರದ ವೃತ್ತಿಪರರು ಮತ್ತು ಉದ್ಯಮಿಗಳು</span></li>
-          <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>ಕುಟುಂಬದ ಖರೀದಿ ನಿರ್ಧಾರಕರು</span></li>
-        </ul>
+        <div class="personas">
+          <p class="personas-label">ಬ್ರ್ಯಾಂಡ್‌ಗಳು ನಮ್ಮ ಮೂಲಕ ತಲುಪುವವರು:</p>
+          <ul class="persona-chips">
+            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg><span>ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಉದ್ಯೋಗಾಕಾಂಕ್ಷಿಗಳು</span></li>
+            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21v-9"/><path d="M12 12C12 7 8 5 4 5c0 4 3 7 8 7z"/><path d="M12 14c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><span>ರೈತರು ಮತ್ತು ಗ್ರಾಮೀಣ ಕುಟುಂಬಗಳು</span></li>
+            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="10" height="18"/><path d="M14 9h6v12h-6M7 7h4M7 11h4M7 15h4"/></svg><span>ನಗರದ ವೃತ್ತಿಪರರು ಮತ್ತು ಉದ್ಯಮಿಗಳು</span></li>
+            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>ಕುಟುಂಬದ ಖರೀದಿ ನಿರ್ಧಾರಕರು</span></li>
+          </ul>
+        </div>
       </div>
+      <div class="carousel-dots" data-dots aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
   <section id="work" class="section work" aria-labelledby="work-title">
-    <div class="wrap">
-      
-      <div class="section-head ">
+    
+    <div class="section-bar" data-bar>
+      <div class="wrap bar-inner">
         <p class="eyebrow">ಯಶೋಗಾಥೆ</p>
         <h2 id="work-title">ಫಲ ನೀಡಿದ ಅಭಿಯಾನಗಳು</h2>
-        
       </div>
+    </div>
+    <div class="wrap section-body">
       <div class="work-grid">
         <article class="case" aria-labelledby="case-title">
           <div class="case-body">
@@ -976,81 +1134,42 @@ tbody th { font-weight: 600; }
     </div>
   </section>
 
-  <!-- OFFERS -->
-  <section id="solutions" class="section solutions" aria-labelledby="solutions-title">
-    <div class="wrap">
-      
-      <div class="section-head ">
-        <p class="eyebrow">ಪರಿಹಾರಗಳು</p>
-        <h2 id="solutions-title">ಪ್ರಜಾವಾಣಿಯೊಂದಿಗೆ ಬೆಳೆಯಲು ಎರಡು ದಾರಿ</h2>
+  <!-- OFFERS 1: display & high-impact = the interactive format explorer -->
+  <section id="formats" class="section formats" aria-labelledby="formats-title">
+    
+    <div class="section-bar" data-bar>
+      <div class="wrap bar-inner">
+        <p class="eyebrow">ಡಿಸ್‌ಪ್ಲೇ ಮತ್ತು ಹೈ-ಇಂಪ್ಯಾಕ್ಟ್</p>
+        <h2 id="formats-title">ಕಣ್ಣಿಗೆ ಬೀಳುವ ಜಾಹೀರಾತು ಮಾದರಿಗಳು</h2>
+      </div>
+    </div>
+    <div class="wrap section-body">
+      <div class="gallery" data-gallery>
+        <div class="fx-controls">
+          <fieldset class="dev-switch">
+            <legend class="sr-only">ಸಾಧನ</legend>
+            <input type="radio" name="device" id="dev-desktop" value="desktop" checked><label for="dev-desktop"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg> ಡೆಸ್ಕ್‌ಟಾಪ್</label>
+            <input type="radio" name="device" id="dev-mobile" value="mobile"><label for="dev-mobile"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg> ಮೊಬೈಲ್</label>
+          </fieldset>
+          <ul class="meta-chips">
+            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ನೇರ ಮತ್ತು ಪ್ರೋಗ್ರಾಮ್ಯಾಟಿಕ್</span></li>
+            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ನಗರ, ಜಿಲ್ಲಾ ಟಾರ್ಗೆಟಿಂಗ್</span></li>
+            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ವಿಭಾಗ, ಸಾಧನ, ಓದುಗರ ಗುಂಪು</span></li>
+          </ul>
+        </div>
         
-      </div>
-      <div class="pillars">
-        <article class="pillar pillar-1" aria-labelledby="pillar-display">
-          <div class="pillar-top">
-            <svg class="ico ico-lg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10v4h4l9 5V5L7 10H3z"/><path d="M19 9a4 4 0 0 1 0 6"/></svg>
-            <p class="pillar-tag">ಗೋಚರತೆ ಮತ್ತು ವ್ಯಾಪ್ತಿ</p>
-          </div>
-          <h3 id="pillar-display">ಡಿಸ್‌ಪ್ಲೇ ಮತ್ತು ಹೈ-ಇಂಪ್ಯಾಕ್ಟ್ ಜಾಹೀರಾತು</h3>
-          <p>ಮುಖಪುಟ, ವಿಭಾಗಗಳು ಮತ್ತು ಸುದ್ದಿ ಪುಟಗಳಲ್ಲಿ ಪ್ರೀಮಿಯಂ ಜಾಗಗಳು. ನೇರವಾಗಿ ಅಥವಾ ಪ್ರೋಗ್ರಾಮ್ಯಾಟಿಕ್ ಒಪ್ಪಂದಗಳ ಮೂಲಕ ಕಾಯ್ದಿರಿಸಿ.</p>
-          <ul class="ticks">
-            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ಮುಖಪುಟದಲ್ಲಿ ಮಾಸ್ಟ್‌ಹೆಡ್ ಮತ್ತು ಬಿಲ್‌ಬೋರ್ಡ್ ಟೇಕ್‌ಓವರ್</span></li>
-            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ಬಿಡುಗಡೆ ದಿನಕ್ಕೆ ರೋಡ್‌ಬ್ಲಾಕ್, ಸ್ಕಿನ್ನರ್ ಮತ್ತು ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</span></li>
-            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ಚುನಾವಣೆ, ಕ್ರಿಕೆಟ್, ಬಜೆಟ್, ದಸರಾ ಮತ್ತು ಹಬ್ಬಗಳ ಸುತ್ತ ವಿಶೇಷ ಟೇಕ್‌ಓವರ್</span></li>
-          </ul>
-          <p class="pillar-extra"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>ನಗರ ಅಥವಾ ಜಿಲ್ಲೆ, ವಿಭಾಗ, ಸಾಧನ ಮತ್ತು ಓದುಗರ ಗುಂಪಿನ ಆಧಾರದಲ್ಲಿ ಟಾರ್ಗೆಟ್ ಮಾಡಿ.</span></p>
-          <div class="pillar-actions">
-            <a class="btn btn-primary" href="#contact" data-track="solution-display">ಡಿಸ್‌ಪ್ಲೇ ಅಭಿಯಾನ ಯೋಜಿಸಿ <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="text-link" href="#formats" data-open-formats data-track="open-formats"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/></svg> ಜಾಹೀರಾತು ಮಾದರಿಗಳನ್ನು ನೋಡಿ</a>
-          </div>
-        </article>
-        <article class="pillar pillar-2" aria-labelledby="pillar-branded">
-          <div class="pillar-top">
-            <svg class="ico ico-lg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>
-            <p class="pillar-tag">ಕಥನ ಮತ್ತು ವಿಶ್ವಾಸ</p>
-          </div>
-          <h3 id="pillar-branded">ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್ ಮತ್ತು ನೇಟಿವ್</h3>
-          <p><span class="ph" data-ph="pv-studio-name">ನಮ್ಮ ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್ ತಂಡ</span> ಓದುಗರಿಗೆ ಮಾಹಿತಿ ನೀಡುವ ಕನ್ನಡ ಕಥನಗಳನ್ನು ರೂಪಿಸುತ್ತದೆ. ಪ್ರತಿ ಬರಹವನ್ನು ‘ಪ್ರಾಯೋಜಿತ’ ಎಂದು ಸ್ಪಷ್ಟವಾಗಿ ಗುರುತಿಸಲಾಗುತ್ತದೆ.</p>
-          <ul class="ticks">
-            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ಪ್ರಾಯೋಜಿತ ಲೇಖನಗಳು, ವಿವರಣಾತ್ಮಕ ಬರಹಗಳು ಮತ್ತು ಸರಣಿಗಳು</span></li>
-            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ವೆಬ್ ಮತ್ತು ಆ್ಯಪ್‌ನಲ್ಲಿ ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್ ಜಾಹೀರಾತು</span></li>
-            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ವಿಡಿಯೊ, ಫೋಟೊ ಕಥನ ಮತ್ತು ಸಾಮಾಜಿಕ ಜಾಲತಾಣ ಪ್ರಚಾರ</span></li>
-          </ul>
-          
-          <div class="pillar-actions">
-            <a class="btn btn-light" href="#contact" data-track="solution-branded">ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್ ಬಗ್ಗೆ ಮಾತನಾಡಿ <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            
-          </div>
-        </article>
-      </div>
-
-      <details class="formats-drawer" id="formats">
-        <summary>
-          <span class="fd-ico"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-          <span class="fd-text"><strong>ಜಾಹೀರಾತು ಮಾದರಿಗಳನ್ನು ನೋಡಿ</strong><small>ಡೆಸ್ಕ್‌ಟಾಪ್ ಮತ್ತು ಮೊಬೈಲ್‌ನಲ್ಲಿ ಪ್ರತಿ ಜಾಹೀರಾತು ಎಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ – ಅಳತೆ ಮತ್ತು ವಿವರಗಳೊಂದಿಗೆ</small></span>
-          <span class="fd-chev" aria-hidden="true"></span>
-        </summary>
-        <div class="drawer-body">
-          <div class="gallery">
-            <fieldset class="dev-switch">
-              <legend class="sr-only">ಸಾಧನ</legend>
-              <input type="radio" name="device" id="dev-desktop" value="desktop" checked><label for="dev-desktop"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg> ಡೆಸ್ಕ್‌ಟಾಪ್</label>
-              <input type="radio" name="device" id="dev-mobile" value="mobile"><label for="dev-mobile"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg> ಮೊಬೈಲ್</label>
-            </fieldset>
-            
         <div class="dev dev-desktop">
           <fieldset class="fmt-list">
-            <legend class="fmt-legend">ಮಾದರಿ</legend>
+            <legend class="fmt-legend">ಮಾದರಿ ಆಯ್ಕೆ ಮಾಡಿ, ಅದು ಎಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ ನೋಡಿ</legend>
             <input type="radio" name="fmt-desktop" id="f-billboard" value="billboard" checked><label for="f-billboard"><span class="fmt-name">ಬಿಲ್‌ಬೋರ್ಡ್ / ಮಾಸ್ಟ್‌ಹೆಡ್</span><span class="fmt-size">970 × 250</span></label>
             <input type="radio" name="fmt-desktop" id="f-leaderboard" value="leaderboard"><label for="f-leaderboard"><span class="fmt-name">ಲೀಡರ್‌ಬೋರ್ಡ್</span><span class="fmt-size">728 × 90</span></label>
             <input type="radio" name="fmt-desktop" id="f-mpu" value="mpu"><label for="f-mpu"><span class="fmt-name">ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</span><span class="fmt-size">300 × 250</span></label>
             <input type="radio" name="fmt-desktop" id="f-halfpage" value="halfpage"><label for="f-halfpage"><span class="fmt-name">ಹಾಫ್ ಪೇಜ್</span><span class="fmt-size">300 × 600</span></label>
-            <input type="radio" name="fmt-desktop" id="f-skinner" value="skinner"><label for="f-skinner"><span class="fmt-name">ಸ್ಕಿನ್ನರ್ / ವಾಲ್‌ಪೇಪರ್</span><span class="fmt-size">2 × 160 × 600</span></label>
+            <input type="radio" name="fmt-desktop" id="f-skinner" value="skinner"><label for="f-skinner"><span class="fmt-name">ಸ್ಕಿನ್ನರ್ / ವಾಲ್‌ಪೇಪರ್</span><span class="fmt-size">ಸ್ಕಿನ್</span></label>
             <input type="radio" name="fmt-desktop" id="f-interstitial" value="interstitial"><label for="f-interstitial"><span class="fmt-name">ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</span><span class="fmt-size">800 × 600</span></label>
-            <input type="radio" name="fmt-desktop" id="f-native" value="native"><label for="f-native"><span class="fmt-name">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</span><span class="fmt-size">1200 × 628 + ಶೀರ್ಷಿಕೆ</span></label>
+            <input type="radio" name="fmt-desktop" id="f-native" value="native"><label for="f-native"><span class="fmt-name">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</span><span class="fmt-size">ನೇಟಿವ್</span></label>
           </fieldset>
-          <div class="dev-stage">
-            
+          
           <div class="mock mock-desktop" aria-hidden="true">
             <div class="m-skin m-skin-l z z-skinner"></div>
             <div class="m-page">
@@ -1075,93 +1194,85 @@ tbody th { font-weight: 600; }
             <div class="m-skin m-skin-r z z-skinner"></div>
             <div class="z z-interstitial z-overlay"><span class="z-tag">800 × 600</span></div>
           </div>
-            <div class="fmt-specs">
-              <div class="spec spec-billboard">
-                <h3>ಬಿಲ್‌ಬೋರ್ಡ್ / ಮಾಸ್ಟ್‌ಹೆಡ್</h3>
-                <p>ಓದುಗರು ಮೊದಲು ನೋಡುವ ಜಾಹೀರಾತು. ಉತ್ಪನ್ನ ಬಿಡುಗಡೆಯ ದಿನ ಗರಿಷ್ಠ ವ್ಯಾಪ್ತಿಗಾಗಿ ಮುಖಪುಟ ಅಥವಾ ವಿಭಾಗದ ಮೇಲ್ಭಾಗ ನಿಮ್ಮದು.</p>
-                <dl>
-                  <div><dt>ಅಳತೆ</dt><dd>970 × 250</dd></div>
-                  <div><dt>ಸ್ಥಾನ</dt><dd>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗ ಪುಟಗಳ ಮೇಲ್ಭಾಗ</dd></div>
-                  <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                  <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-billboard">150 KB</span></dd></div>
-                </dl>
-              </div>
-              <div class="spec spec-leaderboard">
-                <h3>ಲೀಡರ್‌ಬೋರ್ಡ್</h3>
-                <p>ಸುದ್ದಿ ವಿಭಾಗಗಳ ನಡುವೆ ಕಾಣಿಸುವ ಅಡ್ಡ ಜಾಹೀರಾತು.</p>
-                <dl>
-                  <div><dt>ಅಳತೆ</dt><dd>728 × 90</dd></div>
-                  <div><dt>ಸ್ಥಾನ</dt><dd>ವಿಭಾಗಗಳ ನಡುವೆ ಮತ್ತು ಲೇಖನ ಪುಟಗಳಲ್ಲಿ</dd></div>
-                  <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                  <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-leaderboard">150 KB</span></dd></div>
-                </dl>
-              </div>
-              <div class="spec spec-mpu">
-                <h3>ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</h3>
-                <p>ಅತಿ ಹೆಚ್ಚು ಬಳಕೆಯ ಜಾಹೀರಾತು. ಬಲಬದಿ ಮತ್ತು ಲೇಖನಗಳ ನಡುವೆ, ಇಡೀ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ.</p>
-                <dl>
-                  <div><dt>ಅಳತೆ</dt><dd>300 × 250</dd></div>
-                  <div><dt>ಸ್ಥಾನ</dt><dd>ಬಲಬದಿ ಮತ್ತು ಲೇಖನದ ನಡುವೆ</dd></div>
-                  <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                  <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-mpu">150 KB</span></dd></div>
-                </dl>
-              </div>
-              <div class="spec spec-halfpage">
-                <h3>ಹಾಫ್ ಪೇಜ್</h3>
-                <p>ಕಥನಕ್ಕೆ ಸಾಕಷ್ಟು ಜಾಗವಿರುವ, ಸ್ಕ್ರಾಲ್ ಮಾಡಿದರೂ ಕಾಣಿಸುವ ಎತ್ತರದ ಜಾಹೀರಾತು.</p>
-                <dl>
-                  <div><dt>ಅಳತೆ</dt><dd>300 × 600</dd></div>
-                  <div><dt>ಸ್ಥಾನ</dt><dd>ಬಲಬದಿ, ಸ್ಕ್ರಾಲ್‌ನಲ್ಲೂ ಸ್ಥಿರ</dd></div>
-                  <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                  <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-halfpage">200 KB</span></dd></div>
-                </dl>
-              </div>
-              <div class="spec spec-skinner">
-                <h3>ಸ್ಕಿನ್ನರ್ / ವಾಲ್‌ಪೇಪರ್</h3>
-                <p>ಇಡೀ ಪುಟವನ್ನು ನಿಮ್ಮ ಬ್ರ್ಯಾಂಡ್‌ನಿಂದ ಅಲಂಕರಿಸುವ ಹೈ-ಇಂಪ್ಯಾಕ್ಟ್ ಆಯ್ಕೆ.</p>
-                <dl>
-                  <div><dt>ಅಳತೆ</dt><dd>2 × 160 × 600</dd></div>
-                  <div><dt>ಸ್ಥಾನ</dt><dd>ಪುಟದ ಎಡ ಮತ್ತು ಬಲ ಅಂಚುಗಳು</dd></div>
-                  <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG</dd></div>
-                  <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-skinner">250 KB</span></dd></div>
-                </dl>
-              </div>
-              <div class="spec spec-interstitial">
-                <h3>ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</h3>
-                <p>ಪುಟಗಳ ನಡುವೆ ಕಾಣಿಸುವ, ಸಂಪೂರ್ಣ ಗಮನ ಸೆಳೆಯುವ ಜಾಹೀರಾತು. ಮುಚ್ಚುವ ಬಟನ್ ಇರುತ್ತದೆ.</p>
-                <dl>
-                  <div><dt>ಅಳತೆ</dt><dd>800 × 600</dd></div>
-                  <div><dt>ಸ್ಥಾನ</dt><dd>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ, ಆವರ್ತನ ಮಿತಿಯೊಂದಿಗೆ</dd></div>
-                  <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, HTML5</dd></div>
-                  <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-interstitial">250 KB</span></dd></div>
-                </dl>
-              </div>
-              <div class="spec spec-native">
-                <h3>ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</h3>
-                <p>ನಮ್ಮ ಸುದ್ದಿ ಕಾರ್ಡ್‌ಗಳಂತೆಯೇ ಕಾಣುವುದರಿಂದ ನಿಮ್ಮ ಕಂಟೆಂಟ್ ಓದಿಸಿಕೊಳ್ಳುತ್ತದೆ. ‘ಪ್ರಾಯೋಜಿತ’ ಎಂದು ಗುರುತಿಸಲಾಗುತ್ತದೆ.</p>
-                <dl>
-                  <div><dt>ಅಳತೆ</dt><dd>1200 × 628 + ಶೀರ್ಷಿಕೆ</dd></div>
-                  <div><dt>ಸ್ಥಾನ</dt><dd>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗಗಳ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ</dd></div>
-                  <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</dd></div>
-                  <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-native">300 KB</span></dd></div>
-                </dl>
-              </div>
+          <div class="fmt-specs" aria-live="polite">
+            <div class="spec spec-billboard">
+              <h3>ಬಿಲ್‌ಬೋರ್ಡ್ / ಮಾಸ್ಟ್‌ಹೆಡ್</h3>
+              <dl>
+                <div><dt>ಅಳತೆ</dt><dd>970 × 250</dd></div>
+                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
+                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-billboard">150 KB</span></dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗ ಪುಟಗಳ ಮೇಲ್ಭಾಗ</dd></div>
+              </dl>
             </div>
+            <div class="spec spec-leaderboard">
+              <h3>ಲೀಡರ್‌ಬೋರ್ಡ್</h3>
+              <dl>
+                <div><dt>ಅಳತೆ</dt><dd>728 × 90</dd></div>
+                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
+                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-leaderboard">150 KB</span></dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ವಿಭಾಗಗಳ ನಡುವೆ ಮತ್ತು ಲೇಖನ ಪುಟಗಳಲ್ಲಿ</dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-mpu">
+              <h3>ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</h3>
+              <dl>
+                <div><dt>ಅಳತೆ</dt><dd>300 × 250</dd></div>
+                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
+                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-mpu">150 KB</span></dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಬಲಬದಿ ಮತ್ತು ಲೇಖನದ ನಡುವೆ</dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-halfpage">
+              <h3>ಹಾಫ್ ಪೇಜ್</h3>
+              <dl>
+                <div><dt>ಅಳತೆ</dt><dd>300 × 600</dd></div>
+                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
+                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-halfpage">200 KB</span></dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಬಲಬದಿ, ಸ್ಕ್ರಾಲ್‌ನಲ್ಲೂ ಸ್ಥಿರ</dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-skinner">
+              <h3>ಸ್ಕಿನ್ನರ್ / ವಾಲ್‌ಪೇಪರ್</h3>
+              <dl>
+                <div><dt>ಅಳತೆ</dt><dd>2 × 160 × 600</dd></div>
+                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG</dd></div>
+                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-skinner">250 KB</span></dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಪುಟದ ಎಡ ಮತ್ತು ಬಲ ಅಂಚುಗಳು</dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-interstitial">
+              <h3>ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</h3>
+              <dl>
+                <div><dt>ಅಳತೆ</dt><dd>800 × 600</dd></div>
+                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, HTML5</dd></div>
+                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-interstitial">250 KB</span></dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ, ಆವರ್ತನ ಮಿತಿಯೊಂದಿಗೆ</dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-native">
+              <h3>ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</h3>
+              <dl>
+                <div><dt>ಅಳತೆ</dt><dd>1200 × 628 + ಶೀರ್ಷಿಕೆ</dd></div>
+                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</dd></div>
+                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-native">300 KB</span></dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗಗಳ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ</dd></div>
+              </dl>
+            </div>
+            <a class="btn btn-primary btn-sm spec-cta" href="#contact" data-track="formats-cta-desktop">ಡಿಸ್‌ಪ್ಲೇ ಅಭಿಯಾನ ಯೋಜಿಸಿ <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
-            
+        
         <div class="dev dev-mobile">
           <fieldset class="fmt-list">
-            <legend class="fmt-legend">ಮಾದರಿ</legend>
-            <input type="radio" name="fmt-mobile" id="f-m-banner" value="m-banner" checked><label for="f-m-banner"><span class="fmt-name">ಮೊಬೈಲ್ ಟಾಪ್ ಬ್ಯಾನರ್</span><span class="fmt-size">320 × 100 / 320 × 50</span></label>
+            <legend class="fmt-legend">ಮಾದರಿ ಆಯ್ಕೆ ಮಾಡಿ, ಅದು ಎಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ ನೋಡಿ</legend>
+            <input type="radio" name="fmt-mobile" id="f-m-banner" value="m-banner" checked><label for="f-m-banner"><span class="fmt-name">ಮೊಬೈಲ್ ಟಾಪ್ ಬ್ಯಾನರ್</span><span class="fmt-size">320 × 100</span></label>
             <input type="radio" name="fmt-mobile" id="f-m-mrec" value="m-mrec"><label for="f-m-mrec"><span class="fmt-name">ಮೊಬೈಲ್ ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</span><span class="fmt-size">300 × 250</span></label>
             <input type="radio" name="fmt-mobile" id="f-m-scroll" value="m-scroll"><label for="f-m-scroll"><span class="fmt-name">ಸ್ಕ್ರಾಲ್ ರಿವೀಲ್</span><span class="fmt-size">320 × 480</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-native" value="m-native"><label for="f-m-native"><span class="fmt-name">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</span><span class="fmt-size">1200 × 628 + ಶೀರ್ಷಿಕೆ</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-native" value="m-native"><label for="f-m-native"><span class="fmt-name">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</span><span class="fmt-size">ನೇಟಿವ್</span></label>
             <input type="radio" name="fmt-mobile" id="f-m-sticky" value="m-sticky"><label for="f-m-sticky"><span class="fmt-name">ಸ್ಟಿಕಿ ಆ್ಯಂಕರ್</span><span class="fmt-size">320 × 50</span></label>
             <input type="radio" name="fmt-mobile" id="f-m-interstitial" value="m-interstitial"><label for="f-m-interstitial"><span class="fmt-name">ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</span><span class="fmt-size">320 × 480</span></label>
           </fieldset>
-          <div class="dev-stage">
-            
+          
           <div class="mock mock-mobile" aria-hidden="true">
             <div class="phone">
               <div class="m-nav"><span class="m-logo">ಪ್ರಜಾವಾಣಿ</span></div>
@@ -1178,109 +1289,138 @@ tbody th { font-weight: 600; }
               <div class="z z-m-interstitial z-overlay"><span class="z-tag">320 × 480</span></div>
             </div>
           </div>
-            <div class="fmt-specs">
-              <div class="spec spec-m-banner">
-                <h3>ಮೊಬೈಲ್ ಟಾಪ್ ಬ್ಯಾನರ್</h3>
-                <p>ಪ್ರತಿ ಮೊಬೈಲ್ ಪುಟದ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಕಾಣಿಸುವ ಜಾಹೀರಾತು.</p>
-                <dl>
-                  <div><dt>ಅಳತೆ</dt><dd>320 × 100 / 320 × 50</dd></div>
-                  <div><dt>ಸ್ಥಾನ</dt><dd>ಮೊಬೈಲ್ ವೆಬ್ ಮತ್ತು ಆ್ಯಪ್‌ನಲ್ಲಿ ಹೆಡರ್‌ನ ಕೆಳಗೆ</dd></div>
-                  <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                  <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-banner">80 KB</span></dd></div>
-                </dl>
-              </div>
-              <div class="spec spec-m-mrec">
-                <h3>ಮೊಬೈಲ್ ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</h3>
-                <p>ಓದಿನ ಸಹಜ ಹರಿವಿನಲ್ಲೇ ಕಾಣಿಸುವ ಲೇಖನದೊಳಗಿನ ಜಾಹೀರಾತು.</p>
-                <dl>
-                  <div><dt>ಅಳತೆ</dt><dd>300 × 250</dd></div>
-                  <div><dt>ಸ್ಥಾನ</dt><dd>ಲೇಖನಗಳ ಒಳಗೆ ಮತ್ತು ವಿಭಾಗ ಪಟ್ಟಿಗಳಲ್ಲಿ</dd></div>
-                  <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                  <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-mrec">150 KB</span></dd></div>
-                </dl>
-              </div>
-              <div class="spec spec-m-scroll">
-                <h3>ಸ್ಕ್ರಾಲ್ ರಿವೀಲ್</h3>
-                <p>ಓದುಗರು ಸ್ಕ್ರಾಲ್ ಮಾಡುವಾಗ ತೆರೆದುಕೊಳ್ಳುವ ಪೂರ್ಣ ಅಗಲದ ಜಾಹೀರಾತು. ಓದಿಗೆ ಅಡ್ಡಿಯಾಗದೆ ನೆನಪಿನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.</p>
-                <dl>
-                  <div><dt>ಅಳತೆ</dt><dd>320 × 480</dd></div>
-                  <div><dt>ಸ್ಥಾನ</dt><dd>ಲೇಖನದ ಮಧ್ಯದಲ್ಲಿ</dd></div>
-                  <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, HTML5</dd></div>
-                  <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-scroll">200 KB</span></dd></div>
-                </dl>
-              </div>
-              <div class="spec spec-m-native">
-                <h3>ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</h3>
-                <p>ಮೊಬೈಲ್ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ ಪ್ರಾಯೋಜಿತ ಸುದ್ದಿ ಕಾರ್ಡ್.</p>
-                <dl>
-                  <div><dt>ಅಳತೆ</dt><dd>1200 × 628 + ಶೀರ್ಷಿಕೆ</dd></div>
-                  <div><dt>ಸ್ಥಾನ</dt><dd>ಮೊಬೈಲ್ ವೆಬ್ ಮತ್ತು ಆ್ಯಪ್ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ</dd></div>
-                  <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</dd></div>
-                  <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-native">300 KB</span></dd></div>
-                </dl>
-              </div>
-              <div class="spec spec-m-sticky">
-                <h3>ಸ್ಟಿಕಿ ಆ್ಯಂಕರ್</h3>
-                <p>ಓದುಗರು ಸ್ಕ್ರಾಲ್ ಮಾಡುವಾಗಲೂ ಪರದೆಯ ಕೆಳಭಾಗದಲ್ಲೇ ಇರುವ ಜಾಹೀರಾತು. ಹೆಚ್ಚು ಸಮಯ ಕಣ್ಣಿಗೆ ಬೀಳುತ್ತದೆ.</p>
-                <dl>
-                  <div><dt>ಅಳತೆ</dt><dd>320 × 50</dd></div>
-                  <div><dt>ಸ್ಥಾನ</dt><dd>ಎಲ್ಲ ಪುಟಗಳಲ್ಲಿ ಪರದೆಯ ಕೆಳಭಾಗ</dd></div>
-                  <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF</dd></div>
-                  <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-sticky">50 KB</span></dd></div>
-                </dl>
-              </div>
-              <div class="spec spec-m-interstitial">
-                <h3>ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</h3>
-                <p>ಪುಟಗಳ ನಡುವೆ ಕಾಣಿಸುವ ಪೂರ್ಣ ಪರದೆಯ ಜಾಹೀರಾತು. ಓದುಗರ ಅನುಭವಕ್ಕೆ ಧಕ್ಕೆಯಾಗದಂತೆ ಆವರ್ತನ ಮಿತಿ.</p>
-                <dl>
-                  <div><dt>ಅಳತೆ</dt><dd>320 × 480</dd></div>
-                  <div><dt>ಸ್ಥಾನ</dt><dd>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ</dd></div>
-                  <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, HTML5</dd></div>
-                  <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-interstitial">200 KB</span></dd></div>
-                </dl>
-              </div>
+          <div class="fmt-specs" aria-live="polite">
+            <div class="spec spec-m-banner">
+              <h3>ಮೊಬೈಲ್ ಟಾಪ್ ಬ್ಯಾನರ್</h3>
+              <dl>
+                <div><dt>ಅಳತೆ</dt><dd>320 × 100 / 320 × 50</dd></div>
+                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
+                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-banner">80 KB</span></dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಮೊಬೈಲ್ ವೆಬ್ ಮತ್ತು ಆ್ಯಪ್‌ನಲ್ಲಿ ಹೆಡರ್‌ನ ಕೆಳಗೆ</dd></div>
+              </dl>
             </div>
+            <div class="spec spec-m-mrec">
+              <h3>ಮೊಬೈಲ್ ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</h3>
+              <dl>
+                <div><dt>ಅಳತೆ</dt><dd>300 × 250</dd></div>
+                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
+                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-mrec">150 KB</span></dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಲೇಖನಗಳ ಒಳಗೆ ಮತ್ತು ವಿಭಾಗ ಪಟ್ಟಿಗಳಲ್ಲಿ</dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-m-scroll">
+              <h3>ಸ್ಕ್ರಾಲ್ ರಿವೀಲ್</h3>
+              <dl>
+                <div><dt>ಅಳತೆ</dt><dd>320 × 480</dd></div>
+                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, HTML5</dd></div>
+                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-scroll">200 KB</span></dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಲೇಖನದ ಮಧ್ಯದಲ್ಲಿ</dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-m-native">
+              <h3>ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</h3>
+              <dl>
+                <div><dt>ಅಳತೆ</dt><dd>1200 × 628 + ಶೀರ್ಷಿಕೆ</dd></div>
+                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</dd></div>
+                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-native">300 KB</span></dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಮೊಬೈಲ್ ವೆಬ್ ಮತ್ತು ಆ್ಯಪ್ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ</dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-m-sticky">
+              <h3>ಸ್ಟಿಕಿ ಆ್ಯಂಕರ್</h3>
+              <dl>
+                <div><dt>ಅಳತೆ</dt><dd>320 × 50</dd></div>
+                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF</dd></div>
+                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-sticky">50 KB</span></dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಎಲ್ಲ ಪುಟಗಳಲ್ಲಿ ಪರದೆಯ ಕೆಳಭಾಗ</dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-m-interstitial">
+              <h3>ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</h3>
+              <dl>
+                <div><dt>ಅಳತೆ</dt><dd>320 × 480</dd></div>
+                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, HTML5</dd></div>
+                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-interstitial">200 KB</span></dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ</dd></div>
+              </dl>
+            </div>
+            <a class="btn btn-primary btn-sm spec-cta" href="#contact" data-track="formats-cta-mobile">ಡಿಸ್‌ಪ್ಲೇ ಅಭಿಯಾನ ಯೋಜಿಸಿ <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
-          </div>
-          <details class="all-specs">
-            <summary>ಎಲ್ಲ ಜಾಹೀರಾತು ವಿವರಗಳನ್ನು ನೋಡಿ</summary>
-            <div class="table-scroll" tabindex="0" role="region" aria-label="ಎಲ್ಲ ಜಾಹೀರಾತು ವಿವರಗಳನ್ನು ನೋಡಿ">
-              <table>
-                <thead><tr><th scope="col">ಮಾದರಿ</th><th scope="col">ಸಾಧನ</th><th scope="col">ಅಳತೆ</th><th scope="col">ಸ್ಥಾನ</th><th scope="col">ಫೈಲ್ ಮಾದರಿ</th><th scope="col">ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">ಬಿಲ್‌ಬೋರ್ಡ್ / ಮಾಸ್ಟ್‌ಹೆಡ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>970 × 250</td><td>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗ ಪುಟಗಳ ಮೇಲ್ಭಾಗ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-billboard">150 KB</span></td></tr>
-                  <tr><th scope="row">ಲೀಡರ್‌ಬೋರ್ಡ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>728 × 90</td><td>ವಿಭಾಗಗಳ ನಡುವೆ ಮತ್ತು ಲೇಖನ ಪುಟಗಳಲ್ಲಿ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-leaderboard">150 KB</span></td></tr>
-                  <tr><th scope="row">ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>300 × 250</td><td>ಬಲಬದಿ ಮತ್ತು ಲೇಖನದ ನಡುವೆ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-mpu">150 KB</span></td></tr>
-                  <tr><th scope="row">ಹಾಫ್ ಪೇಜ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>300 × 600</td><td>ಬಲಬದಿ, ಸ್ಕ್ರಾಲ್‌ನಲ್ಲೂ ಸ್ಥಿರ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-halfpage">200 KB</span></td></tr>
-                  <tr><th scope="row">ಸ್ಕಿನ್ನರ್ / ವಾಲ್‌ಪೇಪರ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>2 × 160 × 600</td><td>ಪುಟದ ಎಡ ಮತ್ತು ಬಲ ಅಂಚುಗಳು</td><td>JPG, PNG</td><td><span class="ph" data-ph="w-skinner">250 KB</span></td></tr>
-                  <tr><th scope="row">ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>800 × 600</td><td>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ, ಆವರ್ತನ ಮಿತಿಯೊಂದಿಗೆ</td><td>JPG, PNG, HTML5</td><td><span class="ph" data-ph="w-interstitial">250 KB</span></td></tr>
-                  <tr><th scope="row">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>1200 × 628 + ಶೀರ್ಷಿಕೆ</td><td>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗಗಳ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ</td><td>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</td><td><span class="ph" data-ph="w-native">300 KB</span></td></tr>
-                  <tr><th scope="row">ಮೊಬೈಲ್ ಟಾಪ್ ಬ್ಯಾನರ್</th><td>ಮೊಬೈಲ್</td><td>320 × 100 / 320 × 50</td><td>ಮೊಬೈಲ್ ವೆಬ್ ಮತ್ತು ಆ್ಯಪ್‌ನಲ್ಲಿ ಹೆಡರ್‌ನ ಕೆಳಗೆ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-m-banner">80 KB</span></td></tr>
-                  <tr><th scope="row">ಮೊಬೈಲ್ ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</th><td>ಮೊಬೈಲ್</td><td>300 × 250</td><td>ಲೇಖನಗಳ ಒಳಗೆ ಮತ್ತು ವಿಭಾಗ ಪಟ್ಟಿಗಳಲ್ಲಿ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-m-mrec">150 KB</span></td></tr>
-                  <tr><th scope="row">ಸ್ಕ್ರಾಲ್ ರಿವೀಲ್</th><td>ಮೊಬೈಲ್</td><td>320 × 480</td><td>ಲೇಖನದ ಮಧ್ಯದಲ್ಲಿ</td><td>JPG, PNG, HTML5</td><td><span class="ph" data-ph="w-m-scroll">200 KB</span></td></tr>
-                  <tr><th scope="row">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</th><td>ಮೊಬೈಲ್</td><td>1200 × 628 + ಶೀರ್ಷಿಕೆ</td><td>ಮೊಬೈಲ್ ವೆಬ್ ಮತ್ತು ಆ್ಯಪ್ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ</td><td>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</td><td><span class="ph" data-ph="w-m-native">300 KB</span></td></tr>
-                  <tr><th scope="row">ಸ್ಟಿಕಿ ಆ್ಯಂಕರ್</th><td>ಮೊಬೈಲ್</td><td>320 × 50</td><td>ಎಲ್ಲ ಪುಟಗಳಲ್ಲಿ ಪರದೆಯ ಕೆಳಭಾಗ</td><td>JPG, PNG, GIF</td><td><span class="ph" data-ph="w-m-sticky">50 KB</span></td></tr>
-                  <tr><th scope="row">ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</th><td>ಮೊಬೈಲ್</td><td>320 × 480</td><td>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ</td><td>JPG, PNG, HTML5</td><td><span class="ph" data-ph="w-m-interstitial">200 KB</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
-          <p class="note"><span class="ph" data-ph="specs-note">ಇವು ಸೂಚಿತ ವಿವರಗಳು. ಅಂತಿಮ ವಿವರಗಳನ್ನು ಬುಕಿಂಗ್ ವೇಳೆ ನಮ್ಮ ಆ್ಯಡ್-ಆಪ್ಸ್ ತಂಡ ದೃಢಪಡಿಸುತ್ತದೆ.</span></p>
+      </div>
+      <details class="all-specs">
+        <summary><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/></svg> ಎಲ್ಲ ಜಾಹೀರಾತು ವಿವರಗಳನ್ನು ನೋಡಿ</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="ಎಲ್ಲ ಜಾಹೀರಾತು ವಿವರಗಳನ್ನು ನೋಡಿ">
+          <table>
+            <thead><tr><th scope="col">ಮಾದರಿ</th><th scope="col">ಸಾಧನ</th><th scope="col">ಅಳತೆ</th><th scope="col">ಸ್ಥಾನ</th><th scope="col">ಫೈಲ್ ಮಾದರಿ</th><th scope="col">ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ಬಿಲ್‌ಬೋರ್ಡ್ / ಮಾಸ್ಟ್‌ಹೆಡ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>970 × 250</td><td>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗ ಪುಟಗಳ ಮೇಲ್ಭಾಗ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-billboard">150 KB</span></td></tr>
+              <tr><th scope="row">ಲೀಡರ್‌ಬೋರ್ಡ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>728 × 90</td><td>ವಿಭಾಗಗಳ ನಡುವೆ ಮತ್ತು ಲೇಖನ ಪುಟಗಳಲ್ಲಿ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-leaderboard">150 KB</span></td></tr>
+              <tr><th scope="row">ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>300 × 250</td><td>ಬಲಬದಿ ಮತ್ತು ಲೇಖನದ ನಡುವೆ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-mpu">150 KB</span></td></tr>
+              <tr><th scope="row">ಹಾಫ್ ಪೇಜ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>300 × 600</td><td>ಬಲಬದಿ, ಸ್ಕ್ರಾಲ್‌ನಲ್ಲೂ ಸ್ಥಿರ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-halfpage">200 KB</span></td></tr>
+              <tr><th scope="row">ಸ್ಕಿನ್ನರ್ / ವಾಲ್‌ಪೇಪರ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>2 × 160 × 600</td><td>ಪುಟದ ಎಡ ಮತ್ತು ಬಲ ಅಂಚುಗಳು</td><td>JPG, PNG</td><td><span class="ph" data-ph="w-skinner">250 KB</span></td></tr>
+              <tr><th scope="row">ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>800 × 600</td><td>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ, ಆವರ್ತನ ಮಿತಿಯೊಂದಿಗೆ</td><td>JPG, PNG, HTML5</td><td><span class="ph" data-ph="w-interstitial">250 KB</span></td></tr>
+              <tr><th scope="row">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>1200 × 628 + ಶೀರ್ಷಿಕೆ</td><td>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗಗಳ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ</td><td>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</td><td><span class="ph" data-ph="w-native">300 KB</span></td></tr>
+              <tr><th scope="row">ಮೊಬೈಲ್ ಟಾಪ್ ಬ್ಯಾನರ್</th><td>ಮೊಬೈಲ್</td><td>320 × 100 / 320 × 50</td><td>ಮೊಬೈಲ್ ವೆಬ್ ಮತ್ತು ಆ್ಯಪ್‌ನಲ್ಲಿ ಹೆಡರ್‌ನ ಕೆಳಗೆ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-m-banner">80 KB</span></td></tr>
+              <tr><th scope="row">ಮೊಬೈಲ್ ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</th><td>ಮೊಬೈಲ್</td><td>300 × 250</td><td>ಲೇಖನಗಳ ಒಳಗೆ ಮತ್ತು ವಿಭಾಗ ಪಟ್ಟಿಗಳಲ್ಲಿ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-m-mrec">150 KB</span></td></tr>
+              <tr><th scope="row">ಸ್ಕ್ರಾಲ್ ರಿವೀಲ್</th><td>ಮೊಬೈಲ್</td><td>320 × 480</td><td>ಲೇಖನದ ಮಧ್ಯದಲ್ಲಿ</td><td>JPG, PNG, HTML5</td><td><span class="ph" data-ph="w-m-scroll">200 KB</span></td></tr>
+              <tr><th scope="row">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</th><td>ಮೊಬೈಲ್</td><td>1200 × 628 + ಶೀರ್ಷಿಕೆ</td><td>ಮೊಬೈಲ್ ವೆಬ್ ಮತ್ತು ಆ್ಯಪ್ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ</td><td>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</td><td><span class="ph" data-ph="w-m-native">300 KB</span></td></tr>
+              <tr><th scope="row">ಸ್ಟಿಕಿ ಆ್ಯಂಕರ್</th><td>ಮೊಬೈಲ್</td><td>320 × 50</td><td>ಎಲ್ಲ ಪುಟಗಳಲ್ಲಿ ಪರದೆಯ ಕೆಳಭಾಗ</td><td>JPG, PNG, GIF</td><td><span class="ph" data-ph="w-m-sticky">50 KB</span></td></tr>
+              <tr><th scope="row">ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</th><td>ಮೊಬೈಲ್</td><td>320 × 480</td><td>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ</td><td>JPG, PNG, HTML5</td><td><span class="ph" data-ph="w-m-interstitial">200 KB</span></td></tr>
+            </tbody>
+          </table>
         </div>
+        <p class="note"><span class="ph" data-ph="specs-note">ಇವು ಸೂಚಿತ ವಿವರಗಳು. ಅಂತಿಮ ವಿವರಗಳನ್ನು ಬುಕಿಂಗ್ ವೇಳೆ ನಮ್ಮ ಆ್ಯಡ್-ಆಪ್ಸ್ ತಂಡ ದೃಢಪಡಿಸುತ್ತದೆ.</span></p>
       </details>
+    </div>
+  </section>
+
+  <!-- OFFERS 2: branded content -->
+  <section id="branded" class="section branded" aria-labelledby="branded-title">
+    
+    <div class="section-bar" data-bar>
+      <div class="wrap bar-inner">
+        <p class="eyebrow">ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್ ಮತ್ತು ನೇಟಿವ್</p>
+        <h2 id="branded-title">ಓದುಗರು ಓದುವ ಬ್ರ್ಯಾಂಡ್ ಕಥನಗಳು</h2>
+      </div>
+    </div>
+    <div class="wrap section-body branded-grid">
+      <div class="branded-copy">
+        <p class="branded-text"><span class="ph" data-ph="pv-studio-name">ನಮ್ಮ ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್ ತಂಡ</span> ಓದುಗರಿಗೆ ಮಾಹಿತಿ ನೀಡುವ ಕನ್ನಡ ಕಥನಗಳನ್ನು ರೂಪಿಸುತ್ತದೆ. ಪ್ರತಿ ಬರಹವನ್ನು ‘ಪ್ರಾಯೋಜಿತ’ ಎಂದು ಸ್ಪಷ್ಟವಾಗಿ ಗುರುತಿಸಲಾಗುತ್ತದೆ.</p>
+        <ul class="ticks">
+          <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ಪ್ರಾಯೋಜಿತ ಲೇಖನಗಳು, ವಿವರಣಾತ್ಮಕ ಬರಹಗಳು ಮತ್ತು ಸರಣಿಗಳು</span></li>
+          <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ವೆಬ್ ಮತ್ತು ಆ್ಯಪ್‌ನಲ್ಲಿ ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್ ಜಾಹೀರಾತು</span></li>
+          <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ವಿಡಿಯೊ, ಫೋಟೊ ಕಥನ ಮತ್ತು ಸಾಮಾಜಿಕ ಜಾಲತಾಣ ಪ್ರಚಾರ</span></li>
+        </ul>
+        <a class="btn btn-primary" href="#contact" data-track="solution-branded">ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್ ಬಗ್ಗೆ ಮಾತನಾಡಿ <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      
+        <div class="mock feed-mock" aria-hidden="true">
+          <div class="feed-page">
+            <div class="m-nav"><span class="m-logo">ಪ್ರಜಾವಾಣಿ</span><span class="m-navlines"><i></i><i></i><i></i></span></div>
+            <div class="feed-row "><span class="feed-thumb"></span><span class="feed-lines"><i></i><i></i><i></i></span></div>
+            <div class="feed-row "><span class="feed-thumb"></span><span class="feed-lines"><i></i><i></i><i></i></span></div>
+            <div class="feed-row feed-sponsored">
+              <span class="feed-thumb"></span>
+              <span class="feed-lines"><b>ಪ್ರಾಯೋಜಿತ · ನಿಮ್ಮ ಬ್ರ್ಯಾಂಡ್</b><i></i><i></i></span>
+            </div>
+            <div class="feed-row "><span class="feed-thumb"></span><span class="feed-lines"><i></i><i></i><i></i></span></div>
+            <div class="feed-row feed-fade"><span class="feed-thumb"></span><span class="feed-lines"><i></i><i></i><i></i></span></div>
+          </div>
+        </div>
     </div>
   </section>
 
   <!-- CONTACT -->
   <section id="contact" class="section contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      
-      <div class="section-head ">
+    
+    <div class="section-bar" data-bar>
+      <div class="wrap bar-inner">
         <p class="eyebrow">ಸಂಪರ್ಕಿಸಿ</p>
         <h2 id="contact-title">ನಮ್ಮ ಜಾಹೀರಾತು ತಂಡದೊಂದಿಗೆ ಮಾತನಾಡಿ</h2>
-        <p class="intro">ಸಂಬಂಧಿತ ವ್ಯಕ್ತಿಯನ್ನು ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ, ಅಥವಾ ನಿಮ್ಮ ಅಗತ್ಯ ತಿಳಿಸಿ – ಯೋಜನೆಯೊಂದಿಗೆ ನಾವು ಮರಳುತ್ತೇವೆ.</p>
       </div>
+    </div>
+    <div class="wrap section-body">
       <ol class="steps-strip" aria-label="ಮುಂದೇನಾಗುತ್ತದೆ">
         <li><span class="ss-n" aria-hidden="true">1</span><span class="ss-text"><strong>ಅಗತ್ಯ ತಿಳಿಸಿ</strong><small>2 ನಿಮಿಷ ಸಾಕು</small></span></li>
         <li><span class="ss-n" aria-hidden="true">2</span><span class="ss-text"><strong>ಯೋಜನೆ ಪಡೆಯಿರಿ</strong><small><span class="ph" data-ph="lt-plan">2 ಕೆಲಸದ ದಿನಗಳೊಳಗೆ</span></small></span></li>
@@ -1290,7 +1430,7 @@ tbody th { font-weight: 600; }
       <div class="contact-grid">
         <ul class="people">
           <li class="person">
-            <img class="person-photo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23E6E1D8%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2238%22%20r%3D%2216%22%20fill%3D%22%23B9B1A3%22%2F%3E%3Cpath%20d%3D%22M16%2092c2-18%2015-28%2032-28s30%2010%2032%2028z%22%20fill%3D%22%23B9B1A3%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2288%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20text-anchor%3D%22middle%22%20fill%3D%22%236F675B%22%3EPHOTO%201%3C%2Ftext%3E%3C%2Fsvg%3E" alt="ಪೂರ್ಣ ಹೆಸರು ಅವರ ಭಾವಚಿತ್ರ" width="64" height="64" loading="lazy" decoding="async" data-ph="contact-photo">
+            <img class="person-photo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23E6E1D8%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2238%22%20r%3D%2216%22%20fill%3D%22%23B9B1A3%22%2F%3E%3Cpath%20d%3D%22M16%2092c2-18%2015-28%2032-28s30%2010%2032%2028z%22%20fill%3D%22%23B9B1A3%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2288%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20text-anchor%3D%22middle%22%20fill%3D%22%236F675B%22%3EPHOTO%201%3C%2Ftext%3E%3C%2Fsvg%3E" alt="ಪೂರ್ಣ ಹೆಸರು ಅವರ ಭಾವಚಿತ್ರ" width="56" height="56" loading="lazy" decoding="async" data-ph="contact-photo">
             <div class="person-body">
               <h3 class="person-name"><span class="ph" data-ph="contact1-name">ಪೂರ್ಣ ಹೆಸರು</span></h3>
               <p class="person-role">ಮುಖ್ಯಸ್ಥರು – ಡಿಜಿಟಲ್ ಜಾಹೀರಾತು ಮಾರಾಟ <span class="person-area">· ರಾಷ್ಟ್ರೀಯ ಬ್ರ್ಯಾಂಡ್ ಮತ್ತು ಏಜೆನ್ಸಿ</span></p>
@@ -1301,7 +1441,7 @@ tbody th { font-weight: 600; }
             </div>
           </li>
           <li class="person">
-            <img class="person-photo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23E6E1D8%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2238%22%20r%3D%2216%22%20fill%3D%22%23B9B1A3%22%2F%3E%3Cpath%20d%3D%22M16%2092c2-18%2015-28%2032-28s30%2010%2032%2028z%22%20fill%3D%22%23B9B1A3%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2288%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20text-anchor%3D%22middle%22%20fill%3D%22%236F675B%22%3EPHOTO%202%3C%2Ftext%3E%3C%2Fsvg%3E" alt="ಪೂರ್ಣ ಹೆಸರು ಅವರ ಭಾವಚಿತ್ರ" width="64" height="64" loading="lazy" decoding="async" data-ph="contact-photo">
+            <img class="person-photo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23E6E1D8%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2238%22%20r%3D%2216%22%20fill%3D%22%23B9B1A3%22%2F%3E%3Cpath%20d%3D%22M16%2092c2-18%2015-28%2032-28s30%2010%2032%2028z%22%20fill%3D%22%23B9B1A3%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2288%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20text-anchor%3D%22middle%22%20fill%3D%22%236F675B%22%3EPHOTO%202%3C%2Ftext%3E%3C%2Fsvg%3E" alt="ಪೂರ್ಣ ಹೆಸರು ಅವರ ಭಾವಚಿತ್ರ" width="56" height="56" loading="lazy" decoding="async" data-ph="contact-photo">
             <div class="person-body">
               <h3 class="person-name"><span class="ph" data-ph="contact2-name">ಪೂರ್ಣ ಹೆಸರು</span></h3>
               <p class="person-role">ಹಿರಿಯ ವ್ಯವಸ್ಥಾಪಕರು <span class="person-area">· ಬೆಂಗಳೂರು ಮತ್ತು ಕರ್ನಾಟಕದ ಜಾಹೀರಾತುದಾರರು</span></p>
@@ -1312,7 +1452,7 @@ tbody th { font-weight: 600; }
             </div>
           </li>
           <li class="person">
-            <img class="person-photo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23E6E1D8%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2238%22%20r%3D%2216%22%20fill%3D%22%23B9B1A3%22%2F%3E%3Cpath%20d%3D%22M16%2092c2-18%2015-28%2032-28s30%2010%2032%2028z%22%20fill%3D%22%23B9B1A3%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2288%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20text-anchor%3D%22middle%22%20fill%3D%22%236F675B%22%3EPHOTO%203%3C%2Ftext%3E%3C%2Fsvg%3E" alt="ಪೂರ್ಣ ಹೆಸರು ಅವರ ಭಾವಚಿತ್ರ" width="64" height="64" loading="lazy" decoding="async" data-ph="contact-photo">
+            <img class="person-photo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23E6E1D8%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2238%22%20r%3D%2216%22%20fill%3D%22%23B9B1A3%22%2F%3E%3Cpath%20d%3D%22M16%2092c2-18%2015-28%2032-28s30%2010%2032%2028z%22%20fill%3D%22%23B9B1A3%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2288%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20text-anchor%3D%22middle%22%20fill%3D%22%236F675B%22%3EPHOTO%203%3C%2Ftext%3E%3C%2Fsvg%3E" alt="ಪೂರ್ಣ ಹೆಸರು ಅವರ ಭಾವಚಿತ್ರ" width="56" height="56" loading="lazy" decoding="async" data-ph="contact-photo">
             <div class="person-body">
               <h3 class="person-name"><span class="ph" data-ph="contact3-name">ಪೂರ್ಣ ಹೆಸರು</span></h3>
               <p class="person-role">ಮುಖ್ಯಸ್ಥರು – ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್ <span class="person-area">· ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್ ಮತ್ತು ಪಾಲುದಾರಿಕೆ</span></p>
@@ -1326,14 +1466,15 @@ tbody th { font-weight: 600; }
 
         <form class="enquiry" id="enquiry" action="mailto:advertise@example.com" method="post" enctype="text/plain" data-to="advertise@example.com" data-subject="ಜಾಹೀರಾತು ವಿಚಾರಣೆ – ಪ್ರಜಾವಾಣಿ">
           <h3>ನಿಮ್ಮ ಅಗತ್ಯವನ್ನು ತಿಳಿಸಿ</h3>
-          <p class="form-intro">ನಿಮ್ಮ ಇಮೇಲ್ ಆ್ಯಪ್‌ನಲ್ಲಿ ಸಿದ್ಧ ಸಂದೇಶ ತೆರೆಯುತ್ತದೆ. ಈ ಪುಟ ಯಾವುದೇ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ.</p>
           <div class="field"><label for="eq-name">ನಿಮ್ಮ ಹೆಸರು <span aria-hidden="true">*</span></label><input id="eq-name" name="name" type="text" autocomplete="name" required></div>
           <div class="field"><label for="eq-company">ಸಂಸ್ಥೆ / ಏಜೆನ್ಸಿ <span aria-hidden="true">*</span></label><input id="eq-company" name="company" type="text" autocomplete="organization" required></div>
           <div class="field"><label for="eq-solution">ಆಸಕ್ತಿ</label><select id="eq-solution" name="solution"><option value="">ಆಯ್ಕೆ ಮಾಡಿ…</option><option>ಡಿಸ್‌ಪ್ಲೇ ಮತ್ತು ಹೈ-ಇಂಪ್ಯಾಕ್ಟ್</option><option>ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್</option><option>ಎರಡೂ / ಇನ್ನೂ ಖಚಿತವಿಲ್ಲ</option></select></div>
           <div class="field"><label for="eq-budget">ಅಂದಾಜು ಬಜೆಟ್ <span class="opt">(ಐಚ್ಛಿಕ)</span></label><select id="eq-budget" name="budget"><option value="">ಆಯ್ಕೆ ಮಾಡಿ…</option><option>₹2 ಲಕ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ</option><option>₹2–5 ಲಕ್ಷ</option><option>₹5–15 ಲಕ್ಷ</option><option>₹15 ಲಕ್ಷಕ್ಕಿಂತ ಹೆಚ್ಚು</option><option>ಇನ್ನೂ ನಿರ್ಧರಿಸಿಲ್ಲ</option></select></div>
-          <div class="field field-wide"><label for="eq-message">ನಿಮ್ಮ ಅಭಿಯಾನದ ಬಗ್ಗೆ ತಿಳಿಸಿ</label><textarea id="eq-message" name="message" rows="3"></textarea></div>
-          <button class="btn btn-primary" type="submit" data-track="enquiry-submit"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> ನನ್ನ ವಿವರಗಳೊಂದಿಗೆ ಇಮೇಲ್ ತೆರೆಯಿರಿ</button>
-          <p class="form-fallback">ನೇರವಾಗಿ ಬರೆಯಲು ಬಯಸುವಿರಾ? ಇಮೇಲ್: <a href="mailto:advertise@example.com" data-track="enquiry-fallback"><span class="ph" data-ph="enquiry-email">advertise@example.com</span></a></p>
+          <div class="field field-wide"><label for="eq-message">ನಿಮ್ಮ ಅಭಿಯಾನದ ಬಗ್ಗೆ ತಿಳಿಸಿ</label><textarea id="eq-message" name="message" rows="2"></textarea></div>
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit" data-track="enquiry-submit"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> ನನ್ನ ವಿವರಗಳೊಂದಿಗೆ ಇಮೇಲ್ ತೆರೆಯಿರಿ</button>
+            <p class="form-fallback">ಸಿದ್ಧ ಇಮೇಲ್ ತೆರೆಯುತ್ತದೆ; ಯಾವುದೇ ಮಾಹಿತಿ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ. ಅಥವಾ ನೇರವಾಗಿ ಬರೆಯಿರಿ: <a href="mailto:advertise@example.com" data-track="enquiry-fallback"><span class="ph" data-ph="enquiry-email">advertise@example.com</span></a></p>
+          </div>
         </form>
       </div>
     </div>
@@ -1341,13 +1482,14 @@ tbody th { font-weight: 600; }
 
   <!-- SUPPORTING DETAIL -->
   <section id="faq" class="section faq" aria-labelledby="faq-title">
-    <div class="wrap faq-grid">
-      
-      <div class="section-head ">
+    
+    <div class="section-bar" data-bar>
+      <div class="wrap bar-inner">
         <p class="eyebrow">ಪ್ರಶ್ನೋತ್ತರ</p>
         <h2 id="faq-title">ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು</h2>
-        <p class="intro">ನಿಮ್ಮ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರ ಸಿಗಲಿಲ್ಲವೇ? ಕರೆ ಮಾಡಿ ಅಥವಾ ಇಮೇಲ್ ಮಾಡಿ.</p>
       </div>
+    </div>
+    <div class="wrap section-body faq-cols">
       <div class="faq-list">
         <details class="faq-item">
           <summary>ಪ್ರಜಾವಾಣಿ ವೆಬ್‌ಸೈಟ್ ಮತ್ತು ಆ್ಯಪ್‌ನಲ್ಲಿ ಜಾಹೀರಾತು ನೀಡುವುದು ಹೇಗೆ?</summary>
@@ -1365,9 +1507,11 @@ tbody th { font-weight: 600; }
           <summary>ಕನ್ನಡದಲ್ಲೇ ಜಾಹೀರಾತು ಕ್ರಿಯೇಟಿವ್ ಸಿದ್ಧಪಡಿಸಲು ನೆರವು ನೀಡುತ್ತೀರಾ?</summary>
           <p><span class="ph" data-ph="faq-kn-creative">ಹೌದು. ನಮ್ಮ ತಂಡ ಕನ್ನಡ ಕಾಪಿ, ಅನುವಾದ ಮತ್ತು ಬ್ರ್ಯಾಂಡೆಡ್ ಲೇಖನಗಳನ್ನು ಸಿದ್ಧಪಡಿಸಲು ನೆರವಾಗುತ್ತದೆ.</span></p>
         </details>
+      </div>
+      <div class="faq-list">
         <details class="faq-item">
           <summary>ಯಾವ ಕ್ರಿಯೇಟಿವ್ ಅಳತೆಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತೀರಿ?</summary>
-          <p>ಪ್ರಮಾಣಿತ ಐಎಬಿ ಅಳತೆಗಳಲ್ಲಿ JPG, PNG, GIF ಮತ್ತು HTML5 ಕ್ರಿಯೇಟಿವ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತೇವೆ. ಈ ಪುಟದಲ್ಲಿ ‘ಜಾಹೀರಾತು ಮಾದರಿಗಳನ್ನು ನೋಡಿ’ ತೆರೆದು ಅಳತೆ ಮತ್ತು ಸ್ಥಾನಗಳನ್ನು ನೋಡಿ. ಬುಕಿಂಗ್ ವೇಳೆ ಆ್ಯಡ್-ಆಪ್ಸ್ ತಂಡ ಪೂರ್ಣ ವಿವರ ಹಂಚಿಕೊಳ್ಳುತ್ತದೆ.</p>
+          <p>ಪ್ರಮಾಣಿತ ಐಎಬಿ ಅಳತೆಗಳಲ್ಲಿ JPG, PNG, GIF ಮತ್ತು HTML5 ಕ್ರಿಯೇಟಿವ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತೇವೆ. ಅಳತೆ ಮತ್ತು ಸ್ಥಾನಗಳಿಗಾಗಿ ಈ ಪುಟದ ‘ಜಾಹೀರಾತು ಮಾದರಿ’ ವಿಭಾಗ ನೋಡಿ. ಬುಕಿಂಗ್ ವೇಳೆ ಆ್ಯಡ್-ಆಪ್ಸ್ ತಂಡ ಪೂರ್ಣ ವಿವರ ಹಂಚಿಕೊಳ್ಳುತ್ತದೆ.</p>
         </details>
         <details class="faq-item">
           <summary>ನಿರ್ದಿಷ್ಟ ಜಿಲ್ಲೆಗಳಿಗೆ ಮಾತ್ರ ಜಾಹೀರಾತು ತೋರಿಸಬಹುದೇ?</summary>
@@ -1422,14 +1566,68 @@ tbody th { font-weight: 600; }
   doc.classList.add('js');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
+  var compact = window.matchMedia('(max-width: 900px)'); // the header hides on scroll at this width
 
-  /* 1. Sticky header shadow */
+  /* 1. One scroll handler (rAF-throttled):
+        - header shadow
+        - mobile: header slides away going down, returns on a small scroll up
+        - sticky section bars get .is-stuck while pinned */
   var header = document.querySelector('[data-header]');
-  if (header) {
-    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+  var bars = Array.prototype.slice.call(document.querySelectorAll('[data-bar]'));
+  var lastY = window.scrollY;
+  var hidden = false;
+  var jumpUntil = 0; // while an anchor jump is scrolling, keep the header out of the way
+  var ticking = false;
+
+  function setHidden(h) {
+    if (h === hidden) return;
+    hidden = h;
+    doc.classList.toggle('hdr-hidden', h);
   }
+
+  function headerHeight() { return header ? header.offsetHeight : 0; }
+
+  function onFrame() {
+    ticking = false;
+    var y = window.scrollY;
+    var hh = headerHeight();
+    if (header) header.classList.toggle('is-scrolled', y > 8);
+
+    if (compact.matches && header) {
+      var dy = y - lastY;
+      var focusInHeader = header.contains(document.activeElement);
+      if (y <= hh || focusInHeader) { setHidden(false); lastY = y; }
+      else if (Date.now() < jumpUntil) { setHidden(true); lastY = y; }
+      else if (dy > 8) { setHidden(true); lastY = y; }
+      else if (dy < -6) { setHidden(false); lastY = y; }
+    } else {
+      setHidden(false);
+      lastY = y;
+    }
+
+    // a bar is "stuck" when its section has scrolled up under it
+    var stickTop = compact.matches && hidden ? 0 : hh;
+    for (var i = 0; i < bars.length; i++) {
+      var sec = bars[i].parentElement.getBoundingClientRect();
+      bars[i].classList.toggle('is-stuck', sec.top < stickTop - 1 && sec.bottom > stickTop + bars[i].offsetHeight);
+    }
+  }
+  function requestFrame() {
+    if (!ticking) { ticking = true; requestAnimationFrame(onFrame); }
+  }
+  window.addEventListener('scroll', requestFrame, { passive: true });
+  window.addEventListener('resize', requestFrame, { passive: true });
+  onFrame();
+
+  // In-page links on mobile: hide the header so the section's own bar is what you see.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (!a || !compact.matches) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!id || !document.getElementById(id)) return;
+    jumpUntil = Date.now() + (reduceMotion ? 150 : 1000);
+    setHidden(true);
+  });
 
   /* 2. Count-up for numeric stats (placeholders are left untouched) */
   var counters = document.querySelectorAll('[data-count]');
@@ -1456,17 +1654,17 @@ tbody th { font-weight: 600; }
     counters.forEach(function (el) { cio.observe(el); });
   }
 
-  /* 3. Bars grow in when scrolled into view */
-  var bars = document.querySelectorAll('.bars');
+  /* 3. Audience bars grow in when scrolled into view */
+  var barCards = document.querySelectorAll('.bars');
   if (hasIO && !reduceMotion) {
     var bio = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('is-in'); bio.unobserve(e.target); }
       });
     }, { threshold: 0.3 });
-    bars.forEach(function (el) { bio.observe(el); });
+    barCards.forEach(function (el) { bio.observe(el); });
   } else {
-    bars.forEach(function (el) { el.classList.add('is-in'); });
+    barCards.forEach(function (el) { el.classList.add('is-in'); });
   }
 
   /* 4. Highlight the current section in the nav */
@@ -1479,13 +1677,7 @@ tbody th { font-weight: 600; }
         if (!e.isIntersecting) return;
         navLinks.forEach(function (a) { a.removeAttribute('aria-current'); });
         var link = byId[e.target.id];
-        if (link) {
-          link.setAttribute('aria-current', 'true');
-          if (link.scrollIntoView && window.innerWidth < 860) {
-            var list = link.closest('ul');
-            if (list) list.scrollTo({ left: link.offsetLeft - 16, behavior: reduceMotion ? 'auto' : 'smooth' });
-          }
-        }
+        if (link) link.setAttribute('aria-current', 'true');
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     Object.keys(byId).forEach(function (id) {
@@ -1494,37 +1686,67 @@ tbody th { font-weight: 600; }
     });
   }
 
-  /* 5. Ad-formats drawer: open from links, default to the mobile view on phones */
-  var drawer = document.getElementById('formats');
-  function openFormats(scroll) {
-    if (!drawer) return;
-    drawer.open = true;
-    if (scroll) drawer.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-  }
-  if (drawer) {
-    drawer.addEventListener('toggle', function () {
-      if (drawer.open && window.innerWidth < 760 && !drawer.dataset.seen) {
-        var mob = document.getElementById('dev-mobile');
-        if (mob) mob.checked = true;
+  /* 5. "Why us" swipe carousel on phones: dots follow the visible card, tap a dot to go to it */
+  var carousel = document.querySelector('[data-carousel]');
+  var dots = document.querySelector('[data-dots]');
+  if (carousel && dots) {
+    var cards = Array.prototype.slice.call(carousel.children);
+    var dotEls = Array.prototype.slice.call(dots.children);
+    var setDot = function (n) { dotEls.forEach(function (d, i) { d.classList.toggle('is-on', i === n); }); };
+    if (hasIO) {
+      var kio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) setDot(cards.indexOf(e.target)); });
+      }, { root: carousel, threshold: 0.6 });
+      cards.forEach(function (c) { kio.observe(c); });
+    }
+    dotEls.forEach(function (d, i) {
+      d.addEventListener('click', function () {
+        carousel.scrollTo({ left: cards[i].offsetLeft - carousel.offsetLeft - parseFloat(getComputedStyle(carousel).paddingLeft), behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
+    // only a scrolling carousel needs to be a keyboard-focusable region
+    var markRegion = function () {
+      var scrolls = carousel.scrollWidth > carousel.clientWidth + 4;
+      if (scrolls) {
+        carousel.setAttribute('tabindex', '0');
+        carousel.setAttribute('role', 'region');
+        carousel.setAttribute('aria-label', carousel.getAttribute('data-label') || '');
+      } else {
+        carousel.removeAttribute('tabindex');
+        carousel.removeAttribute('role');
+        carousel.removeAttribute('aria-label');
       }
-      if (drawer.open) drawer.dataset.seen = '1';
-    });
-    document.querySelectorAll('[data-open-formats]').forEach(function (a) {
-      a.addEventListener('click', function (ev) { ev.preventDefault(); openFormats(true); });
-    });
-    if (location.hash === '#formats') openFormats(false);
+    };
+    markRegion();
+        window.addEventListener('resize', markRegion, { passive: true });
   }
 
-  /* 6. Sticky mobile action bar: step aside while the contact section is on screen */
-  var bar = document.querySelector('[data-action-bar]');
+  /* 6. Format explorer: phones start on the mobile view; the highlight pulse runs only on screen */
+  var gallery = document.querySelector('[data-gallery]');
+  if (gallery) {
+    if (window.innerWidth < 760) {
+      var mob = document.getElementById('dev-mobile');
+      if (mob) mob.checked = true;
+    }
+    if (hasIO) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { gallery.classList.toggle('is-live', e.isIntersecting); });
+      }).observe(gallery);
+    } else {
+      gallery.classList.add('is-live');
+    }
+  }
+
+  /* 7. Sticky mobile action bar: step aside while the contact section is on screen */
+  var actionBar = document.querySelector('[data-action-bar]');
   var contact = document.getElementById('contact');
-  if (bar && contact && hasIO) {
+  if (actionBar && contact && hasIO) {
     new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { bar.classList.toggle('is-hidden', e.isIntersecting); });
+      entries.forEach(function (e) { actionBar.classList.toggle('is-hidden', e.isIntersecting); });
     }, { rootMargin: '0px 0px -30% 0px' }).observe(contact);
   }
 
-  /* 7. Enquiry form → pre-filled email (nothing is sent or stored by this page) */
+  /* 8. Enquiry form → pre-filled email (nothing is sent or stored by this page) */
   var form = document.getElementById('enquiry');
   if (form) {
     form.addEventListener('submit', function (ev) {
@@ -1548,7 +1770,7 @@ tbody th { font-weight: 600; }
     });
   }
 
-  /* 8. Analytics hooks: pushes to dataLayer (GA4 / GTM) if present */
+  /* 9. Analytics hooks: pushes to dataLayer (GA4 / GTM) if present */
   function track(name) {
     if (window.dataLayer && typeof window.dataLayer.push === 'function') {
       window.dataLayer.push({ event: 'advertise_page_click', click_name: name, page_brand: document.body.className });

@@ -2,7 +2,7 @@
 // Every brand renders the same semantic markup; only content/<brand>.json changes.
 // All copy is in the HTML itself (no client-side rendering) so search engines see everything.
 //
-// Journey: Hook (hero + quick contact) → Proof (why us, our work) → Offers (solutions + formats) → Contact
+// Journey: Hook (hero + quick contact) → Proof (why us, our work) → Offers (ad formats + branded content) → Contact
 // Supporting detail (FAQ) sits after Contact.
 
 import { icon } from './icons.mjs';
@@ -37,12 +37,15 @@ const avatar = (seed) => {
 const personPhoto = (c, p, i, size) =>
   `<img class="person-photo" src="${p.photo || avatar(i + 1)}" alt="${a(c.ui.photoOf.replace('{name}', plain(p.name)))}" width="${size}" height="${size}" loading="lazy" decoding="async"${p.photo ? '' : ' data-ph="contact-photo"'}>`;
 
-const sectionHead = (id, s, extraClass = '') => `
-      <div class="section-head ${extraClass}">
+// Sticky heading bar: first child of its <section>, so it sticks while the section is on
+// screen and is pushed out by the next section's bar (sticky is confined to its parent).
+const sectionBar = (id, s) => `
+    <div class="section-bar" data-bar>
+      <div class="wrap bar-inner">
         <p class="eyebrow">${t(s.eyebrow)}</p>
         <h2 id="${id}-title">${t(s.title)}</h2>
-        ${s.intro ? `<p class="intro">${t(s.intro)}</p>` : ''}
-      </div>`;
+      </div>
+    </div>`;
 
 /* ---------- JSON-LD ---------- */
 function jsonLd(c) {
@@ -167,36 +170,54 @@ function mockMobile(c, fmts) {
           </div>`;
 }
 
+// One device view: format picker | wireframe | spec card. Radios + :has() do the switching.
 function deviceBlock(c, dev, fmts, mock) {
   const F = c.formats;
   return `
         <div class="dev dev-${dev}">
           <fieldset class="fmt-list">
-            <legend class="fmt-legend">${esc(F.labels.format)}</legend>
+            <legend class="fmt-legend">${t(c.display.hint)}</legend>
             ${fmts
               .map(
-                (f, i) => `<input type="radio" name="fmt-${dev}" id="f-${f.id}" value="${f.id}"${i === 0 ? ' checked' : ''}><label for="f-${f.id}"><span class="fmt-name">${t(f.name)}</span><span class="fmt-size">${esc(f.size)}</span></label>`
+                (f, i) => `<input type="radio" name="fmt-${dev}" id="f-${f.id}" value="${f.id}"${i === 0 ? ' checked' : ''}><label for="f-${f.id}"><span class="fmt-name">${t(f.name)}</span><span class="fmt-size">${esc(f.short || f.size)}</span></label>`
               )
               .join('\n            ')}
           </fieldset>
-          <div class="dev-stage">
-            ${mock}
-            <div class="fmt-specs">
-              ${fmts
-                .map(
-                  (f) => `<div class="spec spec-${f.id}">
-                <h3>${t(f.name)}</h3>
-                <p>${t(f.desc)}</p>
-                <dl>
-                  <div><dt>${esc(F.labels.size)}</dt><dd>${esc(f.size)}</dd></div>
-                  <div><dt>${esc(F.labels.placement)}</dt><dd>${t(f.placement)}</dd></div>
-                  <div><dt>${esc(F.labels.files)}</dt><dd>${t(f.files)}</dd></div>
-                  <div><dt>${esc(F.labels.weight)}</dt><dd>${t(f.weight)}</dd></div>
-                </dl>
-              </div>`
-                )
-                .join('\n              ')}
+          ${mock}
+          <div class="fmt-specs" aria-live="polite">
+            ${fmts
+              .map(
+                (f) => `<div class="spec spec-${f.id}">
+              <h3>${t(f.name)}</h3>
+              <dl>
+                <div><dt>${esc(F.labels.size)}</dt><dd>${esc(f.size)}</dd></div>
+                <div><dt>${esc(F.labels.files)}</dt><dd>${t(f.files)}</dd></div>
+                <div><dt>${esc(F.labels.weight)}</dt><dd>${t(f.weight)}</dd></div>
+                <div class="dl-wide"><dt>${esc(F.labels.placement)}</dt><dd>${t(f.placement)}</dd></div>
+              </dl>
+            </div>`
+              )
+              .join('\n            ')}
+            <a class="btn btn-primary btn-sm spec-cta" href="#contact" data-track="formats-cta-${dev}">${t(c.display.cta)} ${icon('arrow', 'ico ico-sm')}</a>
+          </div>
+        </div>`;
+}
+
+// Story-feed wireframe for the branded-content section (the sponsored card is highlighted).
+function feedMock(c) {
+  const row = (cls = '') => `<div class="feed-row ${cls}"><span class="feed-thumb"></span><span class="feed-lines"><i></i><i></i><i></i></span></div>`;
+  return `
+        <div class="mock feed-mock" aria-hidden="true">
+          <div class="feed-page">
+            <div class="m-nav"><span class="m-logo">${esc(c.brand.shortName)}</span><span class="m-navlines"><i></i><i></i><i></i></span></div>
+            ${row()}
+            ${row()}
+            <div class="feed-row feed-sponsored">
+              <span class="feed-thumb"></span>
+              <span class="feed-lines"><b>${t(c.branded.feed.label)} · ${t(c.branded.feed.brand)}</b><i></i><i></i></span>
             </div>
+            ${row()}
+            ${row('feed-fade')}
           </div>
         </div>`;
 }
@@ -215,9 +236,10 @@ export function galleryCss(c) {
 @supports selector(:has(*)) {
   .spec { display: none; }
   ${show.join(',\n  ')} { display: block; }
-  ${on.join(',\n  ')} { background: var(--brand-solid); border-color: var(--brand-solid); color: #fff; animation: pulse 2.4s ease-in-out infinite; }
+  ${on.join(',\n  ')} { background: var(--brand-solid); border-color: var(--brand-solid); color: #fff; }
+  ${on.map((s) => `${s}::after`).join(',\n  ')} { content: ""; }
   .z-overlay { opacity: 0; }
-  ${on.filter((s) => /interstitial/.test(s)).join(',\n  ')} { opacity: 1; animation: none; }
+  ${on.filter((s) => /interstitial/.test(s)).join(',\n  ')} { opacity: 1; }
   .gallery:has(#dev-mobile:checked) .dev-desktop,
   .gallery:has(#dev-desktop:checked) .dev-mobile { display: none; }
 }`;
@@ -350,9 +372,9 @@ ${jsonLd(c)}
 
   <!-- PROOF -->
   <section id="why" class="section why" aria-labelledby="why-title">
-    <div class="wrap">
-      ${sectionHead('why', W)}
-      <div class="why-grid">
+    ${sectionBar('why', W)}
+    <div class="wrap section-body">
+      <div class="why-grid" data-carousel data-label="${a(W.title)}">
         <div class="why-card why-legacy">
           <h3>${t(W.legacy.title)}</h3>
           <ol class="milestones">
@@ -389,20 +411,21 @@ ${jsonLd(c)}
           </ul>
           <p class="src">${t(W.platforms.source)}</p>
         </div>
-      </div>
 
-      <div class="personas">
-        <p class="personas-label">${t(W.personasTitle)}</p>
-        <ul class="persona-chips">
-          ${W.personas.map((p) => `<li>${icon(p.icon, 'ico ico-sm')}<span>${t(p.title)}</span></li>`).join('\n          ')}
-        </ul>
+        <div class="personas">
+          <p class="personas-label">${t(W.personasTitle)}</p>
+          <ul class="persona-chips">
+            ${W.personas.map((p) => `<li>${icon(p.icon, 'ico ico-sm')}<span>${t(p.title)}</span></li>`).join('\n            ')}
+          </ul>
+        </div>
       </div>
+      <div class="carousel-dots" data-dots aria-hidden="true">${'<i></i>'.repeat(4).replace('<i>', '<i class="is-on">')}</div>
     </div>
   </section>
 
   <section id="work" class="section work" aria-labelledby="work-title">
-    <div class="wrap">
-      ${sectionHead('work', c.work)}
+    ${sectionBar('work', c.work)}
+    <div class="wrap section-body">
       <div class="work-grid">
         ${c.work.cases
           .slice(0, 1)
@@ -429,77 +452,65 @@ ${jsonLd(c)}
     </div>
   </section>
 
-  <!-- OFFERS -->
-  <section id="solutions" class="section solutions" aria-labelledby="solutions-title">
-    <div class="wrap">
-      ${sectionHead('solutions', c.solutions)}
-      <div class="pillars">
-        ${c.solutions.pillars
-          .map(
-            (p, i) => `<article class="pillar pillar-${i + 1}" aria-labelledby="pillar-${p.id}">
-          <div class="pillar-top">
-            ${icon(p.icon, 'ico ico-lg')}
-            <p class="pillar-tag">${t(p.tag)}</p>
-          </div>
-          <h3 id="pillar-${p.id}">${t(p.name)}</h3>
-          <p>${t(p.text)}</p>
-          <ul class="ticks">
-            ${p.points.map((pt) => `<li>${icon('check', 'ico ico-sm')}<span>${t(pt)}</span></li>`).join('\n            ')}
+  <!-- OFFERS 1: display & high-impact = the interactive format explorer -->
+  <section id="formats" class="section formats" aria-labelledby="formats-title">
+    ${sectionBar('formats', c.display)}
+    <div class="wrap section-body">
+      <div class="gallery" data-gallery>
+        <div class="fx-controls">
+          <fieldset class="dev-switch">
+            <legend class="sr-only">${esc(c.formats.labels.device)}</legend>
+            <input type="radio" name="device" id="dev-desktop" value="desktop" checked><label for="dev-desktop">${icon('monitor', 'ico ico-sm')} ${esc(c.formats.labels.desktop)}</label>
+            <input type="radio" name="device" id="dev-mobile" value="mobile"><label for="dev-mobile">${icon('device', 'ico ico-sm')} ${esc(c.formats.labels.mobile)}</label>
+          </fieldset>
+          <ul class="meta-chips">
+            ${c.display.meta.map((m) => `<li>${icon('check', 'ico ico-sm')}<span>${t(m)}</span></li>`).join('\n            ')}
           </ul>
-          ${p.extra ? `<p class="pillar-extra">${icon('target', 'ico ico-sm')}<span>${t(p.extra)}</span></p>` : ''}
-          <div class="pillar-actions">
-            <a class="btn btn-${i === 0 ? 'primary' : 'light'}" href="#contact" data-track="solution-${p.id}">${t(p.cta)} ${icon('arrow', 'ico ico-sm')}</a>
-            ${p.formatsLink ? `<a class="text-link" href="#formats" data-open-formats data-track="open-formats">${icon('layers', 'ico ico-sm')} ${t(p.formatsLink)}</a>` : ''}
-          </div>
-        </article>`
-          )
-          .join('\n        ')}
-      </div>
-
-      <details class="formats-drawer" id="formats">
-        <summary>
-          <span class="fd-ico">${icon('monitor', 'ico')}</span>
-          <span class="fd-text"><strong>${t(c.formats.summary)}</strong><small>${t(c.formats.summaryHint)}</small></span>
-          <span class="fd-chev" aria-hidden="true"></span>
-        </summary>
-        <div class="drawer-body">
-          <div class="gallery">
-            <fieldset class="dev-switch">
-              <legend class="sr-only">${esc(c.formats.labels.device)}</legend>
-              <input type="radio" name="device" id="dev-desktop" value="desktop" checked><label for="dev-desktop">${icon('monitor', 'ico ico-sm')} ${esc(c.formats.labels.desktop)}</label>
-              <input type="radio" name="device" id="dev-mobile" value="mobile"><label for="dev-mobile">${icon('device', 'ico ico-sm')} ${esc(c.formats.labels.mobile)}</label>
-            </fieldset>
-            ${deviceBlock(c, 'desktop', c.formats.desktop, mockDesktop(c, c.formats.desktop))}
-            ${deviceBlock(c, 'mobile', c.formats.mobile, mockMobile(c, c.formats.mobile))}
-          </div>
-          <details class="all-specs">
-            <summary>${esc(c.formats.labels.allSpecs)}</summary>
-            <div class="table-scroll" tabindex="0" role="region" aria-label="${esc(c.formats.labels.allSpecs)}">
-              <table>
-                <thead><tr><th scope="col">${esc(c.formats.labels.format)}</th><th scope="col">${esc(c.formats.labels.device)}</th><th scope="col">${esc(c.formats.labels.size)}</th><th scope="col">${esc(c.formats.labels.placement)}</th><th scope="col">${esc(c.formats.labels.files)}</th><th scope="col">${esc(c.formats.labels.weight)}</th></tr></thead>
-                <tbody>
-                  ${[
-                    ...c.formats.desktop.map((f) => [f, c.formats.labels.desktop]),
-                    ...c.formats.mobile.map((f) => [f, c.formats.labels.mobile])
-                  ]
-                    .map(
-                      ([f, d]) => `<tr><th scope="row">${t(f.name)}</th><td>${esc(d)}</td><td>${esc(f.size)}</td><td>${t(f.placement)}</td><td>${t(f.files)}</td><td>${t(f.weight)}</td></tr>`
-                    )
-                    .join('\n                  ')}
-                </tbody>
-              </table>
-            </div>
-          </details>
-          <p class="note">${t(c.formats.note)}</p>
         </div>
+        ${deviceBlock(c, 'desktop', c.formats.desktop, mockDesktop(c, c.formats.desktop))}
+        ${deviceBlock(c, 'mobile', c.formats.mobile, mockMobile(c, c.formats.mobile))}
+      </div>
+      <details class="all-specs">
+        <summary>${icon('layers', 'ico ico-sm')} ${esc(c.formats.labels.allSpecs)}</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="${esc(c.formats.labels.allSpecs)}">
+          <table>
+            <thead><tr><th scope="col">${esc(c.formats.labels.format)}</th><th scope="col">${esc(c.formats.labels.device)}</th><th scope="col">${esc(c.formats.labels.size)}</th><th scope="col">${esc(c.formats.labels.placement)}</th><th scope="col">${esc(c.formats.labels.files)}</th><th scope="col">${esc(c.formats.labels.weight)}</th></tr></thead>
+            <tbody>
+              ${[
+                ...c.formats.desktop.map((f) => [f, c.formats.labels.desktop]),
+                ...c.formats.mobile.map((f) => [f, c.formats.labels.mobile])
+              ]
+                .map(
+                  ([f, d]) => `<tr><th scope="row">${t(f.name)}</th><td>${esc(d)}</td><td>${esc(f.size)}</td><td>${t(f.placement)}</td><td>${t(f.files)}</td><td>${t(f.weight)}</td></tr>`
+                )
+                .join('\n              ')}
+            </tbody>
+          </table>
+        </div>
+        <p class="note">${t(c.formats.note)}</p>
       </details>
+    </div>
+  </section>
+
+  <!-- OFFERS 2: branded content -->
+  <section id="branded" class="section branded" aria-labelledby="branded-title">
+    ${sectionBar('branded', c.branded)}
+    <div class="wrap section-body branded-grid">
+      <div class="branded-copy">
+        <p class="branded-text">${t(c.branded.text)}</p>
+        <ul class="ticks">
+          ${c.branded.points.map((pt) => `<li>${icon('check', 'ico ico-sm')}<span>${t(pt)}</span></li>`).join('\n          ')}
+        </ul>
+        <a class="btn btn-primary" href="#contact" data-track="solution-branded">${t(c.branded.cta)} ${icon('arrow', 'ico ico-sm')}</a>
+      </div>
+      ${feedMock(c)}
     </div>
   </section>
 
   <!-- CONTACT -->
   <section id="contact" class="section contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      ${sectionHead('contact', c.contact)}
+    ${sectionBar('contact', c.contact)}
+    <div class="wrap section-body">
       <ol class="steps-strip" aria-label="${a(c.contact.stepsLabel)}">
         ${c.contact.steps
           .map((s, i) => `<li><span class="ss-n" aria-hidden="true">${i + 1}</span><span class="ss-text"><strong>${t(s.title)}</strong><small>${t(s.time)}</small></span></li>`)
@@ -510,7 +521,7 @@ ${jsonLd(c)}
           ${c.contact.people
             .map(
               (p, i) => `<li class="person">
-            ${personPhoto(c, p, i, 64)}
+            ${personPhoto(c, p, i, 56)}
             <div class="person-body">
               <h3 class="person-name">${t(p.name)}</h3>
               <p class="person-role">${t(p.role)} <span class="person-area">· ${t(p.area)}</span></p>
@@ -526,7 +537,6 @@ ${jsonLd(c)}
 
         <form class="enquiry" id="enquiry" action="mailto:${esc(c.contact.enquiry.to)}" method="post" enctype="text/plain" data-to="${esc(c.contact.enquiry.to)}" data-subject="${a(c.contact.enquiry.subject)}">
           <h3>${t(c.contact.enquiry.title)}</h3>
-          <p class="form-intro">${t(c.contact.enquiry.intro)}</p>
           ${c.contact.enquiry.fields
             .map((f) => {
               const id = `eq-${f.name}`;
@@ -535,7 +545,7 @@ ${jsonLd(c)}
               if (f.type === 'select') {
                 control = `<select id="${id}" name="${f.name}"${req}><option value="">${esc(c.ui.choose)}</option>${f.options.map((o) => `<option>${esc(o)}</option>`).join('')}</select>`;
               } else if (f.type === 'textarea') {
-                control = `<textarea id="${id}" name="${f.name}" rows="3"${req}></textarea>`;
+                control = `<textarea id="${id}" name="${f.name}" rows="2"${req}></textarea>`;
               } else {
                 control = `<input id="${id}" name="${f.name}" type="${f.type || 'text'}"${f.autocomplete ? ` autocomplete="${f.autocomplete}"` : ''}${req}>`;
               }
@@ -543,8 +553,10 @@ ${jsonLd(c)}
               return `<div class="field${f.wide ? ' field-wide' : ''}"><label for="${id}">${esc(f.label)}${f.required ? ' <span aria-hidden="true">*</span>' : ''}${opt}</label>${control}</div>`;
             })
             .join('\n          ')}
-          <button class="btn btn-primary" type="submit" data-track="enquiry-submit">${icon('mail', 'ico ico-sm')} ${esc(c.contact.enquiry.submit)}</button>
-          <p class="form-fallback">${esc(c.contact.enquiry.fallback)} <a href="mailto:${esc(c.contact.enquiry.to)}" data-track="enquiry-fallback">${flag(c.contact.enquiry.to, 'enquiry-email')}</a></p>
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit" data-track="enquiry-submit">${icon('mail', 'ico ico-sm')} ${esc(c.contact.enquiry.submit)}</button>
+            <p class="form-fallback">${esc(c.contact.enquiry.fallback)} <a href="mailto:${esc(c.contact.enquiry.to)}" data-track="enquiry-fallback">${flag(c.contact.enquiry.to, 'enquiry-email')}</a></p>
+          </div>
         </form>
       </div>
     </div>
@@ -552,10 +564,12 @@ ${jsonLd(c)}
 
   <!-- SUPPORTING DETAIL -->
   <section id="faq" class="section faq" aria-labelledby="faq-title">
-    <div class="wrap faq-grid">
-      ${sectionHead('faq', c.faq)}
-      <div class="faq-list">
-        ${c.faq.items
+    ${sectionBar('faq', c.faq)}
+    <div class="wrap section-body faq-cols">
+      ${[c.faq.items.slice(0, Math.ceil(c.faq.items.length / 2)), c.faq.items.slice(Math.ceil(c.faq.items.length / 2))]
+        .map(
+          (col) => `<div class="faq-list">
+        ${col
           .map(
             (f) => `<details class="faq-item">
           <summary>${t(f.q)}</summary>
@@ -563,7 +577,9 @@ ${jsonLd(c)}
         </details>`
           )
           .join('\n        ')}
-      </div>
+      </div>`
+        )
+        .join('\n      ')}
     </div>
   </section>
 

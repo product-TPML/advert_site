@@ -63,11 +63,30 @@
   },
 
   "nav": [
-    { "id": "why", "label": "Why DH" },
-    { "id": "work", "label": "Our work" },
-    { "id": "solutions", "label": "Solutions" },
-    { "id": "contact", "label": "Contact" },
-    { "id": "faq", "label": "FAQ" }
+    {
+      "id": "why",
+      "label": "Why DH"
+    },
+    {
+      "id": "work",
+      "label": "Our work"
+    },
+    {
+      "id": "formats",
+      "label": "Ad formats"
+    },
+    {
+      "id": "branded",
+      "label": "Brandspot"
+    },
+    {
+      "id": "contact",
+      "label": "Contact"
+    },
+    {
+      "id": "faq",
+      "label": "FAQ"
+    }
   ],
 
   "hero": {
@@ -91,7 +110,6 @@
   "why": {
     "eyebrow": "Why Deccan Herald",
     "title": "Seven decades of trust, on every screen",
-    "intro": "Your message appears next to journalism Karnataka has believed in since 1948, reaching readers wherever they are.",
     "legacy": {
       "title": "A Karnataka institution",
       "items": [
@@ -151,8 +169,9 @@
   "work": {
     "eyebrow": "Our work",
     "title": "Campaigns that delivered",
-    "intro": "",
-    "labels": { "solution": "What we ran:" },
+    "labels": {
+      "solution": "What we ran:"
+    },
     "cases": [
       {
         "sector": "Real estate",
@@ -170,45 +189,31 @@
     "logoPlaceholder": "Client logo"
   },
 
-  "solutions": {
-    "eyebrow": "Solutions",
-    "title": "Two ways to grow with Deccan Herald",
-    "intro": "",
-    "pillars": [
-      {
-        "id": "display",
-        "icon": "megaphone",
-        "tag": "Visibility & reach",
-        "name": "Display & high-impact",
-        "text": "Premium placements across the homepage, sections and articles, booked directly or through programmatic deals.",
-        "points": [
-          "Masthead and billboard takeovers on the homepage",
-          "Roadblocks, skinners and interstitials for launch days",
-          "Takeovers around elections, cricket, the Budget and city events"
-        ],
-        "extra": "Target by city or district, section, device and audience segment.",
-        "cta": "Plan a display campaign",
-        "formatsLink": "Explore ad formats"
-      },
-      {
-        "id": "branded",
-        "icon": "pen",
-        "tag": "Storytelling & trust",
-        "name": "Branded content & native (DH Brandspot)",
-        "text": "DH Brandspot, our branded-content studio, creates clearly labelled stories crafted to editorial standards.",
-        "points": [
-          "Sponsored articles, explainers and content series",
-          "Native in-feed placements across web and app",
-          "Video, photo stories and social amplification"
-        ],
-        "cta": "Brief DH Brandspot"
-      }
-    ]
+  "display": {
+    "eyebrow": "Display & high-impact",
+    "title": "Ad formats that get seen",
+    "meta": ["Direct & programmatic", "City & district targeting", "Section, device & audience"],
+    "hint": "Pick a format to see where it runs",
+    "cta": "Plan a display campaign"
+  },
+
+  "branded": {
+    "eyebrow": "Branded content · DH Brandspot",
+    "title": "Stories your audience will actually read",
+    "text": "DH Brandspot, our branded-content studio, creates clearly labelled stories crafted to editorial standards.",
+    "points": [
+      "Sponsored articles, explainers and content series",
+      "Native in-feed placements across web and app",
+      "Video, photo stories and social amplification"
+    ],
+    "cta": "Brief DH Brandspot",
+    "feed": {
+      "label": "Sponsored",
+      "brand": "Your brand"
+    }
   },
 
   "formats": {
-    "summary": "Explore ad formats",
-    "summaryHint": "See exactly where each ad appears on desktop and mobile, with sizes and specs",
     "labels": {
       "device": "Device",
       "desktop": "Desktop",
@@ -222,28 +227,27 @@
     },
     "note": "{{ph:specs-note|Indicative specifications. Final specs are confirmed by our ad-ops team at booking.}}",
     "desktop": [
-      { "id": "billboard", "name": "Billboard / masthead", "size": "970 × 250", "short": "970 × 250", "desc": "The first thing readers see. Owns the top of the homepage or a section for maximum reach on launch days.", "placement": "Top of homepage and section pages, above the fold", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-billboard|150 KB}}" },
-      { "id": "leaderboard", "name": "Leaderboard", "size": "728 × 90", "short": "728 × 90", "desc": "A versatile horizontal unit placed between content blocks and story sections.", "placement": "Between sections and within article pages", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-leaderboard|150 KB}}" },
-      { "id": "mpu", "name": "Medium rectangle", "size": "300 × 250", "short": "300 × 250", "desc": "The workhorse unit. Sits in the right rail and within articles, and runs across the site.", "placement": "Right rail and in-article", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-mpu|150 KB}}" },
-      { "id": "halfpage", "name": "Half page", "size": "300 × 600", "short": "300 × 600", "desc": "A tall, sticky unit with room for storytelling and strong viewability.", "placement": "Right rail, sticky on scroll", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-halfpage|200 KB}}" },
-      { "id": "skinner", "name": "Skinner / wallpaper", "size": "2 × 160 × 600", "short": "Skin", "desc": "Frames the whole page in your brand. A high-impact choice for takeovers.", "placement": "Left and right page gutters", "files": "JPG, PNG", "weight": "{{ph:w-skinner|250 KB}}" },
-      { "id": "interstitial", "name": "Interstitial", "size": "800 × 600", "short": "800 × 600", "desc": "A full-attention unit shown between page views, with a clear close button.", "placement": "Overlay between page views, frequency-capped", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-interstitial|250 KB}}" },
-      { "id": "native", "name": "Native in-feed", "size": "1200 × 628 + headline", "short": "Native", "desc": "Matches the look of our story cards, so your content is read as well as seen. Labelled as sponsored.", "placement": "Within homepage and section story lists", "files": "Image + headline (≤ 70 chars) + brand name", "weight": "{{ph:w-native|300 KB}}" }
+      { "id": "billboard", "name": "Billboard / masthead", "size": "970 × 250", "short": "970 × 250", "placement": "Top of homepage and section pages, above the fold", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-billboard|150 KB}}" },
+      { "id": "leaderboard", "name": "Leaderboard", "size": "728 × 90", "short": "728 × 90", "placement": "Between sections and within article pages", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-leaderboard|150 KB}}" },
+      { "id": "mpu", "name": "Medium rectangle", "size": "300 × 250", "short": "300 × 250", "placement": "Right rail and in-article", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-mpu|150 KB}}" },
+      { "id": "halfpage", "name": "Half page", "size": "300 × 600", "short": "300 × 600", "placement": "Right rail, sticky on scroll", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-halfpage|200 KB}}" },
+      { "id": "skinner", "name": "Skinner / wallpaper", "size": "2 × 160 × 600", "short": "Skin", "placement": "Left and right page gutters", "files": "JPG, PNG", "weight": "{{ph:w-skinner|250 KB}}" },
+      { "id": "interstitial", "name": "Interstitial", "size": "800 × 600", "short": "800 × 600", "placement": "Overlay between page views, frequency-capped", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-interstitial|250 KB}}" },
+      { "id": "native", "name": "Native in-feed", "size": "1200 × 628 + headline", "short": "Native", "placement": "Within homepage and section story lists", "files": "Image + headline (≤ 70 chars) + brand name", "weight": "{{ph:w-native|300 KB}}" }
     ],
     "mobile": [
-      { "id": "m-banner", "name": "Mobile top banner", "size": "320 × 100 / 320 × 50", "short": "320 × 100", "desc": "Top-of-page visibility on every mobile page view.", "placement": "Below the header on mobile web and app", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-m-banner|80 KB}}" },
-      { "id": "m-mrec", "name": "Mobile medium rectangle", "size": "300 × 250", "short": "300 × 250", "desc": "In-article placement that appears in the natural reading flow.", "placement": "Within articles and section lists", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-m-mrec|150 KB}}" },
-      { "id": "m-scroll", "name": "Scroll reveal", "size": "320 × 480", "short": "320 × 480", "desc": "A full-bleed creative revealed as readers scroll. Memorable without blocking content.", "placement": "In-article, mid-story", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-m-scroll|200 KB}}" },
-      { "id": "m-native", "name": "Native in-feed", "size": "1200 × 628 + headline", "short": "Native", "desc": "A sponsored story card in the mobile feed.", "placement": "Within story lists on mobile web and app", "files": "Image + headline (≤ 70 chars) + brand name", "weight": "{{ph:w-m-native|300 KB}}" },
-      { "id": "m-sticky", "name": "Sticky anchor", "size": "320 × 50", "short": "320 × 50", "desc": "Stays at the bottom of the screen while readers scroll, for high time in view.", "placement": "Bottom of screen, all pages", "files": "JPG, PNG, GIF", "weight": "{{ph:w-m-sticky|50 KB}}" },
-      { "id": "m-interstitial", "name": "Mobile interstitial", "size": "320 × 480", "short": "320 × 480", "desc": "A full-screen unit between page views, frequency-capped for a good reader experience.", "placement": "Overlay between page views", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-m-interstitial|200 KB}}" }
+      { "id": "m-banner", "name": "Mobile top banner", "size": "320 × 100 / 320 × 50", "short": "320 × 100", "placement": "Below the header on mobile web and app", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-m-banner|80 KB}}" },
+      { "id": "m-mrec", "name": "Mobile medium rectangle", "size": "300 × 250", "short": "300 × 250", "placement": "Within articles and section lists", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-m-mrec|150 KB}}" },
+      { "id": "m-scroll", "name": "Scroll reveal", "size": "320 × 480", "short": "320 × 480", "placement": "In-article, mid-story", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-m-scroll|200 KB}}" },
+      { "id": "m-native", "name": "Native in-feed", "size": "1200 × 628 + headline", "short": "Native", "placement": "Within story lists on mobile web and app", "files": "Image + headline (≤ 70 chars) + brand name", "weight": "{{ph:w-m-native|300 KB}}" },
+      { "id": "m-sticky", "name": "Sticky anchor", "size": "320 × 50", "short": "320 × 50", "placement": "Bottom of screen, all pages", "files": "JPG, PNG, GIF", "weight": "{{ph:w-m-sticky|50 KB}}" },
+      { "id": "m-interstitial", "name": "Mobile interstitial", "size": "320 × 480", "short": "320 × 480", "placement": "Overlay between page views", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-m-interstitial|200 KB}}" }
     ]
   },
 
   "contact": {
     "eyebrow": "Get in touch",
     "title": "Talk to our advertising team",
-    "intro": "Reach the right person directly, or send a quick brief and we'll come back with a plan.",
     "stepsLabel": "What happens next",
     "steps": [
       { "title": "Share your brief", "time": "Takes 2 minutes" },
@@ -258,16 +262,26 @@
     ],
     "enquiry": {
       "title": "Send us a quick brief",
-      "intro": "We'll open a pre-filled email in your mail app. This page doesn't store anything.",
       "to": "advertise@example.com",
       "subject": "Advertising enquiry – Deccan Herald",
       "submit": "Open email with my brief",
-      "fallback": "Prefer to write it yourself? Email",
+      "fallback": "Opens a pre-filled email; nothing is stored. Or write to",
       "fields": [
         { "name": "name", "label": "Your name", "type": "text", "required": true, "autocomplete": "name" },
         { "name": "company", "label": "Company / agency", "type": "text", "required": true, "autocomplete": "organization" },
-        { "name": "solution", "label": "Interested in", "type": "select", "options": ["Display & high-impact", "Branded content (DH Brandspot)", "Both / not sure"] },
-        { "name": "budget", "label": "Indicative budget", "type": "select", "optional": true, "options": ["Under ₹2 lakh", "₹2–5 lakh", "₹5–15 lakh", "Above ₹15 lakh", "Not sure yet"] },
+        {
+          "name": "solution",
+          "label": "Interested in",
+          "type": "select",
+          "options": ["Display & high-impact", "Branded content (DH Brandspot)", "Both / not sure"]
+        },
+        {
+          "name": "budget",
+          "label": "Indicative budget",
+          "type": "select",
+          "optional": true,
+          "options": ["Under ₹2 lakh", "₹2–5 lakh", "₹5–15 lakh", "Above ₹15 lakh", "Not sure yet"]
+        },
         { "name": "message", "label": "Tell us about your campaign", "type": "textarea", "wide": true }
       ]
     }
@@ -276,12 +290,11 @@
   "faq": {
     "eyebrow": "FAQ",
     "title": "Common questions",
-    "intro": "Can't find your answer? Call or email us; we're happy to help.",
     "items": [
       { "q": "How do I advertise on the Deccan Herald website and app?", "a": "Share your brief with our team using the contacts or the enquiry form on this page. We'll recommend formats, targeting and a media plan, usually within {{ph:faq-plan-time|two working days}}." },
       { "q": "What is the minimum budget for a digital campaign?", "a": "{{ph:faq-min-budget|Digital campaigns start from ₹X lakh}}. We plan every campaign around your goals and can combine display, high-impact and branded content." },
       { "q": "How much lead time do you need?", "a": "Standard display campaigns can go live within {{ph:faq-lt-display|3–5 working days}} of creative approval. High-impact takeovers and branded content need {{ph:faq-lt-bc|1–2 weeks}}." },
-      { "q": "What creative specifications do you accept?", "a": "We accept standard IAB sizes in JPG, PNG, GIF and HTML5. Open 'Explore ad formats' on this page for sizes and placements; our ad-ops team shares the full specification sheet at booking." },
+      { "q": "What creative specifications do you accept?", "a": "We accept standard IAB sizes in JPG, PNG, GIF and HTML5. See the Ad formats section on this page for sizes and placements; our ad-ops team shares the full specification sheet at booking." },
       { "q": "Can I target only Bengaluru or specific districts of Karnataka?", "a": "Yes. You can target by city, district or state, and also by section, device and audience segment." },
       { "q": "Do you offer programmatic deals?", "a": "Yes. Display inventory is available through programmatic guaranteed and private marketplace deals. Contact our team for deal IDs." },
       { "q": "What reporting will I receive?", "a": "You'll get impressions, viewability, clicks and CTR for display, plus reads and time spent for branded content, during the campaign and in a final report." },
