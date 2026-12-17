@@ -101,8 +101,8 @@
       "note": "{{ph:reply-time|ಒಂದು ಕೆಲಸದ ದಿನದೊಳಗೆ ಉತ್ತರಿಸುತ್ತೇವೆ.}}"
     },
     "stats": [
-      { "value": "{{ph:stat-users|XX}}", "unit": " ಲಕ್ಷ+", "label": "ಮಾಸಿಕ ವಿಶಿಷ್ಟ ಬಳಕೆದಾರರು", "source": "ಮೂಲ: {{ph:stat-users-src|GA4, ತಿಂಗಳು ವರ್ಷ}}" },
-      { "value": "{{ph:stat-pageviews|XX}}", "unit": " ಕೋಟಿ+", "label": "ಮಾಸಿಕ ಪುಟ ವೀಕ್ಷಣೆಗಳು", "source": "ಮೂಲ: {{ph:stat-pageviews-src|GA4, ತಿಂಗಳು ವರ್ಷ}}" },
+      { "value": "30", "unit": " ಲಕ್ಷ+", "label": "ಮಾಸಿಕ ವಿಶಿಷ್ಟ ಬಳಕೆದಾರರು", "source": "ಮೂಲ: GA4, ನವೆಂಬರ್ 2026" },
+      { "value": "2.4", "unit": " ಕೋಟಿ+", "label": "ಮಾಸಿಕ ಪುಟ ವೀಕ್ಷಣೆಗಳು", "source": "ಮೂಲ: GA4, ನವೆಂಬರ್ 2026" },
       { "value": "{{ph:stat-social|XX}}", "unit": " ಲಕ್ಷ+", "label": "ಸಾಮಾಜಿಕ ಜಾಲತಾಣ ಫಾಲೋವರ್‌ಗಳು", "source": "ಮೂಲ: {{ph:stat-social-src|ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಒಳನೋಟ, ತಿಂಗಳು ವರ್ಷ}}" },
       { "value": "{{years}}", "unit": "", "label": "ವರ್ಷಗಳ ವಿಶ್ವಾಸಾರ್ಹ ಪತ್ರಿಕೋದ್ಯಮ", "source": "ಆರಂಭ: 1948" }
     ]
@@ -122,36 +122,36 @@
     },
     "audience": {
       "title": "ನೀವು ತಲುಪುವ ಓದುಗರು",
-      "source": "ಮೂಲ: {{ph:aud-src|GA4, ತಿಂಗಳು ವರ್ಷ. ಇವು ಮಾದರಿ ಅಂಕಿಅಂಶಗಳು}}",
+      "source": "ಮೂಲ: GA4, ನವೆಂಬರ್ 2026. ಸ್ಥಳ: ಬಳಕೆದಾರರ ಪಾಲು; ಸಾಧನ: ಪುಟ ವೀಕ್ಷಣೆಗಳ ಪಾಲು.",
       "blocks": [
         {
           "key": "geo",
           "title": "ಎಲ್ಲಿದ್ದಾರೆ",
           "rows": [
-            { "label": "ಬೆಂಗಳೂರು", "value": 34, "ph": true },
-            { "label": "ಕರ್ನಾಟಕದ ಇತರ ಭಾಗ", "value": 46, "ph": true },
-            { "label": "ಇತರ ರಾಜ್ಯಗಳು", "value": 12, "ph": true },
-            { "label": "ವಿದೇಶ", "value": 8, "ph": true }
+            { "label": "ಬೆಂಗಳೂರು", "value": 71 },
+            { "label": "ಕರ್ನಾಟಕದ ಇತರ ಭಾಗ", "value": 13 },
+            { "label": "ಇತರ ರಾಜ್ಯಗಳು", "value": 6 },
+            { "label": "ವಿದೇಶ", "value": 10 }
           ]
         },
         {
           "key": "device",
           "title": "ಹೇಗೆ ಓದುತ್ತಾರೆ",
           "rows": [
-            { "label": "ಮೊಬೈಲ್ ವೆಬ್", "value": 72, "ph": true },
-            { "label": "ಆ್ಯಪ್", "value": 18, "ph": true },
-            { "label": "ಡೆಸ್ಕ್‌ಟಾಪ್", "value": 10, "ph": true }
+            { "label": "ಮೊಬೈಲ್ ವೆಬ್", "value": 82 },
+            { "label": "ಆ್ಯಪ್", "value": 10 },
+            { "label": "ಡೆಸ್ಕ್‌ಟಾಪ್", "value": 8 }
           ]
         }
       ]
     },
     "platforms": {
       "title": "ನಿಮ್ಮ ಜಾಹೀರಾತು ಎಲ್ಲೆಲ್ಲಿ",
-      "source": "ಮೂಲ: {{ph:pf-src|ಆಂತರಿಕ ಅನಾಲಿಟಿಕ್ಸ್, ತಿಂಗಳು ವರ್ಷ}}",
+      "source": "ಮೂಲ: GA4, ನವೆಂಬರ್ 2026 (ವೆಬ್‌ಸೈಟ್, ಆ್ಯಪ್, ಇ-ಪೇಪರ್). ಉಳಿದವು: {{ph:pf-src|ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಡೇಟಾ, ತಿಂಗಳು ವರ್ಷ}}",
       "items": [
-        { "icon": "monitor", "name": "prajavani.net", "metric": "{{ph:pf-web|XX ಲಕ್ಷ ಬಳಕೆದಾರರು}}" },
-        { "icon": "app", "name": "ಆಂಡ್ರಾಯ್ಡ್ ಮತ್ತು ಐಒಎಸ್ ಆ್ಯಪ್", "metric": "{{ph:pf-app|XX ಸಾವಿರ ಬಳಕೆದಾರರು}}" },
-        { "icon": "paper", "name": "ಇ-ಪೇಪರ್", "metric": "{{ph:pf-epaper|XX ಸಾವಿರ ಓದುಗರು}}" },
+        { "icon": "monitor", "name": "prajavani.net", "metric": "30 ಲಕ್ಷ ಬಳಕೆದಾರರು" },
+        { "icon": "app", "name": "ಆಂಡ್ರಾಯ್ಡ್ ಮತ್ತು ಐಒಎಸ್ ಆ್ಯಪ್", "metric": "26 ಸಾವಿರ ಬಳಕೆದಾರರು" },
+        { "icon": "paper", "name": "ಇ-ಪೇಪರ್", "metric": "57 ಸಾವಿರ ಓದುಗರು" },
         { "icon": "mail", "name": "ಸುದ್ದಿಪತ್ರ", "metric": "{{ph:pf-newsletter|XX ಸಾವಿರ ಚಂದಾದಾರರು}}" },
         { "icon": "share", "name": "ಸಾಮಾಜಿಕ ಜಾಲತಾಣ", "metric": "{{ph:pf-social|XX ಲಕ್ಷ ಫಾಲೋವರ್‌ಗಳು}}" },
         { "icon": "play", "name": "ಯೂಟ್ಯೂಬ್ ಮತ್ತು ವಿಡಿಯೊ", "metric": "{{ph:pf-video|XX ಲಕ್ಷ ಚಂದಾದಾರರು}}" },

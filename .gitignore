@@ -3,3 +3,6 @@ preview/
 node_modules/
 .DS_Store
 Thumbs.db
+# Google service account keys (never commit: the repo is public)
+ga4api*.json
+*service-account*.json

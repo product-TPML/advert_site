@@ -118,6 +118,39 @@ This only hides the marker. The placeholders are still there and the build still
 
 Plain numbers in hero stats (like `"21"`) animate with a count-up. The final number is always in the HTML for search engines and no-JS readers.
 
+### Traffic figures: real, from GA4 (November 2026)
+
+These values are **real data, not placeholders**. They were pulled from GA4 on 17 December 2026, for 1–30 November 2026, the last full month.
+
+| Field (`content/*.json`) | DH | PV | How it's counted |
+|---|---|---|---|
+| `hero.stats` monthly users | 7.3 M+ (73,65,157) | 30 ಲಕ್ಷ+ (30,67,438) | GA4 "Users" (`activeUsers`), whole property |
+| `hero.stats` monthly page views | 17.4 M+ (1,74,90,685) | 2.4 ಕೋಟಿ+ (2,40,67,001) | `screenPageViews`, web + apps |
+| `why.audience` "Where they are" | Bengaluru 19 · rest of Karnataka 2 · rest of India 49 · international 30 | 71 · 13 · 6 · 10 | share of users by city / region / country |
+| `why.audience` "How they read" | mobile web 74 · apps 7 · desktop 19 | 82 · 10 · 8 | share of page views (tablet web counts as mobile web) |
+| `why.platforms` website | 7.3 M users | 30 ಲಕ್ಷ | users on the web platform |
+| `why.platforms` apps | 12 K users | 26 ಸಾವಿರ | users on Android + iOS |
+| `why.platforms` e-paper | 38 K readers | 57 ಸಾವಿರ | users of the separate e-paper property |
+
+GA4 properties used:
+- **DH:** "Deccan Herald - GA4" (358342113); e-paper "Deccan Herald ePaper - GA4" (396619213).
+- **PV:** "prajavani-ga4" (357974664); e-paper "Prajavani ePaper" (259371436).
+
+Large numbers are rounded **down** (7.37 M shows as 7.3 M+). The percentages are whole numbers that add up to 100.
+
+**Still placeholders**, because GA4 doesn't hold them: social followers (`stat-social`), newsletters, social, YouTube/video and WhatsApp/push in `why.platforms`, and the source line for those (`pf-src`).
+
+**To refresh the numbers**, run this with a GA4 service-account key that has read access:
+
+```
+node tools/ga4-figures.mjs path/to/key.json            # last full month
+node tools/ga4-figures.mjs path/to/key.json 2026-11    # a given month
+```
+
+It prints every value above. Paste them into `content/*.json`, update the month in the source lines, and update this table. The script never edits the content files itself.
+
+**Keep the key file out of git.** This repo is public. `.gitignore` already ignores `ga4api*.json` and `*service-account*.json`.
+
 The build also flags:
 - `example.com` emails and `00000` phone numbers,
 - placeholder photos and the logo,
@@ -191,7 +224,7 @@ The build checks:
 
 ## Go-live checklist
 
-1. [ ] Fill every placeholder. `node build.mjs --strict` must pass.
+1. [ ] Fill every placeholder. `node build.mjs --strict` must pass. GA4 traffic figures are already real (November 2026). Refresh them with `tools/ga4-figures.mjs` if launch slips by a month or more.
 2. [ ] The Prajavani editorial desk reviews all Kannada copy.
 3. [ ] Brand team confirms colours, logo and share image (1200×630).
 4. [ ] Ad-ops confirms the format list and specs. Sales confirms lead times, minimum budget and budget brackets.

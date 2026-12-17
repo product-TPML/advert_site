@@ -100,8 +100,8 @@
       "note": "{{ph:reply-time|We reply within one working day.}}"
     },
     "stats": [
-      { "value": "{{ph:stat-users|XX}}", "unit": "M+", "label": "Monthly unique users", "source": "Source: {{ph:stat-users-src|GA4, Month YYYY}}" },
-      { "value": "{{ph:stat-pageviews|XX}}", "unit": "M+", "label": "Monthly page views", "source": "Source: {{ph:stat-pageviews-src|GA4, Month YYYY}}" },
+      { "value": "7.3", "unit": "M+", "label": "Monthly unique users", "source": "Source: GA4, November 2026" },
+      { "value": "17.4", "unit": "M+", "label": "Monthly page views", "source": "Source: GA4, November 2026" },
       { "value": "{{ph:stat-social|XX}}", "unit": "M+", "label": "Social followers", "source": "Source: {{ph:stat-social-src|Platform insights, Month YYYY}}" },
       { "value": "{{years}}", "unit": "", "label": "Years of trusted journalism", "source": "First edition: 17 June 1948" }
     ]
@@ -121,36 +121,36 @@
     },
     "audience": {
       "title": "Who you'll reach",
-      "source": "Source: {{ph:aud-src|GA4, Month YYYY. Illustrative placeholder figures}}",
+      "source": "Source: GA4, November 2026. Location by share of users, device by share of page views.",
       "blocks": [
         {
           "key": "geo",
           "title": "Where they are",
           "rows": [
-            { "label": "Bengaluru", "value": 46, "ph": true },
-            { "label": "Rest of Karnataka", "value": 22, "ph": true },
-            { "label": "Rest of India", "value": 20, "ph": true },
-            { "label": "International", "value": 12, "ph": true }
+            { "label": "Bengaluru", "value": 19 },
+            { "label": "Rest of Karnataka", "value": 2 },
+            { "label": "Rest of India", "value": 49 },
+            { "label": "International", "value": 30 }
           ]
         },
         {
           "key": "device",
           "title": "How they read",
           "rows": [
-            { "label": "Mobile web", "value": 68, "ph": true },
-            { "label": "Apps", "value": 17, "ph": true },
-            { "label": "Desktop", "value": 15, "ph": true }
+            { "label": "Mobile web", "value": 74 },
+            { "label": "Apps", "value": 7 },
+            { "label": "Desktop", "value": 19 }
           ]
         }
       ]
     },
     "platforms": {
       "title": "Where your ad runs",
-      "source": "Source: {{ph:pf-src|Internal analytics, Month YYYY}}",
+      "source": "Source: GA4, November 2026 (website, apps, e-paper). Others: {{ph:pf-src|platform data, Month YYYY}}",
       "items": [
-        { "icon": "monitor", "name": "deccanherald.com", "metric": "{{ph:pf-web|XX M users}}" },
-        { "icon": "app", "name": "Android & iOS apps", "metric": "{{ph:pf-app|XX K users}}" },
-        { "icon": "paper", "name": "E-paper", "metric": "{{ph:pf-epaper|XX K readers}}" },
+        { "icon": "monitor", "name": "deccanherald.com", "metric": "7.3 M users" },
+        { "icon": "app", "name": "Android & iOS apps", "metric": "12 K users" },
+        { "icon": "paper", "name": "E-paper", "metric": "38 K readers" },
         { "icon": "mail", "name": "Newsletters", "metric": "{{ph:pf-newsletter|XX K subs}}" },
         { "icon": "share", "name": "Social", "metric": "{{ph:pf-social|XX M followers}}" },
         { "icon": "play", "name": "YouTube & video", "metric": "{{ph:pf-video|XX K subs}}" },
