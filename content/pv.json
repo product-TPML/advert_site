@@ -190,7 +190,7 @@
     "eyebrow": "ಡಿಸ್‌ಪ್ಲೇ ಮತ್ತು ಹೈ-ಇಂಪ್ಯಾಕ್ಟ್",
     "title": "ಕಣ್ಣಿಗೆ ಬೀಳುವ ಜಾಹೀರಾತು ಮಾದರಿಗಳು",
     "meta": ["ನೇರ ಮತ್ತು ಪ್ರೋಗ್ರಾಮ್ಯಾಟಿಕ್", "ನಗರ, ಜಿಲ್ಲಾ ಟಾರ್ಗೆಟಿಂಗ್", "ವಿಭಾಗ, ಸಾಧನ, ಓದುಗರ ಗುಂಪು"],
-    "hint": "ಮಾದರಿ ಆಯ್ಕೆ ಮಾಡಿ, ಅದು ಎಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ ನೋಡಿ",
+    "hint": "ಇಲ್ಲಿ ಮಾದರಿ ಆಯ್ಕೆ ಮಾಡಿ ಅಥವಾ ಪುಟದಲ್ಲಿನ ಜಾಗವನ್ನು ಸ್ಪರ್ಶಿಸಿ",
     "cta": "ಡಿಸ್‌ಪ್ಲೇ ಅಭಿಯಾನ ಯೋಜಿಸಿ"
   },
 
@@ -225,20 +225,20 @@
     "note": "{{ph:specs-note|ಇವು ಸೂಚಿತ ವಿವರಗಳು. ಅಂತಿಮ ವಿವರಗಳನ್ನು ಬುಕಿಂಗ್ ವೇಳೆ ನಮ್ಮ ಆ್ಯಡ್-ಆಪ್ಸ್ ತಂಡ ದೃಢಪಡಿಸುತ್ತದೆ.}}",
     "desktop": [
       { "id": "billboard", "name": "ಬಿಲ್‌ಬೋರ್ಡ್ / ಮಾಸ್ಟ್‌ಹೆಡ್", "size": "970 × 250", "short": "970 × 250", "placement": "ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗ ಪುಟಗಳ ಮೇಲ್ಭಾಗ", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-billboard|150 KB}}" },
+      { "id": "interstitial", "name": "ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್", "size": "800 × 600", "short": "800 × 600", "placement": "ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ, ಆವರ್ತನ ಮಿತಿಯೊಂದಿಗೆ", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-interstitial|250 KB}}" },
       { "id": "leaderboard", "name": "ಲೀಡರ್‌ಬೋರ್ಡ್", "size": "728 × 90", "short": "728 × 90", "placement": "ವಿಭಾಗಗಳ ನಡುವೆ ಮತ್ತು ಲೇಖನ ಪುಟಗಳಲ್ಲಿ", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-leaderboard|150 KB}}" },
       { "id": "mpu", "name": "ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್", "size": "300 × 250", "short": "300 × 250", "placement": "ಬಲಬದಿ ಮತ್ತು ಲೇಖನದ ನಡುವೆ", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-mpu|150 KB}}" },
       { "id": "halfpage", "name": "ಹಾಫ್ ಪೇಜ್", "size": "300 × 600", "short": "300 × 600", "placement": "ಬಲಬದಿ, ಸ್ಕ್ರಾಲ್‌ನಲ್ಲೂ ಸ್ಥಿರ", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-halfpage|200 KB}}" },
       { "id": "skinner", "name": "ಸ್ಕಿನ್ನರ್ / ವಾಲ್‌ಪೇಪರ್", "size": "2 × 160 × 600", "short": "ಸ್ಕಿನ್", "placement": "ಪುಟದ ಎಡ ಮತ್ತು ಬಲ ಅಂಚುಗಳು", "files": "JPG, PNG", "weight": "{{ph:w-skinner|250 KB}}" },
-      { "id": "interstitial", "name": "ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್", "size": "800 × 600", "short": "800 × 600", "placement": "ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ, ಆವರ್ತನ ಮಿತಿಯೊಂದಿಗೆ", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-interstitial|250 KB}}" },
       { "id": "native", "name": "ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್", "size": "1200 × 628 + ಶೀರ್ಷಿಕೆ", "short": "ನೇಟಿವ್", "placement": "ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗಗಳ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ", "files": "ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು", "weight": "{{ph:w-native|300 KB}}" }
     ],
     "mobile": [
       { "id": "m-banner", "name": "ಮೊಬೈಲ್ ಟಾಪ್ ಬ್ಯಾನರ್", "size": "320 × 100 / 320 × 50", "short": "320 × 100", "placement": "ಮೊಬೈಲ್‌ನಲ್ಲಿ ಹೆಡರ್‌ನ ಕೆಳಗೆ", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-m-banner|80 KB}}" },
+      { "id": "m-interstitial", "name": "ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್", "size": "320 × 480", "short": "320 × 480", "placement": "ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-m-interstitial|200 KB}}" },
       { "id": "m-mrec", "name": "ಮೊಬೈಲ್ ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್", "size": "300 × 250", "short": "300 × 250", "placement": "ಲೇಖನಗಳ ಒಳಗೆ ಮತ್ತು ವಿಭಾಗ ಪಟ್ಟಿಗಳಲ್ಲಿ", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-m-mrec|150 KB}}" },
       { "id": "m-scroll", "name": "ಸ್ಕ್ರಾಲ್ ರಿವೀಲ್", "size": "320 × 480", "short": "320 × 480", "placement": "ಲೇಖನದ ಮಧ್ಯದಲ್ಲಿ", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-m-scroll|200 KB}}" },
       { "id": "m-native", "name": "ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್", "size": "1200 × 628 + ಶೀರ್ಷಿಕೆ", "short": "ನೇಟಿವ್", "placement": "ಮೊಬೈಲ್‌ನಲ್ಲಿ ಸುದ್ದಿ ಪಟ್ಟಿಯ ನಡುವೆ", "files": "ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು", "weight": "{{ph:w-m-native|300 KB}}" },
-      { "id": "m-sticky", "name": "ಸ್ಟಿಕಿ ಆ್ಯಂಕರ್", "size": "320 × 50", "short": "320 × 50", "placement": "ಎಲ್ಲ ಪುಟಗಳಲ್ಲಿ ಪರದೆಯ ಕೆಳಭಾಗ", "files": "JPG, PNG, GIF", "weight": "{{ph:w-m-sticky|50 KB}}" },
-      { "id": "m-interstitial", "name": "ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್", "size": "320 × 480", "short": "320 × 480", "placement": "ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-m-interstitial|200 KB}}" }
+      { "id": "m-sticky", "name": "ಸ್ಟಿಕಿ ಆ್ಯಂಕರ್", "size": "320 × 50", "short": "320 × 50", "placement": "ಎಲ್ಲ ಪುಟಗಳಲ್ಲಿ ಪರದೆಯ ಕೆಳಭಾಗ", "files": "JPG, PNG, GIF", "weight": "{{ph:w-m-sticky|50 KB}}" }
     ]
   },
 

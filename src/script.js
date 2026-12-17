@@ -176,6 +176,28 @@
       var mob = document.getElementById('dev-mobile');
       if (mob) mob.checked = true;
     }
+    // Tapping a slot in the wireframe selects that format, like tapping it in the list.
+    // (Set in code rather than with <label>s, so the radio's spoken name stays clean and focus doesn't jump.)
+    gallery.addEventListener('click', function (ev) {
+      var slot = ev.target.closest && ev.target.closest('[data-pick]');
+      if (!slot) return;
+      var radio = document.getElementById(slot.getAttribute('data-pick'));
+      if (!radio || radio.checked) return;
+      radio.checked = true;
+      radio.dispatchEvent(new Event('change', { bubbles: true }));
+      track('format-slot-' + radio.value);
+    });
+    // On phones the format list is one sideways row: slide it (sideways only, never the page) so the choice is in view.
+    gallery.addEventListener('change', function (ev) {
+      var radio = ev.target;
+      if (!radio.name || radio.name.indexOf('fmt-') !== 0) return;
+      var chip = gallery.querySelector('label[for="' + radio.id + '"]');
+      var row = chip && chip.parentNode;
+      if (!row || row.scrollWidth <= row.clientWidth + 1) return;
+      var c = chip.getBoundingClientRect(), r = row.getBoundingClientRect();
+      var left = row.scrollLeft + (c.left - r.left) - (row.clientWidth - c.width) / 2;
+      row.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
     if (hasIO) {
       new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { gallery.classList.toggle('is-live', e.isIntersecting); });

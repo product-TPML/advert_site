@@ -189,7 +189,7 @@
     "eyebrow": "Display & high-impact",
     "title": "Ad formats that get seen",
     "meta": ["Direct & programmatic", "City & district targeting", "Section, device & audience"],
-    "hint": "Pick a format to see where it runs",
+    "hint": "Pick a format here or tap a slot on the page",
     "cta": "Plan a display campaign"
   },
 
@@ -224,20 +224,20 @@
     "note": "{{ph:specs-note|Indicative specifications. Final specs are confirmed by our ad-ops team at booking.}}",
     "desktop": [
       { "id": "billboard", "name": "Billboard / masthead", "size": "970 × 250", "short": "970 × 250", "placement": "Top of homepage and section pages, above the fold", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-billboard|150 KB}}" },
+      { "id": "interstitial", "name": "Interstitial", "size": "800 × 600", "short": "800 × 600", "placement": "Overlay between page views, frequency-capped", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-interstitial|250 KB}}" },
       { "id": "leaderboard", "name": "Leaderboard", "size": "728 × 90", "short": "728 × 90", "placement": "Between sections and within article pages", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-leaderboard|150 KB}}" },
       { "id": "mpu", "name": "Medium rectangle", "size": "300 × 250", "short": "300 × 250", "placement": "Right rail and in-article", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-mpu|150 KB}}" },
       { "id": "halfpage", "name": "Half page", "size": "300 × 600", "short": "300 × 600", "placement": "Right rail, sticky on scroll", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-halfpage|200 KB}}" },
       { "id": "skinner", "name": "Skinner / wallpaper", "size": "2 × 160 × 600", "short": "Skin", "placement": "Left and right page gutters", "files": "JPG, PNG", "weight": "{{ph:w-skinner|250 KB}}" },
-      { "id": "interstitial", "name": "Interstitial", "size": "800 × 600", "short": "800 × 600", "placement": "Overlay between page views, frequency-capped", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-interstitial|250 KB}}" },
       { "id": "native", "name": "Native in-feed", "size": "1200 × 628 + headline", "short": "Native", "placement": "Within homepage and section story lists", "files": "Image + headline (≤ 70 chars) + brand name", "weight": "{{ph:w-native|300 KB}}" }
     ],
     "mobile": [
       { "id": "m-banner", "name": "Mobile top banner", "size": "320 × 100 / 320 × 50", "short": "320 × 100", "placement": "Below the header on mobile", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-m-banner|80 KB}}" },
+      { "id": "m-interstitial", "name": "Mobile interstitial", "size": "320 × 480", "short": "320 × 480", "placement": "Overlay between page views", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-m-interstitial|200 KB}}" },
       { "id": "m-mrec", "name": "Mobile medium rectangle", "size": "300 × 250", "short": "300 × 250", "placement": "Within articles and section lists", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-m-mrec|150 KB}}" },
       { "id": "m-scroll", "name": "Scroll reveal", "size": "320 × 480", "short": "320 × 480", "placement": "In-article, mid-story", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-m-scroll|200 KB}}" },
       { "id": "m-native", "name": "Native in-feed", "size": "1200 × 628 + headline", "short": "Native", "placement": "Within story lists on mobile", "files": "Image + headline (≤ 70 chars) + brand name", "weight": "{{ph:w-m-native|300 KB}}" },
-      { "id": "m-sticky", "name": "Sticky anchor", "size": "320 × 50", "short": "320 × 50", "placement": "Bottom of screen, all pages", "files": "JPG, PNG, GIF", "weight": "{{ph:w-m-sticky|50 KB}}" },
-      { "id": "m-interstitial", "name": "Mobile interstitial", "size": "320 × 480", "short": "320 × 480", "placement": "Overlay between page views", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-m-interstitial|200 KB}}" }
+      { "id": "m-sticky", "name": "Sticky anchor", "size": "320 × 50", "short": "320 × 50", "placement": "Bottom of screen, all pages", "files": "JPG, PNG, GIF", "weight": "{{ph:w-m-sticky|50 KB}}" }
     ]
   },
 

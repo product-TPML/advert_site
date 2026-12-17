@@ -409,6 +409,10 @@ tbody th { font-weight: 600; }
 .js .gallery:not(.is-live) .z::after { animation-play-state: paused; }
 @keyframes ring { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.05); } }
 .z-tag { padding: 2px 6px; white-space: nowrap; }
+/* slots are tappable once the script is running (it selects the matching format) */
+.js [data-pick] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.js [data-pick]::before { content: ""; position: absolute; inset: -5px -2px; } /* a little extra tap area for thin slots */
+@media (hover: hover) { .js [data-pick]:hover { border-color: var(--brand); border-style: solid; color: var(--brand-strong); } }
 .mock-desktop { display: grid; grid-template-columns: 7cqw 1fr 7cqw; gap: 1.4cqw; padding: 2cqw; }
 .m-skin { border-radius: 6px; }
 .m-page { background: #fff; border-radius: 8px; padding: 2cqw; display: flex; flex-direction: column; gap: 1.5cqw; min-width: 0; }
@@ -465,14 +469,13 @@ tbody th { font-weight: 600; }
   .fmt-specs .spec { flex: 1; }
 }
 @media (max-width: 759px) {
-  .fx-controls { flex-wrap: nowrap; gap: 8px; margin-bottom: 10px; }
+  .fx-controls { gap: 8px; margin-bottom: 10px; }
   .dev-switch { flex: none; }
   .dev-switch label { padding: 6px 11px; font-size: .875rem; gap: 6px; }
-  .meta-chips { flex: 1; min-width: 0; margin-left: 0; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-  .meta-chips::-webkit-scrollbar { display: none; }
+  .meta-chips { flex: 1 1 100%; margin-left: 0; gap: 6px; } /* all chips visible, wrapping onto a second line */
   .meta-chips li { font-size: .75rem; padding: 4px 10px; }
   .dev, .dev-mobile { grid-template-columns: minmax(0, 41%) minmax(0, 1fr); gap: 12px; }
-  .fmt-legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .fmt-legend { font-size: .75rem; margin-bottom: 6px; }
   .fmt-list {
     grid-column: 1 / -1; flex-direction: row; gap: 6px;
     overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;

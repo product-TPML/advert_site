@@ -120,11 +120,14 @@ function zoneTag(formats, id) {
   return f ? `<span class="z-tag">${esc(f.short || f.size)}</span>` : '';
 }
 
+// A slot in the wireframe. data-pick names the radio it selects when tapped (wired up in script.js).
+const pick = (id) => ` data-pick="f-${id}"`;
+
 function mockDesktop(c, fmts) {
-  const z = (id, extra = '') => `<div class="z z-${id} ${extra}">${zoneTag(fmts, id)}</div>`;
+  const z = (id, extra = '') => `<div class="z z-${id} ${extra}"${pick(id)}>${zoneTag(fmts, id)}</div>`;
   return `
           <div class="mock mock-desktop" aria-hidden="true">
-            <div class="m-skin m-skin-l z z-skinner"></div>
+            <div class="m-skin m-skin-l z z-skinner"${pick('skinner')}></div>
             <div class="m-page">
               <div class="m-nav"><span class="m-logo">${esc(c.brand.shortName)}</span><span class="m-navlines"><i></i><i></i><i></i><i></i></span></div>
               ${z('billboard')}
@@ -144,13 +147,13 @@ function mockDesktop(c, fmts) {
                 </div>
               </div>
             </div>
-            <div class="m-skin m-skin-r z z-skinner"></div>
-            ${z('interstitial', 'z-overlay')}
+            <div class="m-skin m-skin-r z z-skinner"${pick('skinner')}></div>
+            <div class="z z-interstitial z-overlay">${zoneTag(fmts, 'interstitial')}</div>
           </div>`;
 }
 
 function mockMobile(c, fmts) {
-  const z = (id, extra = '') => `<div class="z z-${id} ${extra}">${zoneTag(fmts, id)}</div>`;
+  const z = (id, extra = '') => `<div class="z z-${id} ${extra}"${pick(id)}>${zoneTag(fmts, id)}</div>`;
   return `
           <div class="mock mock-mobile" aria-hidden="true">
             <div class="phone">
@@ -165,7 +168,7 @@ function mockMobile(c, fmts) {
               <div class="m-lines"><i></i></div>
               ${z('m-native', 'z-card')}
               ${z('m-sticky', 'z-sticky')}
-              ${z('m-interstitial', 'z-overlay')}
+              <div class="z z-m-interstitial z-overlay">${zoneTag(fmts, 'm-interstitial')}</div>
             </div>
           </div>`;
 }

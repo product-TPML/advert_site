@@ -60,7 +60,7 @@ The preview copy differs from `dist/` in one way: every page says `noindex, nofo
 | **Hook** | Hero | H1, value line, *Get in touch* and *Media kit*. On the right, a **quick-contact card** (lead contact, Email / Call / Send a brief). Below, a 4-number stat strip. |
 | **Proof** | `#why` | Legacy milestones and quote · where your ad runs (the website and its engagement) · audience (geography + device), then persona chips. |
 | | `#work` | One featured case study, plus a 3×2 client-logo grid. |
-| **Offers** | `#formats` | **Display & high-impact**: the interactive ad-format explorer, always open. Desktop/Mobile switch, a format list, a page wireframe that highlights the chosen slot, and a spec card (size, files, weight, placement). The full spec table sits in a collapsed row below. |
+| **Offers** | `#formats` | **Display & high-impact**: the interactive ad-format explorer, always open. Desktop/Mobile switch, a format list, a page wireframe that highlights the chosen slot, and a spec card (size, files, weight, placement). Slots in the wireframe are tappable too: tapping one selects that format, just like the list. The interstitial has no slot to tap, so it is listed second. The full spec table sits in a collapsed row below. |
 | | `#branded` | **Branded content** (DH Brandspot / PV's studio): short pitch, 3 points, and a story-feed wireframe with the sponsored card highlighted. |
 | **Contact** | `#contact` | A 4-step "what happens next" row, 3 contact cards, and the brief form (name, company, interest, optional budget, message). |
 | Supporting | `#faq`, sister band, footer | 8 FAQs in two columns, for search and for objection handling. |
@@ -69,7 +69,7 @@ The preview copy differs from `dist/` in one way: every page says `noindex, nofo
 - The header shows the logo and *Get in touch* only. It **slides away while you scroll down and comes back on a small scroll up**; the sticky section bar moves up and down with it.
 - The quick-contact card is replaced by a **sticky Call · Email · Send a brief bar**, which hides while Contact is on screen.
 - The "why us" cards (with dots) and the format chips **swipe sideways**. The three hero stats fit side by side.
-- The format explorer starts on the Mobile view, with the phone wireframe next to its spec card.
+- The format explorer starts on the Mobile view, with the phone wireframe next to its spec card. Its targeting chips wrap onto a second line. When a format is chosen (in the row or by tapping the phone), the row slides sideways so that format is in view. The page itself never moves.
 
 **Smoothness:**
 - On phones nothing uses backdrop blur.
@@ -164,7 +164,7 @@ Other fields to update in `content/*.json`:
 - **Audience bars:** `why.audience.blocks[].rows[]` (`label`, `value` as a percentage). Add `"ph": true` to a row to mark its value as a placeholder. Update `why.audience.source`.
 - **Where your ad runs:** `why.platforms` holds `site` (`name`, `note`), four `metrics` (`value`, `label`) and `source`. Only list channels where campaigns actually run.
 - **Case study:** `work.cases[0]` is the single featured case. Extra cases in the list are ignored by design.
-- **Offers:** `display` holds the explorer's heading, meta chips, hint and CTA. `branded` holds the branded-content pitch, `points`, CTA and the feed-mock labels. Ad formats live in `formats.desktop[]` / `formats.mobile[]` (`name`, `size`, `short` label on the wireframe, `placement`, `files`, `weight`).
+- **Offers:** `display` holds the explorer's heading, meta chips, hint and CTA. `branded` holds the branded-content pitch, `points`, CTA and the feed-mock labels. Ad formats live in `formats.desktop[]` / `formats.mobile[]` (`name`, `size`, `short` label on the wireframe, `placement`, `files`, `weight`). The list order is the order on the page, and the first format is selected when the page loads. Slot taps send a `format-slot-<id>` analytics event.
 - **Section headings:** each section's `eyebrow` + `title` become its sticky bar. Keep titles short (they sit on one line on phones).
 - **Logo:** `brand.logoImg` is the header and footer logo (currently the official Quintype-hosted SVGs). `logoWidth` and `logoHeight` are its native proportions, used to reserve space. `brand.logoUrl` is the logo used in structured data.
 - **Brand colours:** `brand.colors`. These are the official website colours: **DH #0091AC** and **PV #B82831**.

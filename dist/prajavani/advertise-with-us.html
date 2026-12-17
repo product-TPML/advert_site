@@ -448,6 +448,10 @@ tbody th { font-weight: 600; }
 .js .gallery:not(.is-live) .z::after { animation-play-state: paused; }
 @keyframes ring { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.05); } }
 .z-tag { padding: 2px 6px; white-space: nowrap; }
+/* slots are tappable once the script is running (it selects the matching format) */
+.js [data-pick] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.js [data-pick]::before { content: ""; position: absolute; inset: -5px -2px; } /* a little extra tap area for thin slots */
+@media (hover: hover) { .js [data-pick]:hover { border-color: var(--brand); border-style: solid; color: var(--brand-strong); } }
 .mock-desktop { display: grid; grid-template-columns: 7cqw 1fr 7cqw; gap: 1.4cqw; padding: 2cqw; }
 .m-skin { border-radius: 6px; }
 .m-page { background: #fff; border-radius: 8px; padding: 2cqw; display: flex; flex-direction: column; gap: 1.5cqw; min-width: 0; }
@@ -504,14 +508,13 @@ tbody th { font-weight: 600; }
   .fmt-specs .spec { flex: 1; }
 }
 @media (max-width: 759px) {
-  .fx-controls { flex-wrap: nowrap; gap: 8px; margin-bottom: 10px; }
+  .fx-controls { gap: 8px; margin-bottom: 10px; }
   .dev-switch { flex: none; }
   .dev-switch label { padding: 6px 11px; font-size: .875rem; gap: 6px; }
-  .meta-chips { flex: 1; min-width: 0; margin-left: 0; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-  .meta-chips::-webkit-scrollbar { display: none; }
+  .meta-chips { flex: 1 1 100%; margin-left: 0; gap: 6px; } /* all chips visible, wrapping onto a second line */
   .meta-chips li { font-size: .75rem; padding: 4px 10px; }
   .dev, .dev-mobile { grid-template-columns: minmax(0, 41%) minmax(0, 1fr); gap: 12px; }
-  .fmt-legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .fmt-legend { font-size: .75rem; margin-bottom: 6px; }
   .fmt-list {
     grid-column: 1 / -1; flex-direction: row; gap: 6px;
     overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
@@ -749,44 +752,44 @@ tbody th { font-weight: 600; }
 @supports selector(:has(*)) {
   .spec { display: none; }
   .dev-desktop:has(#f-billboard:checked) .spec-billboard,
+  .dev-desktop:has(#f-interstitial:checked) .spec-interstitial,
   .dev-desktop:has(#f-leaderboard:checked) .spec-leaderboard,
   .dev-desktop:has(#f-mpu:checked) .spec-mpu,
   .dev-desktop:has(#f-halfpage:checked) .spec-halfpage,
   .dev-desktop:has(#f-skinner:checked) .spec-skinner,
-  .dev-desktop:has(#f-interstitial:checked) .spec-interstitial,
   .dev-desktop:has(#f-native:checked) .spec-native,
   .dev-mobile:has(#f-m-banner:checked) .spec-m-banner,
+  .dev-mobile:has(#f-m-interstitial:checked) .spec-m-interstitial,
   .dev-mobile:has(#f-m-mrec:checked) .spec-m-mrec,
   .dev-mobile:has(#f-m-scroll:checked) .spec-m-scroll,
   .dev-mobile:has(#f-m-native:checked) .spec-m-native,
-  .dev-mobile:has(#f-m-sticky:checked) .spec-m-sticky,
-  .dev-mobile:has(#f-m-interstitial:checked) .spec-m-interstitial { display: block; }
+  .dev-mobile:has(#f-m-sticky:checked) .spec-m-sticky { display: block; }
   .dev-desktop:has(#f-billboard:checked) .z-billboard,
+  .dev-desktop:has(#f-interstitial:checked) .z-interstitial,
   .dev-desktop:has(#f-leaderboard:checked) .z-leaderboard,
   .dev-desktop:has(#f-mpu:checked) .z-mpu,
   .dev-desktop:has(#f-halfpage:checked) .z-halfpage,
   .dev-desktop:has(#f-skinner:checked) .z-skinner,
-  .dev-desktop:has(#f-interstitial:checked) .z-interstitial,
   .dev-desktop:has(#f-native:checked) .z-native,
   .dev-mobile:has(#f-m-banner:checked) .z-m-banner,
+  .dev-mobile:has(#f-m-interstitial:checked) .z-m-interstitial,
   .dev-mobile:has(#f-m-mrec:checked) .z-m-mrec,
   .dev-mobile:has(#f-m-scroll:checked) .z-m-scroll,
   .dev-mobile:has(#f-m-native:checked) .z-m-native,
-  .dev-mobile:has(#f-m-sticky:checked) .z-m-sticky,
-  .dev-mobile:has(#f-m-interstitial:checked) .z-m-interstitial { background: var(--brand-solid); border-color: var(--brand-solid); color: #fff; }
+  .dev-mobile:has(#f-m-sticky:checked) .z-m-sticky { background: var(--brand-solid); border-color: var(--brand-solid); color: #fff; }
   .dev-desktop:has(#f-billboard:checked) .z-billboard::after,
+  .dev-desktop:has(#f-interstitial:checked) .z-interstitial::after,
   .dev-desktop:has(#f-leaderboard:checked) .z-leaderboard::after,
   .dev-desktop:has(#f-mpu:checked) .z-mpu::after,
   .dev-desktop:has(#f-halfpage:checked) .z-halfpage::after,
   .dev-desktop:has(#f-skinner:checked) .z-skinner::after,
-  .dev-desktop:has(#f-interstitial:checked) .z-interstitial::after,
   .dev-desktop:has(#f-native:checked) .z-native::after,
   .dev-mobile:has(#f-m-banner:checked) .z-m-banner::after,
+  .dev-mobile:has(#f-m-interstitial:checked) .z-m-interstitial::after,
   .dev-mobile:has(#f-m-mrec:checked) .z-m-mrec::after,
   .dev-mobile:has(#f-m-scroll:checked) .z-m-scroll::after,
   .dev-mobile:has(#f-m-native:checked) .z-m-native::after,
-  .dev-mobile:has(#f-m-sticky:checked) .z-m-sticky::after,
-  .dev-mobile:has(#f-m-interstitial:checked) .z-m-interstitial::after { content: ""; }
+  .dev-mobile:has(#f-m-sticky:checked) .z-m-sticky::after { content: ""; }
   .z-overlay { opacity: 0; }
   .dev-desktop:has(#f-interstitial:checked) .z-interstitial,
   .dev-mobile:has(#f-m-interstitial:checked) .z-m-interstitial { opacity: 1; }
@@ -1169,38 +1172,38 @@ tbody th { font-weight: 600; }
         
         <div class="dev dev-desktop">
           <fieldset class="fmt-list">
-            <legend class="fmt-legend">ಮಾದರಿ ಆಯ್ಕೆ ಮಾಡಿ, ಅದು ಎಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ ನೋಡಿ</legend>
+            <legend class="fmt-legend">ಇಲ್ಲಿ ಮಾದರಿ ಆಯ್ಕೆ ಮಾಡಿ ಅಥವಾ ಪುಟದಲ್ಲಿನ ಜಾಗವನ್ನು ಸ್ಪರ್ಶಿಸಿ</legend>
             <input type="radio" name="fmt-desktop" id="f-billboard" value="billboard" checked><label for="f-billboard"><span class="fmt-name">ಬಿಲ್‌ಬೋರ್ಡ್ / ಮಾಸ್ಟ್‌ಹೆಡ್</span><span class="fmt-size">970 × 250</span></label>
+            <input type="radio" name="fmt-desktop" id="f-interstitial" value="interstitial"><label for="f-interstitial"><span class="fmt-name">ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</span><span class="fmt-size">800 × 600</span></label>
             <input type="radio" name="fmt-desktop" id="f-leaderboard" value="leaderboard"><label for="f-leaderboard"><span class="fmt-name">ಲೀಡರ್‌ಬೋರ್ಡ್</span><span class="fmt-size">728 × 90</span></label>
             <input type="radio" name="fmt-desktop" id="f-mpu" value="mpu"><label for="f-mpu"><span class="fmt-name">ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</span><span class="fmt-size">300 × 250</span></label>
             <input type="radio" name="fmt-desktop" id="f-halfpage" value="halfpage"><label for="f-halfpage"><span class="fmt-name">ಹಾಫ್ ಪೇಜ್</span><span class="fmt-size">300 × 600</span></label>
             <input type="radio" name="fmt-desktop" id="f-skinner" value="skinner"><label for="f-skinner"><span class="fmt-name">ಸ್ಕಿನ್ನರ್ / ವಾಲ್‌ಪೇಪರ್</span><span class="fmt-size">ಸ್ಕಿನ್</span></label>
-            <input type="radio" name="fmt-desktop" id="f-interstitial" value="interstitial"><label for="f-interstitial"><span class="fmt-name">ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</span><span class="fmt-size">800 × 600</span></label>
             <input type="radio" name="fmt-desktop" id="f-native" value="native"><label for="f-native"><span class="fmt-name">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</span><span class="fmt-size">ನೇಟಿವ್</span></label>
           </fieldset>
           
           <div class="mock mock-desktop" aria-hidden="true">
-            <div class="m-skin m-skin-l z z-skinner"></div>
+            <div class="m-skin m-skin-l z z-skinner" data-pick="f-skinner"></div>
             <div class="m-page">
               <div class="m-nav"><span class="m-logo">ಪ್ರಜಾವಾಣಿ</span><span class="m-navlines"><i></i><i></i><i></i><i></i></span></div>
-              <div class="z z-billboard "><span class="z-tag">970 × 250</span></div>
+              <div class="z z-billboard " data-pick="f-billboard"><span class="z-tag">970 × 250</span></div>
               <div class="m-body">
                 <div class="m-main">
                   <div class="m-h"></div><div class="m-h m-short"></div>
                   <div class="m-img"></div>
                   <div class="m-lines"><i></i><i></i><i></i></div>
-                  <div class="z z-native z-card"><span class="z-tag">ನೇಟಿವ್</span></div>
+                  <div class="z z-native z-card" data-pick="f-native"><span class="z-tag">ನೇಟಿವ್</span></div>
                   <div class="m-lines"><i></i><i></i></div>
-                  <div class="z z-leaderboard "><span class="z-tag">728 × 90</span></div>
+                  <div class="z z-leaderboard " data-pick="f-leaderboard"><span class="z-tag">728 × 90</span></div>
                   <div class="m-lines"><i></i><i></i></div>
                 </div>
                 <div class="m-rail">
-                  <div class="z z-mpu "><span class="z-tag">300 × 250</span></div>
-                  <div class="z z-halfpage "><span class="z-tag">300 × 600</span></div>
+                  <div class="z z-mpu " data-pick="f-mpu"><span class="z-tag">300 × 250</span></div>
+                  <div class="z z-halfpage " data-pick="f-halfpage"><span class="z-tag">300 × 600</span></div>
                 </div>
               </div>
             </div>
-            <div class="m-skin m-skin-r z z-skinner"></div>
+            <div class="m-skin m-skin-r z z-skinner" data-pick="f-skinner"></div>
             <div class="z z-interstitial z-overlay"><span class="z-tag">800 × 600</span></div>
           </div>
           <div class="fmt-specs" aria-live="polite">
@@ -1211,6 +1214,15 @@ tbody th { font-weight: 600; }
                 <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
                 <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-billboard">150 KB</span></dd></div>
                 <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗ ಪುಟಗಳ ಮೇಲ್ಭಾಗ</dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-interstitial">
+              <h3>ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</h3>
+              <dl>
+                <div><dt>ಅಳತೆ</dt><dd>800 × 600</dd></div>
+                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, HTML5</dd></div>
+                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-interstitial">250 KB</span></dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ, ಆವರ್ತನ ಮಿತಿಯೊಂದಿಗೆ</dd></div>
               </dl>
             </div>
             <div class="spec spec-leaderboard">
@@ -1249,15 +1261,6 @@ tbody th { font-weight: 600; }
                 <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಪುಟದ ಎಡ ಮತ್ತು ಬಲ ಅಂಚುಗಳು</dd></div>
               </dl>
             </div>
-            <div class="spec spec-interstitial">
-              <h3>ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</h3>
-              <dl>
-                <div><dt>ಅಳತೆ</dt><dd>800 × 600</dd></div>
-                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, HTML5</dd></div>
-                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-interstitial">250 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ, ಆವರ್ತನ ಮಿತಿಯೊಂದಿಗೆ</dd></div>
-              </dl>
-            </div>
             <div class="spec spec-native">
               <h3>ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</h3>
               <dl>
@@ -1273,28 +1276,28 @@ tbody th { font-weight: 600; }
         
         <div class="dev dev-mobile">
           <fieldset class="fmt-list">
-            <legend class="fmt-legend">ಮಾದರಿ ಆಯ್ಕೆ ಮಾಡಿ, ಅದು ಎಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ ನೋಡಿ</legend>
+            <legend class="fmt-legend">ಇಲ್ಲಿ ಮಾದರಿ ಆಯ್ಕೆ ಮಾಡಿ ಅಥವಾ ಪುಟದಲ್ಲಿನ ಜಾಗವನ್ನು ಸ್ಪರ್ಶಿಸಿ</legend>
             <input type="radio" name="fmt-mobile" id="f-m-banner" value="m-banner" checked><label for="f-m-banner"><span class="fmt-name">ಮೊಬೈಲ್ ಟಾಪ್ ಬ್ಯಾನರ್</span><span class="fmt-size">320 × 100</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-interstitial" value="m-interstitial"><label for="f-m-interstitial"><span class="fmt-name">ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</span><span class="fmt-size">320 × 480</span></label>
             <input type="radio" name="fmt-mobile" id="f-m-mrec" value="m-mrec"><label for="f-m-mrec"><span class="fmt-name">ಮೊಬೈಲ್ ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</span><span class="fmt-size">300 × 250</span></label>
             <input type="radio" name="fmt-mobile" id="f-m-scroll" value="m-scroll"><label for="f-m-scroll"><span class="fmt-name">ಸ್ಕ್ರಾಲ್ ರಿವೀಲ್</span><span class="fmt-size">320 × 480</span></label>
             <input type="radio" name="fmt-mobile" id="f-m-native" value="m-native"><label for="f-m-native"><span class="fmt-name">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</span><span class="fmt-size">ನೇಟಿವ್</span></label>
             <input type="radio" name="fmt-mobile" id="f-m-sticky" value="m-sticky"><label for="f-m-sticky"><span class="fmt-name">ಸ್ಟಿಕಿ ಆ್ಯಂಕರ್</span><span class="fmt-size">320 × 50</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-interstitial" value="m-interstitial"><label for="f-m-interstitial"><span class="fmt-name">ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</span><span class="fmt-size">320 × 480</span></label>
           </fieldset>
           
           <div class="mock mock-mobile" aria-hidden="true">
             <div class="phone">
               <div class="m-nav"><span class="m-logo">ಪ್ರಜಾವಾಣಿ</span></div>
-              <div class="z z-m-banner "><span class="z-tag">320 × 100</span></div>
+              <div class="z z-m-banner " data-pick="f-m-banner"><span class="z-tag">320 × 100</span></div>
               <div class="m-h"></div><div class="m-h m-short"></div>
               <div class="m-img"></div>
               <div class="m-lines"><i></i><i></i><i></i></div>
-              <div class="z z-m-mrec "><span class="z-tag">300 × 250</span></div>
+              <div class="z z-m-mrec " data-pick="f-m-mrec"><span class="z-tag">300 × 250</span></div>
               <div class="m-lines"><i></i><i></i></div>
-              <div class="z z-m-scroll "><span class="z-tag">320 × 480</span></div>
+              <div class="z z-m-scroll " data-pick="f-m-scroll"><span class="z-tag">320 × 480</span></div>
               <div class="m-lines"><i></i></div>
-              <div class="z z-m-native z-card"><span class="z-tag">ನೇಟಿವ್</span></div>
-              <div class="z z-m-sticky z-sticky"><span class="z-tag">320 × 50</span></div>
+              <div class="z z-m-native z-card" data-pick="f-m-native"><span class="z-tag">ನೇಟಿವ್</span></div>
+              <div class="z z-m-sticky z-sticky" data-pick="f-m-sticky"><span class="z-tag">320 × 50</span></div>
               <div class="z z-m-interstitial z-overlay"><span class="z-tag">320 × 480</span></div>
             </div>
           </div>
@@ -1306,6 +1309,15 @@ tbody th { font-weight: 600; }
                 <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
                 <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-banner">80 KB</span></dd></div>
                 <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಮೊಬೈಲ್‌ನಲ್ಲಿ ಹೆಡರ್‌ನ ಕೆಳಗೆ</dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-m-interstitial">
+              <h3>ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</h3>
+              <dl>
+                <div><dt>ಅಳತೆ</dt><dd>320 × 480</dd></div>
+                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, HTML5</dd></div>
+                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-interstitial">200 KB</span></dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ</dd></div>
               </dl>
             </div>
             <div class="spec spec-m-mrec">
@@ -1344,15 +1356,6 @@ tbody th { font-weight: 600; }
                 <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಎಲ್ಲ ಪುಟಗಳಲ್ಲಿ ಪರದೆಯ ಕೆಳಭಾಗ</dd></div>
               </dl>
             </div>
-            <div class="spec spec-m-interstitial">
-              <h3>ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</h3>
-              <dl>
-                <div><dt>ಅಳತೆ</dt><dd>320 × 480</dd></div>
-                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, HTML5</dd></div>
-                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-interstitial">200 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ</dd></div>
-              </dl>
-            </div>
             <a class="btn btn-primary btn-sm spec-cta" href="#contact" data-track="formats-cta-mobile">ಡಿಸ್‌ಪ್ಲೇ ಅಭಿಯಾನ ಯೋಜಿಸಿ <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
@@ -1364,18 +1367,18 @@ tbody th { font-weight: 600; }
             <thead><tr><th scope="col">ಮಾದರಿ</th><th scope="col">ಸಾಧನ</th><th scope="col">ಅಳತೆ</th><th scope="col">ಸ್ಥಾನ</th><th scope="col">ಫೈಲ್ ಮಾದರಿ</th><th scope="col">ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</th></tr></thead>
             <tbody>
               <tr><th scope="row">ಬಿಲ್‌ಬೋರ್ಡ್ / ಮಾಸ್ಟ್‌ಹೆಡ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>970 × 250</td><td>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗ ಪುಟಗಳ ಮೇಲ್ಭಾಗ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-billboard">150 KB</span></td></tr>
+              <tr><th scope="row">ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>800 × 600</td><td>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ, ಆವರ್ತನ ಮಿತಿಯೊಂದಿಗೆ</td><td>JPG, PNG, HTML5</td><td><span class="ph" data-ph="w-interstitial">250 KB</span></td></tr>
               <tr><th scope="row">ಲೀಡರ್‌ಬೋರ್ಡ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>728 × 90</td><td>ವಿಭಾಗಗಳ ನಡುವೆ ಮತ್ತು ಲೇಖನ ಪುಟಗಳಲ್ಲಿ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-leaderboard">150 KB</span></td></tr>
               <tr><th scope="row">ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>300 × 250</td><td>ಬಲಬದಿ ಮತ್ತು ಲೇಖನದ ನಡುವೆ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-mpu">150 KB</span></td></tr>
               <tr><th scope="row">ಹಾಫ್ ಪೇಜ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>300 × 600</td><td>ಬಲಬದಿ, ಸ್ಕ್ರಾಲ್‌ನಲ್ಲೂ ಸ್ಥಿರ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-halfpage">200 KB</span></td></tr>
               <tr><th scope="row">ಸ್ಕಿನ್ನರ್ / ವಾಲ್‌ಪೇಪರ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>2 × 160 × 600</td><td>ಪುಟದ ಎಡ ಮತ್ತು ಬಲ ಅಂಚುಗಳು</td><td>JPG, PNG</td><td><span class="ph" data-ph="w-skinner">250 KB</span></td></tr>
-              <tr><th scope="row">ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>800 × 600</td><td>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ, ಆವರ್ತನ ಮಿತಿಯೊಂದಿಗೆ</td><td>JPG, PNG, HTML5</td><td><span class="ph" data-ph="w-interstitial">250 KB</span></td></tr>
               <tr><th scope="row">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>1200 × 628 + ಶೀರ್ಷಿಕೆ</td><td>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗಗಳ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ</td><td>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</td><td><span class="ph" data-ph="w-native">300 KB</span></td></tr>
               <tr><th scope="row">ಮೊಬೈಲ್ ಟಾಪ್ ಬ್ಯಾನರ್</th><td>ಮೊಬೈಲ್</td><td>320 × 100 / 320 × 50</td><td>ಮೊಬೈಲ್‌ನಲ್ಲಿ ಹೆಡರ್‌ನ ಕೆಳಗೆ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-m-banner">80 KB</span></td></tr>
+              <tr><th scope="row">ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</th><td>ಮೊಬೈಲ್</td><td>320 × 480</td><td>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ</td><td>JPG, PNG, HTML5</td><td><span class="ph" data-ph="w-m-interstitial">200 KB</span></td></tr>
               <tr><th scope="row">ಮೊಬೈಲ್ ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</th><td>ಮೊಬೈಲ್</td><td>300 × 250</td><td>ಲೇಖನಗಳ ಒಳಗೆ ಮತ್ತು ವಿಭಾಗ ಪಟ್ಟಿಗಳಲ್ಲಿ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-m-mrec">150 KB</span></td></tr>
               <tr><th scope="row">ಸ್ಕ್ರಾಲ್ ರಿವೀಲ್</th><td>ಮೊಬೈಲ್</td><td>320 × 480</td><td>ಲೇಖನದ ಮಧ್ಯದಲ್ಲಿ</td><td>JPG, PNG, HTML5</td><td><span class="ph" data-ph="w-m-scroll">200 KB</span></td></tr>
               <tr><th scope="row">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</th><td>ಮೊಬೈಲ್</td><td>1200 × 628 + ಶೀರ್ಷಿಕೆ</td><td>ಮೊಬೈಲ್‌ನಲ್ಲಿ ಸುದ್ದಿ ಪಟ್ಟಿಯ ನಡುವೆ</td><td>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</td><td><span class="ph" data-ph="w-m-native">300 KB</span></td></tr>
               <tr><th scope="row">ಸ್ಟಿಕಿ ಆ್ಯಂಕರ್</th><td>ಮೊಬೈಲ್</td><td>320 × 50</td><td>ಎಲ್ಲ ಪುಟಗಳಲ್ಲಿ ಪರದೆಯ ಕೆಳಭಾಗ</td><td>JPG, PNG, GIF</td><td><span class="ph" data-ph="w-m-sticky">50 KB</span></td></tr>
-              <tr><th scope="row">ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</th><td>ಮೊಬೈಲ್</td><td>320 × 480</td><td>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ</td><td>JPG, PNG, HTML5</td><td><span class="ph" data-ph="w-m-interstitial">200 KB</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -1746,6 +1749,28 @@ tbody th { font-weight: 600; }
       var mob = document.getElementById('dev-mobile');
       if (mob) mob.checked = true;
     }
+    // Tapping a slot in the wireframe selects that format, like tapping it in the list.
+    // (Set in code rather than with <label>s, so the radio's spoken name stays clean and focus doesn't jump.)
+    gallery.addEventListener('click', function (ev) {
+      var slot = ev.target.closest && ev.target.closest('[data-pick]');
+      if (!slot) return;
+      var radio = document.getElementById(slot.getAttribute('data-pick'));
+      if (!radio || radio.checked) return;
+      radio.checked = true;
+      radio.dispatchEvent(new Event('change', { bubbles: true }));
+      track('format-slot-' + radio.value);
+    });
+    // On phones the format list is one sideways row: slide it (sideways only, never the page) so the choice is in view.
+    gallery.addEventListener('change', function (ev) {
+      var radio = ev.target;
+      if (!radio.name || radio.name.indexOf('fmt-') !== 0) return;
+      var chip = gallery.querySelector('label[for="' + radio.id + '"]');
+      var row = chip && chip.parentNode;
+      if (!row || row.scrollWidth <= row.clientWidth + 1) return;
+      var c = chip.getBoundingClientRect(), r = row.getBoundingClientRect();
+      var left = row.scrollLeft + (c.left - r.left) - (row.clientWidth - c.width) / 2;
+      row.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
     if (hasIO) {
       new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { gallery.classList.toggle('is-live', e.isIntersecting); });
