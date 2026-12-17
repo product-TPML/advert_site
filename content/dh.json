@@ -102,7 +102,6 @@
     "stats": [
       { "value": "7.3", "unit": "M+", "label": "Monthly unique users", "source": "Source: GA4, November 2026 (website)" },
       { "value": "16.3", "unit": "M+", "label": "Monthly page views", "source": "Source: GA4, November 2026 (website)" },
-      { "value": "{{ph:stat-social|XX}}", "unit": "M+", "label": "Social followers", "source": "Source: {{ph:stat-social-src|Platform insights, Month YYYY}}" },
       { "value": "{{years}}", "unit": "", "label": "Years of trusted journalism", "source": "First edition: 17 June 1948" }
     ]
   },

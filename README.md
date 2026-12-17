@@ -58,7 +58,7 @@ The preview copy differs from `dist/` in one way: every page says `noindex, nofo
 | Step | Section | What's in it |
 |---|---|---|
 | **Hook** | Hero | H1, value line, *Get in touch* and *Media kit*. On the right, a **quick-contact card** (lead contact, Email / Call / Send a brief). Below, a 4-number stat strip. |
-| **Proof** | `#why` | Legacy milestones and quote · audience (geography + device) · where your ad runs (the website and its engagement), then persona chips. |
+| **Proof** | `#why` | Legacy milestones and quote · where your ad runs (the website and its engagement) · audience (geography + device), then persona chips. |
 | | `#work` | One featured case study, plus a 3×2 client-logo grid. |
 | **Offers** | `#formats` | **Display & high-impact**: the interactive ad-format explorer, always open. Desktop/Mobile switch, a format list, a page wireframe that highlights the chosen slot, and a spec card (size, files, weight, placement). The full spec table sits in a collapsed row below. |
 | | `#branded` | **Branded content** (DH Brandspot / PV's studio): short pitch, 3 points, and a story-feed wireframe with the sponsored card highlighted. |
@@ -68,7 +68,7 @@ The preview copy differs from `dist/` in one way: every page says `noindex, nofo
 **On mobile:**
 - The header shows the logo and *Get in touch* only. It **slides away while you scroll down and comes back on a small scroll up**; the sticky section bar moves up and down with it.
 - The quick-contact card is replaced by a **sticky Call · Email · Send a brief bar**, which hides while Contact is on screen.
-- The hero stats, the "why us" cards (with dots) and the format chips **swipe sideways**.
+- The "why us" cards (with dots) and the format chips **swipe sideways**. The three hero stats fit side by side.
 - The format explorer starts on the Mobile view, with the phone wireframe next to its spec card.
 
 **Smoothness:**
@@ -139,7 +139,7 @@ GA4 properties used: **DH** "Deccan Herald - GA4" (358342113) and **PV** "prajav
 
 Large numbers are rounded **down** (7.35 M shows as 7.3 M+). The percentages are whole numbers that add up to 100.
 
-**Still a placeholder:** the hero's social followers stat (`stat-social`). GA4 doesn't hold it.
+The hero has three stats: users, page views and years. The social followers stat was removed, since ads don't run on social.
 
 **To refresh the numbers**, run this with a GA4 service-account key that has read access:
 
