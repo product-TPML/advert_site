@@ -100,8 +100,8 @@
       "note": "{{ph:reply-time|We reply within one working day.}}"
     },
     "stats": [
-      { "value": "7.3", "unit": "M+", "label": "Monthly unique users", "source": "Source: GA4, November 2026" },
-      { "value": "17.4", "unit": "M+", "label": "Monthly page views", "source": "Source: GA4, November 2026" },
+      { "value": "7.3", "unit": "M+", "label": "Monthly unique users", "source": "Source: GA4, November 2026 (website)" },
+      { "value": "16.3", "unit": "M+", "label": "Monthly page views", "source": "Source: GA4, November 2026 (website)" },
       { "value": "{{ph:stat-social|XX}}", "unit": "M+", "label": "Social followers", "source": "Source: {{ph:stat-social-src|Platform insights, Month YYYY}}" },
       { "value": "{{years}}", "unit": "", "label": "Years of trusted journalism", "source": "First edition: 17 June 1948" }
     ]
@@ -115,13 +115,13 @@
       "items": [
         { "year": "1948", "text": "First edition rolls off the press in Bengaluru, founded by K. N. Guruswamy" },
         { "year": "1948", "text": "Sister daily Prajavani launches, making us the state's first bilingual publisher" },
-        { "year": "2023", "text": "Website and apps rebuilt on a modern digital platform" }
+        { "year": "2023", "text": "Website rebuilt on a modern digital platform" }
       ],
       "quote": "People remember brands by the company they keep."
     },
     "audience": {
       "title": "Who you'll reach",
-      "source": "Source: GA4, November 2026. Location by share of users, device by share of page views.",
+      "source": "Source: GA4, November 2026, website. Location by share of users, device by share of page views.",
       "blocks": [
         {
           "key": "geo",
@@ -137,25 +137,22 @@
           "key": "device",
           "title": "How they read",
           "rows": [
-            { "label": "Mobile web", "value": 74 },
-            { "label": "Apps", "value": 7 },
-            { "label": "Desktop", "value": 19 }
+            { "label": "Mobile", "value": 79 },
+            { "label": "Desktop", "value": 21 }
           ]
         }
       ]
     },
     "platforms": {
       "title": "Where your ad runs",
-      "source": "Source: GA4, November 2026 (website, apps, e-paper). Others: {{ph:pf-src|platform data, Month YYYY}}",
-      "items": [
-        { "icon": "monitor", "name": "deccanherald.com", "metric": "7.3 M users" },
-        { "icon": "app", "name": "Android & iOS apps", "metric": "12 K users" },
-        { "icon": "paper", "name": "E-paper", "metric": "38 K readers" },
-        { "icon": "mail", "name": "Newsletters", "metric": "{{ph:pf-newsletter|XX K subs}}" },
-        { "icon": "share", "name": "Social", "metric": "{{ph:pf-social|XX M followers}}" },
-        { "icon": "play", "name": "YouTube & video", "metric": "{{ph:pf-video|XX K subs}}" },
-        { "icon": "bell", "name": "WhatsApp & push", "metric": "{{ph:pf-push|XX K subs}}" }
-      ]
+      "site": { "name": "deccanherald.com", "note": "Website only, on mobile and desktop" },
+      "metrics": [
+        { "value": "13.2M", "label": "Visits a month" },
+        { "value": "2.1M", "label": "Returning readers" },
+        { "value": "1.8", "label": "Visits per reader" },
+        { "value": "1 min 17 s", "label": "Average visit" }
+      ],
+      "source": "Source: GA4, November 2026, website."
     },
     "personasTitle": "Audiences brands come to us for:",
     "personas": [
@@ -203,7 +200,7 @@
     "text": "DH Brandspot, our branded-content studio, creates clearly labelled stories crafted to editorial standards.",
     "points": [
       "Sponsored articles, explainers and content series",
-      "Native in-feed placements across web and app",
+      "Native in-feed placements across the website",
       "Video, photo stories and social amplification"
     ],
     "cta": "Brief DH Brandspot",
@@ -236,10 +233,10 @@
       { "id": "native", "name": "Native in-feed", "size": "1200 × 628 + headline", "short": "Native", "placement": "Within homepage and section story lists", "files": "Image + headline (≤ 70 chars) + brand name", "weight": "{{ph:w-native|300 KB}}" }
     ],
     "mobile": [
-      { "id": "m-banner", "name": "Mobile top banner", "size": "320 × 100 / 320 × 50", "short": "320 × 100", "placement": "Below the header on mobile web and app", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-m-banner|80 KB}}" },
+      { "id": "m-banner", "name": "Mobile top banner", "size": "320 × 100 / 320 × 50", "short": "320 × 100", "placement": "Below the header on mobile", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-m-banner|80 KB}}" },
       { "id": "m-mrec", "name": "Mobile medium rectangle", "size": "300 × 250", "short": "300 × 250", "placement": "Within articles and section lists", "files": "JPG, PNG, GIF, HTML5", "weight": "{{ph:w-m-mrec|150 KB}}" },
       { "id": "m-scroll", "name": "Scroll reveal", "size": "320 × 480", "short": "320 × 480", "placement": "In-article, mid-story", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-m-scroll|200 KB}}" },
-      { "id": "m-native", "name": "Native in-feed", "size": "1200 × 628 + headline", "short": "Native", "placement": "Within story lists on mobile web and app", "files": "Image + headline (≤ 70 chars) + brand name", "weight": "{{ph:w-m-native|300 KB}}" },
+      { "id": "m-native", "name": "Native in-feed", "size": "1200 × 628 + headline", "short": "Native", "placement": "Within story lists on mobile", "files": "Image + headline (≤ 70 chars) + brand name", "weight": "{{ph:w-m-native|300 KB}}" },
       { "id": "m-sticky", "name": "Sticky anchor", "size": "320 × 50", "short": "320 × 50", "placement": "Bottom of screen, all pages", "files": "JPG, PNG, GIF", "weight": "{{ph:w-m-sticky|50 KB}}" },
       { "id": "m-interstitial", "name": "Mobile interstitial", "size": "320 × 480", "short": "320 × 480", "placement": "Overlay between page views", "files": "JPG, PNG, HTML5", "weight": "{{ph:w-m-interstitial|200 KB}}" }
     ]
@@ -291,7 +288,7 @@
     "eyebrow": "FAQ",
     "title": "Common questions",
     "items": [
-      { "q": "How do I advertise on the Deccan Herald website and app?", "a": "Share your brief with our team using the contacts or the enquiry form on this page. We'll recommend formats, targeting and a media plan, usually within {{ph:faq-plan-time|two working days}}." },
+      { "q": "How do I advertise on the Deccan Herald website?", "a": "Share your brief with our team using the contacts or the enquiry form on this page. We'll recommend formats, targeting and a media plan, usually within {{ph:faq-plan-time|two working days}}." },
       { "q": "What is the minimum budget for a digital campaign?", "a": "{{ph:faq-min-budget|Digital campaigns start from ₹X lakh}}. We plan every campaign around your goals and can combine display, high-impact and branded content." },
       { "q": "How much lead time do you need?", "a": "Standard display campaigns can go live within {{ph:faq-lt-display|3–5 working days}} of creative approval. High-impact takeovers and branded content need {{ph:faq-lt-bc|1–2 weeks}}." },
       { "q": "What creative specifications do you accept?", "a": "We accept standard IAB sizes in JPG, PNG, GIF and HTML5. See the Ad formats section on this page for sizes and placements; our ad-ops team shares the full specification sheet at booking." },

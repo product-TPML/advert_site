@@ -402,13 +402,15 @@ ${jsonLd(c)}
           <p class="src">${t(W.audience.source)}</p>
         </div>
 
-        <div class="why-card">
+        <div class="why-card where">
           <h3>${t(W.platforms.title)}</h3>
-          <ul class="pf-list">
-            ${W.platforms.items
-              .map((p) => `<li>${icon(p.icon, 'ico pf-ico')}<span class="pf-name">${t(p.name)}</span><span class="pf-metric">${t(p.metric)}</span></li>`)
-              .join('\n            ')}
-          </ul>
+          <div class="site-id">
+            ${icon('monitor', 'ico site-ico')}
+            <p><span class="site-name">${t(W.platforms.site.name)}</span><span class="site-note">${t(W.platforms.site.note)}</span></p>
+          </div>
+          <dl class="site-stats">
+            ${W.platforms.metrics.map((m) => `<div><dt>${t(m.label)}</dt><dd>${t(m.value)}</dd></div>`).join('\n            ')}
+          </dl>
           <p class="src">${t(W.platforms.source)}</p>
         </div>
 

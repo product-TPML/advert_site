@@ -311,11 +311,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .js .bars:not(.is-in) .bar-fill { transform: scaleX(0); }
 .bar-value { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; font-size: .875rem; }
 
-.pf-list li { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
-.pf-list li:first-child { padding-top: 0; }
-.pf-ico { color: var(--brand); width: 18px; height: 18px; }
-.pf-name { font-size: .9063rem; font-weight: 500; line-height: 1.3; }
-.pf-metric { font-size: .8125rem; font-weight: 700; color: var(--brand-strong); text-align: right; }
+/* where your ad runs: the one website + its engagement numbers */
+.site-id { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius); background: var(--brand-tint); }
+.site-ico { flex: none; width: 36px; height: 36px; padding: 8px; border-radius: 10px; background: var(--surface); color: var(--brand); }
+.site-id p { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+.site-name { font: 700 1.05rem/1.25 var(--font-display); color: var(--ink); overflow-wrap: anywhere; }
+.site-note { font-size: .8125rem; color: var(--muted); line-height: 1.35; }
+.site-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 14px 0 0; background: var(--rule); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+.site-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 12px 14px; background: var(--surface); min-width: 0; }
+.site-stats dd { margin: 0; font: 700 1.35rem/1.1 var(--font-display); color: var(--brand-strong); font-variant-numeric: tabular-nums; }
+.site-stats dt { font-size: .8125rem; color: var(--ink-2); line-height: 1.3; }
 
 .carousel-dots { display: none; }
 .personas { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
@@ -340,8 +345,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .why-grid::-webkit-scrollbar { display: none; }
   .why-card { scroll-snap-align: start; padding: 16px; }
   .why-card h3 { margin-bottom: 10px; }
-  .pf-list li { padding: 5px 0; }
-  .pf-name { font-size: .875rem; }
+  .site-stats div { padding: 10px 12px; }
+  .site-stats dd { font-size: 1.2rem; }
   .ms-text { font-size: .875rem; }
   .carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
   .carousel-dots i { width: 7px; height: 7px; border-radius: 99px; background: var(--rule-strong); transition: width .25s var(--ease), background-color .25s; cursor: pointer; }
@@ -686,7 +691,7 @@ tbody th { font-weight: 600; }
   :root { --bar-h: 54px; --sec-pad: 16px; }
   .why-card { padding: 16px 18px; }
   .milestones { gap: 9px; }
-  .pf-list li { padding: 5px 0; }
+  .site-stats div { padding: 9px 12px; }
   .steps-strip { margin-bottom: 12px; }
   .person { padding: 10px 14px; }
   .people { gap: 8px; }
@@ -878,7 +883,7 @@ tbody th { font-weight: 600; }
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "ಪ್ರಜಾವಾಣಿ ವೆಬ್‌ಸೈಟ್ ಮತ್ತು ಆ್ಯಪ್‌ನಲ್ಲಿ ಜಾಹೀರಾತು ನೀಡುವುದು ಹೇಗೆ?",
+          "name": "ಪ್ರಜಾವಾಣಿ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಜಾಹೀರಾತು ನೀಡುವುದು ಹೇಗೆ?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "ಈ ಪುಟದಲ್ಲಿರುವ ಸಂಪರ್ಕ ವಿವರ ಅಥವಾ ವಿಚಾರಣಾ ಫಾರ್ಮ್ ಮೂಲಕ ನಿಮ್ಮ ಅಗತ್ಯವನ್ನು ತಿಳಿಸಿ. ಸೂಕ್ತ ಜಾಹೀರಾತು ಮಾದರಿ, ಟಾರ್ಗೆಟಿಂಗ್ ಮತ್ತು ಮೀಡಿಯಾ ಪ್ಲಾನ್ ಅನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ಎರಡು ಕೆಲಸದ ದಿನಗಳೊಳಗೆ ಕಳುಹಿಸುತ್ತೇವೆ."
@@ -1010,12 +1015,12 @@ tbody th { font-weight: 600; }
         <li class="stat">
           <p class="stat-value"><span data-count="30">30</span><span class="stat-unit"> ಲಕ್ಷ+</span></p>
           <p class="stat-label">ಮಾಸಿಕ ವಿಶಿಷ್ಟ ಬಳಕೆದಾರರು</p>
-          <p class="stat-src">ಮೂಲ: GA4, ನವೆಂಬರ್ 2026</p>
+          <p class="stat-src">ಮೂಲ: GA4, ನವೆಂಬರ್ 2026 (ವೆಬ್‌ಸೈಟ್)</p>
         </li>
         <li class="stat">
-          <p class="stat-value"><span data-count="2.4">2.4</span><span class="stat-unit"> ಕೋಟಿ+</span></p>
+          <p class="stat-value"><span data-count="2.1">2.1</span><span class="stat-unit"> ಕೋಟಿ+</span></p>
           <p class="stat-label">ಮಾಸಿಕ ಪುಟ ವೀಕ್ಷಣೆಗಳು</p>
-          <p class="stat-src">ಮೂಲ: GA4, ನವೆಂಬರ್ 2026</p>
+          <p class="stat-src">ಮೂಲ: GA4, ನವೆಂಬರ್ 2026 (ವೆಬ್‌ಸೈಟ್)</p>
         </li>
         <li class="stat">
           <p class="stat-value"><span class="ph" data-ph="stat-social">XX</span><span class="stat-unit"> ಲಕ್ಷ+</span></p>
@@ -1047,7 +1052,7 @@ tbody th { font-weight: 600; }
           <ol class="milestones">
             <li><span class="ms-year">1948</span><span class="ms-text">ಕೆ.ಎನ್. ಗುರುಸ್ವಾಮಿ ಅವರು ಸ್ಥಾಪಿಸಿದ ಪ್ರಜಾವಾಣಿ ಕನ್ನಡ ದಿನಪತ್ರಿಕೆ ಆರಂಭ</span></li>
             <li><span class="ms-year">1948</span><span class="ms-text">ಡೆಕ್ಕನ್ ಹೆರಾಲ್ಡ್ ಜೊತೆಗೂಡಿ ರಾಜ್ಯದ ಮೊದಲ ದ್ವಿಭಾಷಾ ಪ್ರಕಾಶನ ಸಂಸ್ಥೆ</span></li>
-            <li><span class="ms-year">2023</span><span class="ms-text">ಆಧುನಿಕ ಡಿಜಿಟಲ್ ವೇದಿಕೆಯಲ್ಲಿ ಹೊಸ ವೆಬ್‌ಸೈಟ್ ಮತ್ತು ಆ್ಯಪ್‌ಗಳು</span></li>
+            <li><span class="ms-year">2023</span><span class="ms-text">ಆಧುನಿಕ ಡಿಜಿಟಲ್ ವೇದಿಕೆಯಲ್ಲಿ ಹೊಸ ವೆಬ್‌ಸೈಟ್</span></li>
           </ol>
           <p class="why-quote">ಬ್ರ್ಯಾಂಡ್‌ಗಳನ್ನು ಜನರು ಅವುಗಳ ಒಡನಾಟದಿಂದಲೇ ನೆನಪಿಡುತ್ತಾರೆ.</p>
         </div>
@@ -1066,26 +1071,26 @@ tbody th { font-weight: 600; }
           <div class="bar-block">
             <p class="mini-title">ಹೇಗೆ ಓದುತ್ತಾರೆ</p>
             <ul class="bar-list">
-              <li><span class="bar-label">ಮೊಬೈಲ್ ವೆಬ್</span><span class="bar-track"><span class="bar-fill" style="--v:82%"></span></span><span class="bar-value">82%</span></li>
-              <li><span class="bar-label">ಆ್ಯಪ್</span><span class="bar-track"><span class="bar-fill" style="--v:10%"></span></span><span class="bar-value">10%</span></li>
-              <li><span class="bar-label">ಡೆಸ್ಕ್‌ಟಾಪ್</span><span class="bar-track"><span class="bar-fill" style="--v:8%"></span></span><span class="bar-value">8%</span></li>
+              <li><span class="bar-label">ಮೊಬೈಲ್</span><span class="bar-track"><span class="bar-fill" style="--v:91%"></span></span><span class="bar-value">91%</span></li>
+              <li><span class="bar-label">ಡೆಸ್ಕ್‌ಟಾಪ್</span><span class="bar-track"><span class="bar-fill" style="--v:9%"></span></span><span class="bar-value">9%</span></li>
             </ul>
           </div>
-          <p class="src">ಮೂಲ: GA4, ನವೆಂಬರ್ 2026. ಸ್ಥಳ: ಬಳಕೆದಾರರ ಪಾಲು; ಸಾಧನ: ಪುಟ ವೀಕ್ಷಣೆಗಳ ಪಾಲು.</p>
+          <p class="src">ಮೂಲ: GA4, ನವೆಂಬರ್ 2026, ವೆಬ್‌ಸೈಟ್. ಸ್ಥಳ: ಬಳಕೆದಾರರ ಪಾಲು; ಸಾಧನ: ಪುಟ ವೀಕ್ಷಣೆಗಳ ಪಾಲು.</p>
         </div>
 
-        <div class="why-card">
-          <h3>ನಿಮ್ಮ ಜಾಹೀರಾತು ಎಲ್ಲೆಲ್ಲಿ</h3>
-          <ul class="pf-list">
-            <li><svg class="ico pf-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="pf-name">prajavani.net</span><span class="pf-metric">30 ಲಕ್ಷ ಬಳಕೆದಾರರು</span></li>
-            <li><svg class="ico pf-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="pf-name">ಆಂಡ್ರಾಯ್ಡ್ ಮತ್ತು ಐಒಎಸ್ ಆ್ಯಪ್</span><span class="pf-metric">26 ಸಾವಿರ ಬಳಕೆದಾರರು</span></li>
-            <li><svg class="ico pf-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h13v16H6a2 2 0 0 1-2-2V4z"/><path d="M17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"/></svg><span class="pf-name">ಇ-ಪೇಪರ್</span><span class="pf-metric">57 ಸಾವಿರ ಓದುಗರು</span></li>
-            <li><svg class="ico pf-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="pf-name">ಸುದ್ದಿಪತ್ರ</span><span class="pf-metric"><span class="ph" data-ph="pf-newsletter">XX ಸಾವಿರ ಚಂದಾದಾರರು</span></span></li>
-            <li><svg class="ico pf-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span class="pf-name">ಸಾಮಾಜಿಕ ಜಾಲತಾಣ</span><span class="pf-metric"><span class="ph" data-ph="pf-social">XX ಲಕ್ಷ ಫಾಲೋವರ್‌ಗಳು</span></span></li>
-            <li><svg class="ico pf-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span class="pf-name">ಯೂಟ್ಯೂಬ್ ಮತ್ತು ವಿಡಿಯೊ</span><span class="pf-metric"><span class="ph" data-ph="pf-video">XX ಲಕ್ಷ ಚಂದಾದಾರರು</span></span></li>
-            <li><svg class="ico pf-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="pf-name">ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮತ್ತು ಪುಶ್</span><span class="pf-metric"><span class="ph" data-ph="pf-push">XX ಸಾವಿರ ಚಂದಾದಾರರು</span></span></li>
-          </ul>
-          <p class="src">ಮೂಲ: GA4, ನವೆಂಬರ್ 2026 (ವೆಬ್‌ಸೈಟ್, ಆ್ಯಪ್, ಇ-ಪೇಪರ್). ಉಳಿದವು: <span class="ph" data-ph="pf-src">ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಡೇಟಾ, ತಿಂಗಳು ವರ್ಷ</span></p>
+        <div class="why-card where">
+          <h3>ನಿಮ್ಮ ಜಾಹೀರಾತು ಎಲ್ಲಿ</h3>
+          <div class="site-id">
+            <svg class="ico site-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <p><span class="site-name">prajavani.net</span><span class="site-note">ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಮಾತ್ರ, ಮೊಬೈಲ್ ಮತ್ತು ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ</span></p>
+          </div>
+          <dl class="site-stats">
+            <div><dt>ಮಾಸಿಕ ಭೇಟಿಗಳು</dt><dd>1 ಕೋಟಿ+</dd></div>
+            <div><dt>ಮತ್ತೆ ಮತ್ತೆ ಬರುವ ಓದುಗರು</dt><dd>19 ಲಕ್ಷ</dd></div>
+            <div><dt>ಓದುಗರೊಬ್ಬರ ಸರಾಸರಿ ಭೇಟಿ</dt><dd>3.3</dd></div>
+            <div><dt>ಪ್ರತಿ ಭೇಟಿಯ ಸರಾಸರಿ ಅವಧಿ</dt><dd>2 ನಿ 59 ಸೆ</dd></div>
+          </dl>
+          <p class="src">ಮೂಲ: GA4, ನವೆಂಬರ್ 2026, ವೆಬ್‌ಸೈಟ್.</p>
         </div>
 
         <div class="personas">
@@ -1300,7 +1305,7 @@ tbody th { font-weight: 600; }
                 <div><dt>ಅಳತೆ</dt><dd>320 × 100 / 320 × 50</dd></div>
                 <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
                 <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-banner">80 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಮೊಬೈಲ್ ವೆಬ್ ಮತ್ತು ಆ್ಯಪ್‌ನಲ್ಲಿ ಹೆಡರ್‌ನ ಕೆಳಗೆ</dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಮೊಬೈಲ್‌ನಲ್ಲಿ ಹೆಡರ್‌ನ ಕೆಳಗೆ</dd></div>
               </dl>
             </div>
             <div class="spec spec-m-mrec">
@@ -1327,7 +1332,7 @@ tbody th { font-weight: 600; }
                 <div><dt>ಅಳತೆ</dt><dd>1200 × 628 + ಶೀರ್ಷಿಕೆ</dd></div>
                 <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</dd></div>
                 <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-native">300 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಮೊಬೈಲ್ ವೆಬ್ ಮತ್ತು ಆ್ಯಪ್ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ</dd></div>
+                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಮೊಬೈಲ್‌ನಲ್ಲಿ ಸುದ್ದಿ ಪಟ್ಟಿಯ ನಡುವೆ</dd></div>
               </dl>
             </div>
             <div class="spec spec-m-sticky">
@@ -1365,10 +1370,10 @@ tbody th { font-weight: 600; }
               <tr><th scope="row">ಸ್ಕಿನ್ನರ್ / ವಾಲ್‌ಪೇಪರ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>2 × 160 × 600</td><td>ಪುಟದ ಎಡ ಮತ್ತು ಬಲ ಅಂಚುಗಳು</td><td>JPG, PNG</td><td><span class="ph" data-ph="w-skinner">250 KB</span></td></tr>
               <tr><th scope="row">ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>800 × 600</td><td>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ, ಆವರ್ತನ ಮಿತಿಯೊಂದಿಗೆ</td><td>JPG, PNG, HTML5</td><td><span class="ph" data-ph="w-interstitial">250 KB</span></td></tr>
               <tr><th scope="row">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</th><td>ಡೆಸ್ಕ್‌ಟಾಪ್</td><td>1200 × 628 + ಶೀರ್ಷಿಕೆ</td><td>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗಗಳ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ</td><td>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</td><td><span class="ph" data-ph="w-native">300 KB</span></td></tr>
-              <tr><th scope="row">ಮೊಬೈಲ್ ಟಾಪ್ ಬ್ಯಾನರ್</th><td>ಮೊಬೈಲ್</td><td>320 × 100 / 320 × 50</td><td>ಮೊಬೈಲ್ ವೆಬ್ ಮತ್ತು ಆ್ಯಪ್‌ನಲ್ಲಿ ಹೆಡರ್‌ನ ಕೆಳಗೆ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-m-banner">80 KB</span></td></tr>
+              <tr><th scope="row">ಮೊಬೈಲ್ ಟಾಪ್ ಬ್ಯಾನರ್</th><td>ಮೊಬೈಲ್</td><td>320 × 100 / 320 × 50</td><td>ಮೊಬೈಲ್‌ನಲ್ಲಿ ಹೆಡರ್‌ನ ಕೆಳಗೆ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-m-banner">80 KB</span></td></tr>
               <tr><th scope="row">ಮೊಬೈಲ್ ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</th><td>ಮೊಬೈಲ್</td><td>300 × 250</td><td>ಲೇಖನಗಳ ಒಳಗೆ ಮತ್ತು ವಿಭಾಗ ಪಟ್ಟಿಗಳಲ್ಲಿ</td><td>JPG, PNG, GIF, HTML5</td><td><span class="ph" data-ph="w-m-mrec">150 KB</span></td></tr>
               <tr><th scope="row">ಸ್ಕ್ರಾಲ್ ರಿವೀಲ್</th><td>ಮೊಬೈಲ್</td><td>320 × 480</td><td>ಲೇಖನದ ಮಧ್ಯದಲ್ಲಿ</td><td>JPG, PNG, HTML5</td><td><span class="ph" data-ph="w-m-scroll">200 KB</span></td></tr>
-              <tr><th scope="row">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</th><td>ಮೊಬೈಲ್</td><td>1200 × 628 + ಶೀರ್ಷಿಕೆ</td><td>ಮೊಬೈಲ್ ವೆಬ್ ಮತ್ತು ಆ್ಯಪ್ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ</td><td>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</td><td><span class="ph" data-ph="w-m-native">300 KB</span></td></tr>
+              <tr><th scope="row">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</th><td>ಮೊಬೈಲ್</td><td>1200 × 628 + ಶೀರ್ಷಿಕೆ</td><td>ಮೊಬೈಲ್‌ನಲ್ಲಿ ಸುದ್ದಿ ಪಟ್ಟಿಯ ನಡುವೆ</td><td>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</td><td><span class="ph" data-ph="w-m-native">300 KB</span></td></tr>
               <tr><th scope="row">ಸ್ಟಿಕಿ ಆ್ಯಂಕರ್</th><td>ಮೊಬೈಲ್</td><td>320 × 50</td><td>ಎಲ್ಲ ಪುಟಗಳಲ್ಲಿ ಪರದೆಯ ಕೆಳಭಾಗ</td><td>JPG, PNG, GIF</td><td><span class="ph" data-ph="w-m-sticky">50 KB</span></td></tr>
               <tr><th scope="row">ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</th><td>ಮೊಬೈಲ್</td><td>320 × 480</td><td>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ</td><td>JPG, PNG, HTML5</td><td><span class="ph" data-ph="w-m-interstitial">200 KB</span></td></tr>
             </tbody>
@@ -1393,7 +1398,7 @@ tbody th { font-weight: 600; }
         <p class="branded-text"><span class="ph" data-ph="pv-studio-name">ನಮ್ಮ ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್ ತಂಡ</span> ಓದುಗರಿಗೆ ಮಾಹಿತಿ ನೀಡುವ ಕನ್ನಡ ಕಥನಗಳನ್ನು ರೂಪಿಸುತ್ತದೆ. ಪ್ರತಿ ಬರಹವನ್ನು ‘ಪ್ರಾಯೋಜಿತ’ ಎಂದು ಸ್ಪಷ್ಟವಾಗಿ ಗುರುತಿಸಲಾಗುತ್ತದೆ.</p>
         <ul class="ticks">
           <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ಪ್ರಾಯೋಜಿತ ಲೇಖನಗಳು, ವಿವರಣಾತ್ಮಕ ಬರಹಗಳು ಮತ್ತು ಸರಣಿಗಳು</span></li>
-          <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ವೆಬ್ ಮತ್ತು ಆ್ಯಪ್‌ನಲ್ಲಿ ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್ ಜಾಹೀರಾತು</span></li>
+          <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ವೆಬ್‌ಸೈಟ್‌ನಾದ್ಯಂತ ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್ ಜಾಹೀರಾತು</span></li>
           <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ವಿಡಿಯೊ, ಫೋಟೊ ಕಥನ ಮತ್ತು ಸಾಮಾಜಿಕ ಜಾಲತಾಣ ಪ್ರಚಾರ</span></li>
         </ul>
         <a class="btn btn-primary" href="#contact" data-track="solution-branded">ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್ ಬಗ್ಗೆ ಮಾತನಾಡಿ <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1496,7 +1501,7 @@ tbody th { font-weight: 600; }
     <div class="wrap section-body faq-cols">
       <div class="faq-list">
         <details class="faq-item">
-          <summary>ಪ್ರಜಾವಾಣಿ ವೆಬ್‌ಸೈಟ್ ಮತ್ತು ಆ್ಯಪ್‌ನಲ್ಲಿ ಜಾಹೀರಾತು ನೀಡುವುದು ಹೇಗೆ?</summary>
+          <summary>ಪ್ರಜಾವಾಣಿ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಜಾಹೀರಾತು ನೀಡುವುದು ಹೇಗೆ?</summary>
           <p>ಈ ಪುಟದಲ್ಲಿರುವ ಸಂಪರ್ಕ ವಿವರ ಅಥವಾ ವಿಚಾರಣಾ ಫಾರ್ಮ್ ಮೂಲಕ ನಿಮ್ಮ ಅಗತ್ಯವನ್ನು ತಿಳಿಸಿ. ಸೂಕ್ತ ಜಾಹೀರಾತು ಮಾದರಿ, ಟಾರ್ಗೆಟಿಂಗ್ ಮತ್ತು ಮೀಡಿಯಾ ಪ್ಲಾನ್ ಅನ್ನು ಸಾಮಾನ್ಯವಾಗಿ <span class="ph" data-ph="faq-plan-time">ಎರಡು ಕೆಲಸದ ದಿನಗಳೊಳಗೆ</span> ಕಳುಹಿಸುತ್ತೇವೆ.</p>
         </details>
         <details class="faq-item">

@@ -58,7 +58,7 @@ The preview copy differs from `dist/` in one way: every page says `noindex, nofo
 | Step | Section | What's in it |
 |---|---|---|
 | **Hook** | Hero | H1, value line, *Get in touch* and *Media kit*. On the right, a **quick-contact card** (lead contact, Email / Call / Send a brief). Below, a 4-number stat strip. |
-| **Proof** | `#why` | Legacy milestones and quote · audience (geography + device) · platforms with reach, then persona chips. |
+| **Proof** | `#why` | Legacy milestones and quote · audience (geography + device) · where your ad runs (the website and its engagement), then persona chips. |
 | | `#work` | One featured case study, plus a 3×2 client-logo grid. |
 | **Offers** | `#formats` | **Display & high-impact**: the interactive ad-format explorer, always open. Desktop/Mobile switch, a format list, a page wireframe that highlights the chosen slot, and a spec card (size, files, weight, placement). The full spec table sits in a collapsed row below. |
 | | `#branded` | **Branded content** (DH Brandspot / PV's studio): short pitch, 3 points, and a story-feed wireframe with the sponsored card highlighted. |
@@ -118,27 +118,28 @@ This only hides the marker. The placeholders are still there and the build still
 
 Plain numbers in hero stats (like `"21"`) animate with a count-up. The final number is always in the HTML for search engines and no-JS readers.
 
-### Traffic figures: real, from GA4 (November 2026)
+### Traffic figures: real, from GA4 (November 2026, website only)
 
 These values are **real data, not placeholders**. They were pulled from GA4 on 17 December 2026, for 1–30 November 2026, the last full month.
 
+**Website only.** Campaigns run only on deccanherald.com and prajavani.net. They don't run in the apps or the e-paper, which is an exact replica of the print edition. So every figure is filtered to GA4 platform = web, and the page doesn't mention apps, e-paper, newsletters or social as ad channels.
+
 | Field (`content/*.json`) | DH | PV | How it's counted |
 |---|---|---|---|
-| `hero.stats` monthly users | 7.3 M+ (73,65,157) | 30 ಲಕ್ಷ+ (30,67,438) | GA4 "Users" (`activeUsers`), whole property |
-| `hero.stats` monthly page views | 17.4 M+ (1,74,90,685) | 2.4 ಕೋಟಿ+ (2,40,67,001) | `screenPageViews`, web + apps |
+| `hero.stats` monthly users | 7.3 M+ (73,51,133) | 30 ಲಕ್ಷ+ (30,40,267) | GA4 "Users" (`activeUsers`) |
+| `hero.stats` monthly page views | 16.3 M+ (1,63,55,040) | 2.1 ಕೋಟಿ+ (2,17,64,653) | `screenPageViews` |
 | `why.audience` "Where they are" | Bengaluru 19 · rest of Karnataka 2 · rest of India 49 · international 30 | 71 · 13 · 6 · 10 | share of users by city / region / country |
-| `why.audience` "How they read" | mobile web 74 · apps 7 · desktop 19 | 82 · 10 · 8 | share of page views (tablet web counts as mobile web) |
-| `why.platforms` website | 7.3 M users | 30 ಲಕ್ಷ | users on the web platform |
-| `why.platforms` apps | 12 K users | 26 ಸಾವಿರ | users on Android + iOS |
-| `why.platforms` e-paper | 38 K readers | 57 ಸಾವಿರ | users of the separate e-paper property |
+| `why.audience` "How they read" | mobile 79 · desktop 21 | 91 · 9 | share of page views (tablets count as mobile) |
+| `why.platforms` visits a month | 13.2M (1,32,41,516) | 1 ಕೋಟಿ+ (1,01,59,176) | `sessions` |
+| `why.platforms` returning readers | 2.1M (21,27,376) | 19 ಲಕ್ಷ (19,48,889) | users GA4 marks "returning" |
+| `why.platforms` visits per reader | 1.8 | 3.3 | `sessionsPerUser` |
+| `why.platforms` average visit | 1 min 17 s | 2 ನಿ 59 ಸೆ | `averageSessionDuration` |
 
-GA4 properties used:
-- **DH:** "Deccan Herald - GA4" (358342113); e-paper "Deccan Herald ePaper - GA4" (396619213).
-- **PV:** "prajavani-ga4" (357974664); e-paper "Prajavani ePaper" (259371436).
+GA4 properties used: **DH** "Deccan Herald - GA4" (358342113) and **PV** "prajavani-ga4" (357974664).
 
-Large numbers are rounded **down** (7.37 M shows as 7.3 M+). The percentages are whole numbers that add up to 100.
+Large numbers are rounded **down** (7.35 M shows as 7.3 M+). The percentages are whole numbers that add up to 100.
 
-**Still placeholders**, because GA4 doesn't hold them: social followers (`stat-social`), newsletters, social, YouTube/video and WhatsApp/push in `why.platforms`, and the source line for those (`pf-src`).
+**Still a placeholder:** the hero's social followers stat (`stat-social`). GA4 doesn't hold it.
 
 **To refresh the numbers**, run this with a GA4 service-account key that has read access:
 
@@ -160,8 +161,8 @@ The build also flags:
 Other fields to update in `content/*.json`:
 - **Contacts:** `contact.people[]` takes `name`, `role`, `area`, `email`, `phone` and `photo` (an image URL, ideally square, ≥176×176). **The first person is the hero's quick-contact card**, and their phone number is used by the mobile "Call" button. Set `contact.enquiry.to` to the shared ad-sales inbox; the mobile "Email" button uses it.
 - **Reply promise:** `hero.quick.note`, e.g. "We reply within one working day". Only keep it if sales can honour it.
-- **Audience bars:** in `why.audience.blocks[].rows[]`, set `"value"` to the real percentage and set `"ph": false`. Update `why.audience.source`.
-- **Platform reach:** `why.platforms.items[].metric`.
+- **Audience bars:** `why.audience.blocks[].rows[]` (`label`, `value` as a percentage). Add `"ph": true` to a row to mark its value as a placeholder. Update `why.audience.source`.
+- **Where your ad runs:** `why.platforms` holds `site` (`name`, `note`), four `metrics` (`value`, `label`) and `source`. Only list channels where campaigns actually run.
 - **Case study:** `work.cases[0]` is the single featured case. Extra cases in the list are ignored by design.
 - **Offers:** `display` holds the explorer's heading, meta chips, hint and CTA. `branded` holds the branded-content pitch, `points`, CTA and the feed-mock labels. Ad formats live in `formats.desktop[]` / `formats.mobile[]` (`name`, `size`, `short` label on the wireframe, `placement`, `files`, `weight`).
 - **Section headings:** each section's `eyebrow` + `title` become its sticky bar. Keep titles short (they sit on one line on phones).
