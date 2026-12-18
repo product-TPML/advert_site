@@ -217,7 +217,7 @@ function feedMock(c) {
             ${row()}
             <div class="feed-row feed-sponsored">
               <span class="feed-thumb"></span>
-              <span class="feed-lines"><b>${t(c.branded.feed.label)} · ${t(c.branded.feed.brand)}</b><i></i><i></i></span>
+              <span class="feed-lines"><b>${t(c.branded.feed.label)}${c.branded.feed.brand ? ` · ${t(c.branded.feed.brand)}` : ""}</b><i></i><i></i></span>
             </div>
             ${row()}
             ${row('feed-fade')}
