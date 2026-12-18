@@ -254,22 +254,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   box-shadow: var(--shadow);
 }
 .stat {
-  display: grid; grid-template-columns: auto 1fr; grid-template-areas: "v l" "v s"; align-items: center; column-gap: 16px;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px;
   padding: clamp(10px, 1.6vh, 16px) 22px; border-left: 1px solid var(--rule);
 }
-.stat .stat-value { grid-area: v; margin: 0; }
-.stat .stat-label { grid-area: l; align-self: end; }
-.stat .stat-src { grid-area: s; align-self: start; }
+.stat .stat-value { margin: 0; }
+.stat .stat-label { margin: 0; }
 .stat:first-child { border-left: 0; }
 .stat-value { font: 700 clamp(1.7rem, min(3vw, 5vh), 2.6rem)/1 var(--font-body); color: var(--brand); margin-bottom: 6px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .stat-unit { font-size: .55em; margin-left: .12em; font-weight: 700; }
 .stat-label { font-weight: 600; margin-bottom: 2px; line-height: 1.35; font-size: .9375rem; }
 .stat-src { font-size: .75rem; color: var(--muted); margin: 0; }
+.stats-src { font-size: .75rem; color: var(--muted); margin: 8px 0 0; text-align: right; }
 
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; }
   .quick { max-width: 560px; }
-  .stat { grid-template-columns: 1fr; grid-template-areas: "v" "l" "s"; padding: 12px 16px; }
+  .stat { grid-template-columns: 1fr; padding: 12px 16px; }
   .stat .stat-value { margin-bottom: 6px; }
 }
 @media (max-width: 759px) {
@@ -288,7 +288,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .stat, .stat:nth-child(n) { flex: 1 0 30%; min-width: 0; scroll-snap-align: start; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); }
   .stat .stat-value { font-size: 1.45rem; margin-bottom: 4px; }
   .stat-label { font-size: .8125rem; line-height: 1.3; }
-  .stat-src { font-size: .6875rem; line-height: 1.3; }
+  .stats-src { font-size: .6875rem; text-align: left; margin-top: 6px; }
 }
 
 /* =========================================================
@@ -394,8 +394,6 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .dev-switch label { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: .9375rem; color: var(--ink-2); transition: background-color .2s, color .2s; }
 .dev-switch input:checked + label { background: var(--ink); color: #fff; }
 .dev-switch input:focus-visible + label, .fmt-list input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
-.meta-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
-.meta-chips li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--brand-tint); color: var(--brand-strong); font-size: .8125rem; font-weight: 600; white-space: nowrap; }
 
 .dev { display: grid; grid-template-columns: 230px minmax(0, 1fr) 270px; gap: 20px; align-items: start; }
 .fmt-legend { font-size: .8125rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; padding: 0; }
@@ -407,17 +405,15 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 .fmt-list label:hover { border-color: var(--brand); }
 .fmt-name { font-weight: 600; font-size: .875rem; line-height: 1.3; }
-.fmt-size { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fmt-list input:checked + label { background: var(--brand-solid); border-color: var(--brand-solid); color: #fff; }
-.fmt-list input:checked + label .fmt-size { color: rgba(255, 255, 255, .85); }
 
 /* spec card: no description, just the facts */
 .fmt-specs { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .spec { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px 18px; }
 .spec h3 { font-size: 1.15rem; margin-bottom: 10px; }
-.spec dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.spec dl { margin: 0; display: grid; gap: 10px; }
 .spec dl > div { min-width: 0; }
-.spec .dl-wide { grid-column: 1 / -1; padding-top: 10px; border-top: 1px solid var(--rule); }
+.spec dl > div + div { padding-top: 10px; border-top: 1px solid var(--rule); }
 .spec dt { font-size: .75rem; color: var(--muted); margin-bottom: 2px; }
 .spec dd { margin: 0; font-weight: 600; font-size: .875rem; line-height: 1.35; overflow-wrap: anywhere; }
 .spec-cta { align-self: flex-start; }
@@ -511,8 +507,6 @@ tbody th { font-weight: 600; }
   .fx-controls { gap: 8px; margin-bottom: 10px; }
   .dev-switch { flex: none; }
   .dev-switch label { padding: 6px 11px; font-size: .875rem; gap: 6px; }
-  .meta-chips { flex: 1 1 100%; margin-left: 0; gap: 6px; } /* all chips visible, wrapping onto a second line */
-  .meta-chips li { font-size: .75rem; padding: 4px 10px; }
   .dev, .dev-mobile { grid-template-columns: minmax(0, 41%) minmax(0, 1fr); gap: 12px; }
   .fmt-legend { font-size: .75rem; margin-bottom: 6px; }
   .fmt-list {
@@ -521,9 +515,8 @@ tbody th { font-weight: 600; }
     margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
   }
   .fmt-list::-webkit-scrollbar { display: none; }
-  .fmt-list label { flex: none; flex-direction: column; align-items: flex-start; gap: 0; padding: 6px 11px; }
+  .fmt-list label { flex: none; padding: 6px 11px; }
   .fmt-name { white-space: nowrap; font-size: .8125rem; }
-  .fmt-size { font-size: .6875rem; }
   .mock-mobile { padding: 0; background: none; border-radius: 0; }
   .phone { width: 100%; border-width: 7px; border-radius: 24px; padding: 8px 7px 0; }
   .dev-desktop .mock-desktop { grid-column: 1 / -1; width: 100%; }
@@ -531,8 +524,8 @@ tbody th { font-weight: 600; }
   .fmt-specs { gap: 10px; }
   .spec { padding: 12px; }
   .spec h3 { font-size: 1rem; margin-bottom: 8px; }
-  .spec dl { grid-template-columns: 1fr; gap: 8px; }
-  .spec .dl-wide { padding-top: 8px; }
+  .spec dl { gap: 8px; }
+  .spec dl > div + div { padding-top: 8px; }
   .spec dd { font-size: .8125rem; }
   .spec-cta { font-size: .875rem; padding: .6em .9em; }
   .all-specs { margin-top: 12px; }
@@ -653,6 +646,23 @@ tbody th { font-weight: 600; }
   .faq-cols { grid-template-columns: 1fr; }
   .faq-list + .faq-list { border-top: 0; }
   .faq-item summary { padding-block: 10px; font-size: .9375rem; line-height: 1.35; }
+}
+
+/* classifieds banner: a small pointer to the classifieds site, just above the FAQ */
+.classifieds { background: var(--paper); border-top: 1px solid var(--rule); padding-block: 14px; }
+.classifieds-inner {
+  display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap;
+  padding: 12px 16px; border: 1px dashed var(--rule-strong); border-radius: var(--radius); background: var(--surface);
+}
+.cl-ico { color: var(--accent); flex: none; }
+.cl-text { margin: 0; flex: 1 1 260px; font-size: .9375rem; color: var(--ink-2); }
+.cl-text strong { color: var(--ink); margin-right: .3em; }
+.cl-link { flex: none; }
+.classifieds + .section { border-top: 0; }
+@media (max-width: 759px) {
+  .classifieds { padding-block: 10px; }
+  .classifieds-inner { padding: 10px 12px; }
+  .cl-text { font-size: .875rem; }
 }
 
 .sister { background: var(--brand-solid); color: #fff; padding-block: 26px; }
@@ -926,7 +936,7 @@ tbody th { font-weight: 600; }
           "name": "ಯಾವ ಕ್ರಿಯೇಟಿವ್ ಅಳತೆಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತೀರಿ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ಪ್ರಮಾಣಿತ ಐಎಬಿ ಅಳತೆಗಳಲ್ಲಿ JPG, PNG, GIF ಮತ್ತು HTML5 ಕ್ರಿಯೇಟಿವ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತೇವೆ. ಅಳತೆ ಮತ್ತು ಸ್ಥಾನಗಳಿಗಾಗಿ ಈ ಪುಟದ ‘ಜಾಹೀರಾತು ಮಾದರಿ’ ವಿಭಾಗ ನೋಡಿ. ಬುಕಿಂಗ್ ವೇಳೆ ಆ್ಯಡ್-ಆಪ್ಸ್ ತಂಡ ಪೂರ್ಣ ವಿವರ ಹಂಚಿಕೊಳ್ಳುತ್ತದೆ."
+            "text": "ಪ್ರಮಾಣಿತ ಐಎಬಿ ಅಳತೆಗಳಲ್ಲಿ JPG, PNG, GIF ಮತ್ತು HTML5. ಅಳತೆಗಳು ಮೇಲಿನ ‘ಜಾಹೀರಾತು ಮಾದರಿ’ ವಿಭಾಗದಲ್ಲಿವೆ; ಬುಕಿಂಗ್ ವೇಳೆ ಆ್ಯಡ್-ಆಪ್ಸ್ ತಂಡ ಪೂರ್ಣ ವಿವರ ನೀಡುತ್ತದೆ."
           }
         },
         {
@@ -943,14 +953,6 @@ tbody th { font-weight: 600; }
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "ಡಿಸ್‌ಪ್ಲೇ ಜಾಹೀರಾತುಗಳಿಗೆ ಇಂಪ್ರೆಷನ್, ಗೋಚರತೆ, ಕ್ಲಿಕ್ ಮತ್ತು ಸಿಟಿಆರ್, ಹಾಗೂ ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್‌ಗೆ ಓದುಗರ ಸಂಖ್ಯೆ ಮತ್ತು ಓದಿದ ಸಮಯದ ವರದಿಯನ್ನು ಅಭಿಯಾನದ ವೇಳೆ ಮತ್ತು ಕೊನೆಯಲ್ಲಿ ನೀಡುತ್ತೇವೆ."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "ಪ್ರಜಾವಾಣಿ ಮತ್ತು ಡೆಕ್ಕನ್ ಹೆರಾಲ್ಡ್ ಎರಡರಲ್ಲೂ ಒಟ್ಟಿಗೆ ಜಾಹೀರಾತು ನೀಡಬಹುದೇ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ಹೌದು. ಸಂಯೋಜಿತ ಪ್ಯಾಕೇಜ್‌ಗಳ ಮೂಲಕ ಕರ್ನಾಟಕದ ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಓದುಗರನ್ನು ಒಂದೇ ಯೋಜನೆಯಲ್ಲಿ ತಲುಪಬಹುದು. ವಿವರಗಳಿಗೆ ನಮ್ಮ ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ."
           }
         }
       ]
@@ -991,9 +993,9 @@ tbody th { font-weight: 600; }
             <li aria-current="page">ಜಾಹೀರಾತು ನೀಡಿ</li>
           </ol>
         </nav>
-        <p class="eyebrow">ನಮ್ಮೊಂದಿಗೆ ಜಾಹೀರಾತು · ಡಿಜಿಟಲ್</p>
+        
         <h1 id="hero-title">ಪ್ರಜಾವಾಣಿಯಲ್ಲಿ ಜಾಹೀರಾತು ನೀಡಿ</h1>
-        <p class="lede">1948ರಿಂದ ಕನ್ನಡಿಗರ ವಿಶ್ವಾಸ ಗಳಿಸಿರುವ ಪ್ರಜಾವಾಣಿಯ ಮೂಲಕ ನಿಮ್ಮ ಬ್ರ್ಯಾಂಡ್ ಅನ್ನು ಕರ್ನಾಟಕದಾದ್ಯಂತ ಹಾಗೂ ಹೊರನಾಡಿನಲ್ಲಿರುವ ಕನ್ನಡ ಓದುಗರಿಗೆ ತಲುಪಿಸಿ – ನಗರದಿಂದ ಹಳ್ಳಿಯವರೆಗೆ, ಪ್ರತಿ ಪರದೆಯಲ್ಲೂ.</p>
+        <p class="lede">ಕರ್ನಾಟಕದಾದ್ಯಂತ ಹಾಗೂ ಹೊರನಾಡಿನ ಕನ್ನಡ ಓದುಗರನ್ನು prajavani.net ಮೂಲಕ ತಲುಪಿ – ನಗರದಿಂದ ಹಳ್ಳಿಯವರೆಗೆ.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#contact" data-track="hero-cta">ಸಂಪರ್ಕಿಸಿ <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn-ghost" href="#contact" data-ph="media-kit" data-track="media-kit"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> ಮೀಡಿಯಾ ಕಿಟ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</a>
@@ -1023,19 +1025,17 @@ tbody th { font-weight: 600; }
         <li class="stat">
           <p class="stat-value"><span data-count="30">30</span><span class="stat-unit"> ಲಕ್ಷ+</span></p>
           <p class="stat-label">ಮಾಸಿಕ ವಿಶಿಷ್ಟ ಬಳಕೆದಾರರು</p>
-          <p class="stat-src">ಮೂಲ: GA4, ನವೆಂಬರ್ 2026 (ವೆಬ್‌ಸೈಟ್)</p>
         </li>
         <li class="stat">
           <p class="stat-value"><span data-count="2.1">2.1</span><span class="stat-unit"> ಕೋಟಿ+</span></p>
           <p class="stat-label">ಮಾಸಿಕ ಪುಟ ವೀಕ್ಷಣೆಗಳು</p>
-          <p class="stat-src">ಮೂಲ: GA4, ನವೆಂಬರ್ 2026 (ವೆಬ್‌ಸೈಟ್)</p>
         </li>
         <li class="stat">
           <p class="stat-value"><span data-count="78">78</span><span class="stat-unit"></span></p>
           <p class="stat-label">ವರ್ಷಗಳ ವಿಶ್ವಾಸಾರ್ಹ ಪತ್ರಿಕೋದ್ಯಮ</p>
-          <p class="stat-src">ಆರಂಭ: 1948</p>
         </li>
       </ul>
+      <p class="stats-src">ಬಳಕೆದಾರರು ಮತ್ತು ಪುಟ ವೀಕ್ಷಣೆ: GA4, ನವೆಂಬರ್ 2026, ವೆಬ್‌ಸೈಟ್.</p>
     </div>
   </section>
 
@@ -1054,7 +1054,7 @@ tbody th { font-weight: 600; }
           <h3>ಕರ್ನಾಟಕದ ಹೆಮ್ಮೆಯ ಸಂಸ್ಥೆ</h3>
           <ol class="milestones">
             <li><span class="ms-year">1948</span><span class="ms-text">ಕೆ.ಎನ್. ಗುರುಸ್ವಾಮಿ ಅವರು ಸ್ಥಾಪಿಸಿದ ಪ್ರಜಾವಾಣಿ ಕನ್ನಡ ದಿನಪತ್ರಿಕೆ ಆರಂಭ</span></li>
-            <li><span class="ms-year">1948</span><span class="ms-text">ಡೆಕ್ಕನ್ ಹೆರಾಲ್ಡ್ ಜೊತೆಗೂಡಿ ರಾಜ್ಯದ ಮೊದಲ ದ್ವಿಭಾಷಾ ಪ್ರಕಾಶನ ಸಂಸ್ಥೆ</span></li>
+            <li><span class="ms-year">1948</span><span class="ms-text">ಡೆಕ್ಕನ್ ಹೆರಾಲ್ಡ್ ಜೊತೆ ರಾಜ್ಯದ ಮೊದಲ ದ್ವಿಭಾಷಾ ಪ್ರಕಾಶನ</span></li>
             <li><span class="ms-year">2023</span><span class="ms-text">ಆಧುನಿಕ ಡಿಜಿಟಲ್ ವೇದಿಕೆಯಲ್ಲಿ ಹೊಸ ವೆಬ್‌ಸೈಟ್</span></li>
           </ol>
           <p class="why-quote">ಬ್ರ್ಯಾಂಡ್‌ಗಳನ್ನು ಜನರು ಅವುಗಳ ಒಡನಾಟದಿಂದಲೇ ನೆನಪಿಡುತ್ತಾರೆ.</p>
@@ -1064,7 +1064,7 @@ tbody th { font-weight: 600; }
           <h3>ನಿಮ್ಮ ಜಾಹೀರಾತು ಎಲ್ಲಿ</h3>
           <div class="site-id">
             <svg class="ico site-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            <p><span class="site-name">prajavani.net</span><span class="site-note">ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಮಾತ್ರ, ಮೊಬೈಲ್ ಮತ್ತು ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ</span></p>
+            <p><span class="site-name">prajavani.net</span><span class="site-note">ವೆಬ್‌ಸೈಟ್ ಮಾತ್ರ: ಮೊಬೈಲ್ ಮತ್ತು ಡೆಸ್ಕ್‌ಟಾಪ್</span></p>
           </div>
           <dl class="site-stats">
             <div><dt>ಮಾಸಿಕ ಭೇಟಿಗಳು</dt><dd>1 ಕೋಟಿ+</dd></div>
@@ -1072,7 +1072,7 @@ tbody th { font-weight: 600; }
             <div><dt>ಓದುಗರೊಬ್ಬರ ಸರಾಸರಿ ಭೇಟಿ</dt><dd>3.3</dd></div>
             <div><dt>ಪ್ರತಿ ಭೇಟಿಯ ಸರಾಸರಿ ಅವಧಿ</dt><dd>2 ನಿ 59 ಸೆ</dd></div>
           </dl>
-          <p class="src">ಮೂಲ: GA4, ನವೆಂಬರ್ 2026, ವೆಬ್‌ಸೈಟ್.</p>
+          <p class="src">ಮೂಲ: GA4, ನವೆಂಬರ್ 2026.</p>
         </div>
 
         <div class="why-card bars">
@@ -1093,7 +1093,7 @@ tbody th { font-weight: 600; }
               <li><span class="bar-label">ಡೆಸ್ಕ್‌ಟಾಪ್</span><span class="bar-track"><span class="bar-fill" style="--v:9%"></span></span><span class="bar-value">9%</span></li>
             </ul>
           </div>
-          <p class="src">ಮೂಲ: GA4, ನವೆಂಬರ್ 2026, ವೆಬ್‌ಸೈಟ್. ಸ್ಥಳ: ಬಳಕೆದಾರರ ಪಾಲು; ಸಾಧನ: ಪುಟ ವೀಕ್ಷಣೆಗಳ ಪಾಲು.</p>
+          <p class="src">ಮೂಲ: GA4, ನವೆಂಬರ್ 2026. ಸ್ಥಳ: ಬಳಕೆದಾರರು; ಸಾಧನ: ಪುಟ ವೀಕ್ಷಣೆ.</p>
         </div>
 
         <div class="personas">
@@ -1163,23 +1163,18 @@ tbody th { font-weight: 600; }
             <input type="radio" name="device" id="dev-desktop" value="desktop" checked><label for="dev-desktop"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg> ಡೆಸ್ಕ್‌ಟಾಪ್</label>
             <input type="radio" name="device" id="dev-mobile" value="mobile"><label for="dev-mobile"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg> ಮೊಬೈಲ್</label>
           </fieldset>
-          <ul class="meta-chips">
-            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ನೇರ ಮತ್ತು ಪ್ರೋಗ್ರಾಮ್ಯಾಟಿಕ್</span></li>
-            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ನಗರ, ಜಿಲ್ಲಾ ಟಾರ್ಗೆಟಿಂಗ್</span></li>
-            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ವಿಭಾಗ, ಸಾಧನ, ಓದುಗರ ಗುಂಪು</span></li>
-          </ul>
         </div>
         
         <div class="dev dev-desktop">
           <fieldset class="fmt-list">
-            <legend class="fmt-legend">ಇಲ್ಲಿ ಮಾದರಿ ಆಯ್ಕೆ ಮಾಡಿ ಅಥವಾ ಪುಟದಲ್ಲಿನ ಜಾಗವನ್ನು ಸ್ಪರ್ಶಿಸಿ</legend>
-            <input type="radio" name="fmt-desktop" id="f-billboard" value="billboard" checked><label for="f-billboard"><span class="fmt-name">ಬಿಲ್‌ಬೋರ್ಡ್ / ಮಾಸ್ಟ್‌ಹೆಡ್</span><span class="fmt-size">970 × 250</span></label>
-            <input type="radio" name="fmt-desktop" id="f-interstitial" value="interstitial"><label for="f-interstitial"><span class="fmt-name">ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</span><span class="fmt-size">800 × 600</span></label>
-            <input type="radio" name="fmt-desktop" id="f-leaderboard" value="leaderboard"><label for="f-leaderboard"><span class="fmt-name">ಲೀಡರ್‌ಬೋರ್ಡ್</span><span class="fmt-size">728 × 90</span></label>
-            <input type="radio" name="fmt-desktop" id="f-mpu" value="mpu"><label for="f-mpu"><span class="fmt-name">ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</span><span class="fmt-size">300 × 250</span></label>
-            <input type="radio" name="fmt-desktop" id="f-halfpage" value="halfpage"><label for="f-halfpage"><span class="fmt-name">ಹಾಫ್ ಪೇಜ್</span><span class="fmt-size">300 × 600</span></label>
-            <input type="radio" name="fmt-desktop" id="f-skinner" value="skinner"><label for="f-skinner"><span class="fmt-name">ಸ್ಕಿನ್ನರ್ / ವಾಲ್‌ಪೇಪರ್</span><span class="fmt-size">ಸ್ಕಿನ್</span></label>
-            <input type="radio" name="fmt-desktop" id="f-native" value="native"><label for="f-native"><span class="fmt-name">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</span><span class="fmt-size">ನೇಟಿವ್</span></label>
+            <legend class="fmt-legend">ಮಾದರಿ ಅಥವಾ ಜಾಹೀರಾತು ಜಾಗ ಸ್ಪರ್ಶಿಸಿ</legend>
+            <input type="radio" name="fmt-desktop" id="f-billboard" value="billboard" checked><label for="f-billboard"><span class="fmt-name">ಬಿಲ್‌ಬೋರ್ಡ್ / ಮಾಸ್ಟ್‌ಹೆಡ್</span></label>
+            <input type="radio" name="fmt-desktop" id="f-interstitial" value="interstitial"><label for="f-interstitial"><span class="fmt-name">ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</span></label>
+            <input type="radio" name="fmt-desktop" id="f-leaderboard" value="leaderboard"><label for="f-leaderboard"><span class="fmt-name">ಲೀಡರ್‌ಬೋರ್ಡ್</span></label>
+            <input type="radio" name="fmt-desktop" id="f-mpu" value="mpu"><label for="f-mpu"><span class="fmt-name">ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</span></label>
+            <input type="radio" name="fmt-desktop" id="f-halfpage" value="halfpage"><label for="f-halfpage"><span class="fmt-name">ಹಾಫ್ ಪೇಜ್</span></label>
+            <input type="radio" name="fmt-desktop" id="f-skinner" value="skinner"><label for="f-skinner"><span class="fmt-name">ಸ್ಕಿನ್ನರ್ / ವಾಲ್‌ಪೇಪರ್</span></label>
+            <input type="radio" name="fmt-desktop" id="f-native" value="native"><label for="f-native"><span class="fmt-name">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</span></label>
           </fieldset>
           
           <div class="mock mock-desktop" aria-hidden="true">
@@ -1211,78 +1206,64 @@ tbody th { font-weight: 600; }
               <h3>ಬಿಲ್‌ಬೋರ್ಡ್ / ಮಾಸ್ಟ್‌ಹೆಡ್</h3>
               <dl>
                 <div><dt>ಅಳತೆ</dt><dd>970 × 250</dd></div>
-                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-billboard">150 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗ ಪುಟಗಳ ಮೇಲ್ಭಾಗ</dd></div>
+                <div><dt>ಸ್ಥಾನ</dt><dd>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗ ಪುಟಗಳ ಮೇಲ್ಭಾಗ</dd></div>
               </dl>
             </div>
             <div class="spec spec-interstitial">
               <h3>ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</h3>
               <dl>
                 <div><dt>ಅಳತೆ</dt><dd>800 × 600</dd></div>
-                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, HTML5</dd></div>
-                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-interstitial">250 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ, ಆವರ್ತನ ಮಿತಿಯೊಂದಿಗೆ</dd></div>
+                <div><dt>ಸ್ಥಾನ</dt><dd>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ, ಆವರ್ತನ ಮಿತಿಯೊಂದಿಗೆ</dd></div>
               </dl>
             </div>
             <div class="spec spec-leaderboard">
               <h3>ಲೀಡರ್‌ಬೋರ್ಡ್</h3>
               <dl>
                 <div><dt>ಅಳತೆ</dt><dd>728 × 90</dd></div>
-                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-leaderboard">150 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ವಿಭಾಗಗಳ ನಡುವೆ ಮತ್ತು ಲೇಖನ ಪುಟಗಳಲ್ಲಿ</dd></div>
+                <div><dt>ಸ್ಥಾನ</dt><dd>ವಿಭಾಗಗಳ ನಡುವೆ ಮತ್ತು ಲೇಖನ ಪುಟಗಳಲ್ಲಿ</dd></div>
               </dl>
             </div>
             <div class="spec spec-mpu">
               <h3>ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</h3>
               <dl>
                 <div><dt>ಅಳತೆ</dt><dd>300 × 250</dd></div>
-                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-mpu">150 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಬಲಬದಿ ಮತ್ತು ಲೇಖನದ ನಡುವೆ</dd></div>
+                <div><dt>ಸ್ಥಾನ</dt><dd>ಬಲಬದಿ ಮತ್ತು ಲೇಖನದ ನಡುವೆ</dd></div>
               </dl>
             </div>
             <div class="spec spec-halfpage">
               <h3>ಹಾಫ್ ಪೇಜ್</h3>
               <dl>
                 <div><dt>ಅಳತೆ</dt><dd>300 × 600</dd></div>
-                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-halfpage">200 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಬಲಬದಿ, ಸ್ಕ್ರಾಲ್‌ನಲ್ಲೂ ಸ್ಥಿರ</dd></div>
+                <div><dt>ಸ್ಥಾನ</dt><dd>ಬಲಬದಿ, ಸ್ಕ್ರಾಲ್‌ನಲ್ಲೂ ಸ್ಥಿರ</dd></div>
               </dl>
             </div>
             <div class="spec spec-skinner">
               <h3>ಸ್ಕಿನ್ನರ್ / ವಾಲ್‌ಪೇಪರ್</h3>
               <dl>
                 <div><dt>ಅಳತೆ</dt><dd>2 × 160 × 600</dd></div>
-                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG</dd></div>
-                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-skinner">250 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಪುಟದ ಎಡ ಮತ್ತು ಬಲ ಅಂಚುಗಳು</dd></div>
+                <div><dt>ಸ್ಥಾನ</dt><dd>ಪುಟದ ಎಡ ಮತ್ತು ಬಲ ಅಂಚುಗಳು</dd></div>
               </dl>
             </div>
             <div class="spec spec-native">
               <h3>ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</h3>
               <dl>
                 <div><dt>ಅಳತೆ</dt><dd>1200 × 628 + ಶೀರ್ಷಿಕೆ</dd></div>
-                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</dd></div>
-                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-native">300 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗಗಳ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ</dd></div>
+                <div><dt>ಸ್ಥಾನ</dt><dd>ಮುಖಪುಟ ಮತ್ತು ವಿಭಾಗಗಳ ಸುದ್ದಿ ಪಟ್ಟಿಯಲ್ಲಿ</dd></div>
               </dl>
             </div>
-            <a class="btn btn-primary btn-sm spec-cta" href="#contact" data-track="formats-cta-desktop">ಡಿಸ್‌ಪ್ಲೇ ಅಭಿಯಾನ ಯೋಜಿಸಿ <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-primary btn-sm spec-cta" href="#contact" data-track="formats-cta-desktop">ಅಭಿಯಾನ ಯೋಜಿಸಿ <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
         
         <div class="dev dev-mobile">
           <fieldset class="fmt-list">
-            <legend class="fmt-legend">ಇಲ್ಲಿ ಮಾದರಿ ಆಯ್ಕೆ ಮಾಡಿ ಅಥವಾ ಪುಟದಲ್ಲಿನ ಜಾಗವನ್ನು ಸ್ಪರ್ಶಿಸಿ</legend>
-            <input type="radio" name="fmt-mobile" id="f-m-banner" value="m-banner" checked><label for="f-m-banner"><span class="fmt-name">ಮೊಬೈಲ್ ಟಾಪ್ ಬ್ಯಾನರ್</span><span class="fmt-size">320 × 100</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-interstitial" value="m-interstitial"><label for="f-m-interstitial"><span class="fmt-name">ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</span><span class="fmt-size">320 × 480</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-mrec" value="m-mrec"><label for="f-m-mrec"><span class="fmt-name">ಮೊಬೈಲ್ ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</span><span class="fmt-size">300 × 250</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-scroll" value="m-scroll"><label for="f-m-scroll"><span class="fmt-name">ಸ್ಕ್ರಾಲ್ ರಿವೀಲ್</span><span class="fmt-size">320 × 480</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-native" value="m-native"><label for="f-m-native"><span class="fmt-name">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</span><span class="fmt-size">ನೇಟಿವ್</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-sticky" value="m-sticky"><label for="f-m-sticky"><span class="fmt-name">ಸ್ಟಿಕಿ ಆ್ಯಂಕರ್</span><span class="fmt-size">320 × 50</span></label>
+            <legend class="fmt-legend">ಮಾದರಿ ಅಥವಾ ಜಾಹೀರಾತು ಜಾಗ ಸ್ಪರ್ಶಿಸಿ</legend>
+            <input type="radio" name="fmt-mobile" id="f-m-banner" value="m-banner" checked><label for="f-m-banner"><span class="fmt-name">ಮೊಬೈಲ್ ಟಾಪ್ ಬ್ಯಾನರ್</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-interstitial" value="m-interstitial"><label for="f-m-interstitial"><span class="fmt-name">ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-mrec" value="m-mrec"><label for="f-m-mrec"><span class="fmt-name">ಮೊಬೈಲ್ ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-scroll" value="m-scroll"><label for="f-m-scroll"><span class="fmt-name">ಸ್ಕ್ರಾಲ್ ರಿವೀಲ್</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-native" value="m-native"><label for="f-m-native"><span class="fmt-name">ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-sticky" value="m-sticky"><label for="f-m-sticky"><span class="fmt-name">ಸ್ಟಿಕಿ ಆ್ಯಂಕರ್</span></label>
           </fieldset>
           
           <div class="mock mock-mobile" aria-hidden="true">
@@ -1306,57 +1287,45 @@ tbody th { font-weight: 600; }
               <h3>ಮೊಬೈಲ್ ಟಾಪ್ ಬ್ಯಾನರ್</h3>
               <dl>
                 <div><dt>ಅಳತೆ</dt><dd>320 × 100 / 320 × 50</dd></div>
-                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-banner">80 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಮೊಬೈಲ್‌ನಲ್ಲಿ ಹೆಡರ್‌ನ ಕೆಳಗೆ</dd></div>
+                <div><dt>ಸ್ಥಾನ</dt><dd>ಮೊಬೈಲ್‌ನಲ್ಲಿ ಹೆಡರ್‌ನ ಕೆಳಗೆ</dd></div>
               </dl>
             </div>
             <div class="spec spec-m-interstitial">
               <h3>ಮೊಬೈಲ್ ಇಂಟರ್‌ಸ್ಟೀಶಿಯಲ್</h3>
               <dl>
                 <div><dt>ಅಳತೆ</dt><dd>320 × 480</dd></div>
-                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, HTML5</dd></div>
-                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-interstitial">200 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ</dd></div>
+                <div><dt>ಸ್ಥಾನ</dt><dd>ಪುಟ ವೀಕ್ಷಣೆಗಳ ನಡುವೆ</dd></div>
               </dl>
             </div>
             <div class="spec spec-m-mrec">
               <h3>ಮೊಬೈಲ್ ಮೀಡಿಯಂ ರೆಕ್ಟ್ಯಾಂಗಲ್</h3>
               <dl>
                 <div><dt>ಅಳತೆ</dt><dd>300 × 250</dd></div>
-                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-mrec">150 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಲೇಖನಗಳ ಒಳಗೆ ಮತ್ತು ವಿಭಾಗ ಪಟ್ಟಿಗಳಲ್ಲಿ</dd></div>
+                <div><dt>ಸ್ಥಾನ</dt><dd>ಲೇಖನಗಳ ಒಳಗೆ ಮತ್ತು ವಿಭಾಗ ಪಟ್ಟಿಗಳಲ್ಲಿ</dd></div>
               </dl>
             </div>
             <div class="spec spec-m-scroll">
               <h3>ಸ್ಕ್ರಾಲ್ ರಿವೀಲ್</h3>
               <dl>
                 <div><dt>ಅಳತೆ</dt><dd>320 × 480</dd></div>
-                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, HTML5</dd></div>
-                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-scroll">200 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಲೇಖನದ ಮಧ್ಯದಲ್ಲಿ</dd></div>
+                <div><dt>ಸ್ಥಾನ</dt><dd>ಲೇಖನದ ಮಧ್ಯದಲ್ಲಿ</dd></div>
               </dl>
             </div>
             <div class="spec spec-m-native">
               <h3>ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್</h3>
               <dl>
                 <div><dt>ಅಳತೆ</dt><dd>1200 × 628 + ಶೀರ್ಷಿಕೆ</dd></div>
-                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>ಚಿತ್ರ + ಶೀರ್ಷಿಕೆ (70 ಅಕ್ಷರಗಳೊಳಗೆ) + ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು</dd></div>
-                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-native">300 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಮೊಬೈಲ್‌ನಲ್ಲಿ ಸುದ್ದಿ ಪಟ್ಟಿಯ ನಡುವೆ</dd></div>
+                <div><dt>ಸ್ಥಾನ</dt><dd>ಮೊಬೈಲ್‌ನಲ್ಲಿ ಸುದ್ದಿ ಪಟ್ಟಿಯ ನಡುವೆ</dd></div>
               </dl>
             </div>
             <div class="spec spec-m-sticky">
               <h3>ಸ್ಟಿಕಿ ಆ್ಯಂಕರ್</h3>
               <dl>
                 <div><dt>ಅಳತೆ</dt><dd>320 × 50</dd></div>
-                <div><dt>ಫೈಲ್ ಮಾದರಿ</dt><dd>JPG, PNG, GIF</dd></div>
-                <div><dt>ಗರಿಷ್ಠ ಫೈಲ್ ಗಾತ್ರ</dt><dd><span class="ph" data-ph="w-m-sticky">50 KB</span></dd></div>
-                <div class="dl-wide"><dt>ಸ್ಥಾನ</dt><dd>ಎಲ್ಲ ಪುಟಗಳಲ್ಲಿ ಪರದೆಯ ಕೆಳಭಾಗ</dd></div>
+                <div><dt>ಸ್ಥಾನ</dt><dd>ಎಲ್ಲ ಪುಟಗಳಲ್ಲಿ ಪರದೆಯ ಕೆಳಭಾಗ</dd></div>
               </dl>
             </div>
-            <a class="btn btn-primary btn-sm spec-cta" href="#contact" data-track="formats-cta-mobile">ಡಿಸ್‌ಪ್ಲೇ ಅಭಿಯಾನ ಯೋಜಿಸಿ <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-primary btn-sm spec-cta" href="#contact" data-track="formats-cta-mobile">ಅಭಿಯಾನ ಯೋಜಿಸಿ <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </div>
@@ -1398,10 +1367,9 @@ tbody th { font-weight: 600; }
     </div>
     <div class="wrap section-body branded-grid">
       <div class="branded-copy">
-        <p class="branded-text"><span class="ph" data-ph="pv-studio-name">ನಮ್ಮ ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್ ತಂಡ</span> ಓದುಗರಿಗೆ ಮಾಹಿತಿ ನೀಡುವ ಕನ್ನಡ ಕಥನಗಳನ್ನು ರೂಪಿಸುತ್ತದೆ. ಪ್ರತಿ ಬರಹವನ್ನು ‘ಪ್ರಾಯೋಜಿತ’ ಎಂದು ಸ್ಪಷ್ಟವಾಗಿ ಗುರುತಿಸಲಾಗುತ್ತದೆ.</p>
+        <p class="branded-text"><span class="ph" data-ph="pv-studio-name">ನಮ್ಮ ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್ ತಂಡ</span> ‘ಪ್ರಾಯೋಜಿತ’ ಎಂದು ಸ್ಪಷ್ಟವಾಗಿ ಗುರುತಿಸಿದ ಕನ್ನಡ ಕಥನಗಳನ್ನು ರೂಪಿಸುತ್ತದೆ.</p>
         <ul class="ticks">
           <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ಪ್ರಾಯೋಜಿತ ಲೇಖನಗಳು, ವಿವರಣಾತ್ಮಕ ಬರಹಗಳು ಮತ್ತು ಸರಣಿಗಳು</span></li>
-          <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ವೆಬ್‌ಸೈಟ್‌ನಾದ್ಯಂತ ನೇಟಿವ್ ಇನ್‌-ಫೀಡ್ ಜಾಹೀರಾತು</span></li>
           <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>ವಿಡಿಯೊ, ಫೋಟೊ ಕಥನ ಮತ್ತು ಸಾಮಾಜಿಕ ಜಾಲತಾಣ ಪ್ರಚಾರ</span></li>
         </ul>
         <a class="btn btn-primary" href="#contact" data-track="solution-branded">ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್ ಬಗ್ಗೆ ಮಾತನಾಡಿ <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1492,6 +1460,15 @@ tbody th { font-weight: 600; }
     </div>
   </section>
 
+  <!-- classifieds are booked on a separate site -->
+  <aside class="classifieds" aria-labelledby="classifieds-title">
+    <div class="wrap"><div class="classifieds-inner">
+      <svg class="ico cl-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10v4h4l9 5V5L7 10H3z"/><path d="M19 9a4 4 0 0 1 0 6"/></svg>
+      <p class="cl-text"><strong id="classifieds-title">ಕ್ಲಾಸಿಫೈಡ್ ಜಾಹೀರಾತು ನೀಡಬೇಕೇ?</strong> <span>DH ಕ್ಲಾಸಿಫೈಡ್ಸ್‌ನಲ್ಲಿ ಆನ್‌ಲೈನ್‌ನಲ್ಲೇ ಬುಕ್ ಮಾಡಿ.</span></p>
+      <a class="btn btn-ghost btn-sm cl-link" href="https://dhclassifieds.com/" data-track="classifieds">DH ಕ್ಲಾಸಿಫೈಡ್ಸ್‌ಗೆ ಹೋಗಿ <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div></div>
+  </aside>
+
   <!-- SUPPORTING DETAIL -->
   <section id="faq" class="section faq" aria-labelledby="faq-title">
     
@@ -1523,7 +1500,7 @@ tbody th { font-weight: 600; }
       <div class="faq-list">
         <details class="faq-item">
           <summary>ಯಾವ ಕ್ರಿಯೇಟಿವ್ ಅಳತೆಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತೀರಿ?</summary>
-          <p>ಪ್ರಮಾಣಿತ ಐಎಬಿ ಅಳತೆಗಳಲ್ಲಿ JPG, PNG, GIF ಮತ್ತು HTML5 ಕ್ರಿಯೇಟಿವ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತೇವೆ. ಅಳತೆ ಮತ್ತು ಸ್ಥಾನಗಳಿಗಾಗಿ ಈ ಪುಟದ ‘ಜಾಹೀರಾತು ಮಾದರಿ’ ವಿಭಾಗ ನೋಡಿ. ಬುಕಿಂಗ್ ವೇಳೆ ಆ್ಯಡ್-ಆಪ್ಸ್ ತಂಡ ಪೂರ್ಣ ವಿವರ ಹಂಚಿಕೊಳ್ಳುತ್ತದೆ.</p>
+          <p>ಪ್ರಮಾಣಿತ ಐಎಬಿ ಅಳತೆಗಳಲ್ಲಿ JPG, PNG, GIF ಮತ್ತು HTML5. ಅಳತೆಗಳು ಮೇಲಿನ ‘ಜಾಹೀರಾತು ಮಾದರಿ’ ವಿಭಾಗದಲ್ಲಿವೆ; ಬುಕಿಂಗ್ ವೇಳೆ ಆ್ಯಡ್-ಆಪ್ಸ್ ತಂಡ ಪೂರ್ಣ ವಿವರ ನೀಡುತ್ತದೆ.</p>
         </details>
         <details class="faq-item">
           <summary>ನಿರ್ದಿಷ್ಟ ಜಿಲ್ಲೆಗಳಿಗೆ ಮಾತ್ರ ಜಾಹೀರಾತು ತೋರಿಸಬಹುದೇ?</summary>
@@ -1532,10 +1509,6 @@ tbody th { font-weight: 600; }
         <details class="faq-item">
           <summary>ಯಾವ ವರದಿ ಸಿಗುತ್ತದೆ?</summary>
           <p>ಡಿಸ್‌ಪ್ಲೇ ಜಾಹೀರಾತುಗಳಿಗೆ ಇಂಪ್ರೆಷನ್, ಗೋಚರತೆ, ಕ್ಲಿಕ್ ಮತ್ತು ಸಿಟಿಆರ್, ಹಾಗೂ ಬ್ರ್ಯಾಂಡೆಡ್ ಕಂಟೆಂಟ್‌ಗೆ ಓದುಗರ ಸಂಖ್ಯೆ ಮತ್ತು ಓದಿದ ಸಮಯದ ವರದಿಯನ್ನು ಅಭಿಯಾನದ ವೇಳೆ ಮತ್ತು ಕೊನೆಯಲ್ಲಿ ನೀಡುತ್ತೇವೆ.</p>
-        </details>
-        <details class="faq-item">
-          <summary>ಪ್ರಜಾವಾಣಿ ಮತ್ತು ಡೆಕ್ಕನ್ ಹೆರಾಲ್ಡ್ ಎರಡರಲ್ಲೂ ಒಟ್ಟಿಗೆ ಜಾಹೀರಾತು ನೀಡಬಹುದೇ?</summary>
-          <p>ಹೌದು. ಸಂಯೋಜಿತ ಪ್ಯಾಕೇಜ್‌ಗಳ ಮೂಲಕ ಕರ್ನಾಟಕದ ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಓದುಗರನ್ನು ಒಂದೇ ಯೋಜನೆಯಲ್ಲಿ ತಲುಪಬಹುದು. ವಿವರಗಳಿಗೆ ನಮ್ಮ ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ.</p>
         </details>
       </div>
     </div>

@@ -57,19 +57,20 @@ The preview copy differs from `dist/` in one way: every page says `noindex, nofo
 
 | Step | Section | What's in it |
 |---|---|---|
-| **Hook** | Hero | H1, value line, *Get in touch* and *Media kit*. On the right, a **quick-contact card** (lead contact, Email / Call / Send a brief). Below, a 4-number stat strip. |
+| **Hook** | Hero | H1, value line, *Get in touch* and *Media kit*. On the right, a **quick-contact card** (lead contact, Email / Call / Send a brief). Below, a 3-number stat strip with one shared source line. |
 | **Proof** | `#why` | Legacy milestones and quote · where your ad runs (the website and its engagement) · audience (geography + device), then persona chips. |
 | | `#work` | One featured case study, plus a 3×2 client-logo grid. |
-| **Offers** | `#formats` | **Display & high-impact**: the interactive ad-format explorer, always open. Desktop/Mobile switch, a format list, a page wireframe that highlights the chosen slot, and a spec card (size, files, weight, placement). Slots in the wireframe are tappable too: tapping one selects that format, just like the list. The interstitial has no slot to tap, so it is listed second. The full spec table sits in a collapsed row below. |
+| **Offers** | `#formats` | **Display & high-impact**: the interactive ad-format explorer, always open. Desktop/Mobile switch, a format list, a page wireframe that highlights the chosen slot, and a spec card (size and placement; files and weight are in the full table). Slots in the wireframe are tappable too: tapping one selects that format, just like the list. The interstitial has no slot to tap, so it is listed second. The full spec table sits in a collapsed row below. |
 | | `#branded` | **Branded content** (DH Brandspot / PV's studio): short pitch, 3 points, and a story-feed wireframe with the sponsored card highlighted. |
 | **Contact** | `#contact` | A 4-step "what happens next" row, 3 contact cards, and the brief form (name, company, interest, optional budget, message). |
-| Supporting | `#faq`, sister band, footer | 8 FAQs in two columns, for search and for objection handling. |
+| Supporting | classifieds banner | A one-line banner sending classified advertisers to [DH Classifieds](https://dhclassifieds.com/). |
+| | `#faq`, sister band, footer | 7 FAQs in two columns, for search and for objection handling. |
 
 **On mobile:**
 - The header shows the logo and *Get in touch* only. It **slides away while you scroll down and comes back on a small scroll up**; the sticky section bar moves up and down with it.
 - The quick-contact card is replaced by a **sticky Call · Email · Send a brief bar**, which hides while Contact is on screen.
 - The "why us" cards (with dots) and the format chips **swipe sideways**. The three hero stats fit side by side.
-- The format explorer starts on the Mobile view, with the phone wireframe next to its spec card. Its targeting chips wrap onto a second line. When a format is chosen (in the row or by tapping the phone), the row slides sideways so that format is in view. The page itself never moves.
+- The format explorer starts on the Mobile view, with the phone wireframe next to its spec card. When a format is chosen (in the row or by tapping the phone), the row slides sideways so that format is in view. The page itself never moves.
 
 **Smoothness:**
 - On phones nothing uses backdrop blur.
@@ -112,8 +113,8 @@ This only hides the marker. The placeholders are still there and the build still
 ```diff
 - "value": "{{ph:stat-users|XX}}", "unit": "M+",
 + "value": "21", "unit": "M+",
-- "source": "Source: {{ph:stat-users-src|GA4, Month YYYY}}"
-+ "source": "Source: Google Analytics 4, November 2026"
+- "label": "{{ph:stat-users-label|Monthly users}}"
++ "label": "Monthly unique users"
 ```
 
 Plain numbers in hero stats (like `"21"`) animate with a count-up. The final number is always in the HTML for search engines and no-JS readers.
@@ -148,7 +149,7 @@ node tools/ga4-figures.mjs path/to/key.json            # last full month
 node tools/ga4-figures.mjs path/to/key.json 2026-11    # a given month
 ```
 
-It prints every value above. Paste them into `content/*.json`, update the month in the source lines, and update this table. The script never edits the content files itself.
+It prints every value above. Paste them into `content/*.json`, update the month in the source lines (`hero.statsSource`, `why.audience.source`, `why.platforms.source`), and update this table. The script never edits the content files itself.
 
 **Keep the key file out of git.** This repo is public. `.gitignore` already ignores `ga4api*.json` and `*service-account*.json`.
 
@@ -164,7 +165,9 @@ Other fields to update in `content/*.json`:
 - **Audience bars:** `why.audience.blocks[].rows[]` (`label`, `value` as a percentage). Add `"ph": true` to a row to mark its value as a placeholder. Update `why.audience.source`.
 - **Where your ad runs:** `why.platforms` holds `site` (`name`, `note`), four `metrics` (`value`, `label`) and `source`. Only list channels where campaigns actually run.
 - **Case study:** `work.cases[0]` is the single featured case. Extra cases in the list are ignored by design.
-- **Offers:** `display` holds the explorer's heading, meta chips, hint and CTA. `branded` holds the branded-content pitch, `points`, CTA and the feed-mock labels. Ad formats live in `formats.desktop[]` / `formats.mobile[]` (`name`, `size`, `short` label on the wireframe, `placement`, `files`, `weight`). The list order is the order on the page, and the first format is selected when the page loads. Slot taps send a `format-slot-<id>` analytics event.
+- **Hero stats:** `hero.stats[]` (`value`, `unit`, `label`, optional `source` per tile) and `hero.statsSource`, one source line under the strip.
+- **Offers:** `display` holds the explorer's heading, hint and CTA. `branded` holds the branded-content pitch, `points`, CTA and the feed-mock labels. Ad formats live in `formats.desktop[]` / `formats.mobile[]` (`name`, `size`, `short` label on the wireframe, `placement`, `files`, `weight`). The list order is the order on the page, and the first format is selected when the page loads. Slot taps send a `format-slot-<id>` analytics event.
+- **Classifieds banner:** `classifieds` (`title`, `text`, `link`, `url`). Clicks send a `classifieds` analytics event.
 - **Section headings:** each section's `eyebrow` + `title` become its sticky bar. Keep titles short (they sit on one line on phones).
 - **Logo:** `brand.logoImg` is the header and footer logo (currently the official Quintype-hosted SVGs). `logoWidth` and `logoHeight` are its native proportions, used to reserve space. `brand.logoUrl` is the logo used in structured data.
 - **Brand colours:** `brand.colors`. These are the official website colours: **DH #0091AC** and **PV #B82831**.
@@ -244,12 +247,13 @@ The build checks:
 - **Compact journey (Hook → Proof → Offers → Contact), agreed with the product team.** Removed on purpose:
   - the 6-card timeline and pull quote (now 3 milestones),
   - age and gender bars,
-  - targeting and process as standalone sections (folded into the format explorer's chips and Contact),
+  - targeting and process as standalone sections (targeting is answered in the FAQ; process is in Contact),
   - case studies 2–3,
   - the second logo row,
   - the per-section "Talk to our team" links,
   - the objective and timeline form fields. Budget is kept as optional.
 - **One section per screen (second round).** Also removed: the section intro lines, and the ad-format descriptions (the formats are standard across the industry; size, files, weight and placement stay). The "Explore ad formats" drawer became its own always-open section, and Solutions split into **Ad formats** and **Branded content**.
+- **Declutter (December 2026).** Removed: the hero eyebrow (it repeated the breadcrumb and H1), the per-tile stat sources (now one line), the explorer's targeting chips (targeting and programmatic are answered in the FAQ), sizes in the format list (they're on the wireframe and in the spec card), files and weight in the spec card (they're in the full table), the native in-feed point under Branded content (it's a format in the explorer), and the "DH and PV together" FAQ (the sister band below says the same, with a link). The explorer CTA is now "Plan a campaign".
 
 - **Prajavani is Kannada only, by decision.** The one exception is the `<title>`, which keeps "Prajavani" in Latin script so the page matches English-script searches like "advertise in Prajavani". Remove it if you want the title in Kannada only.
 - **No `hreflang` between the pages.** They are two different brands, not translations of one page, so they cross-link with a normal link (the sister-brand band) instead.

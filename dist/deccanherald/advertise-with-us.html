@@ -254,22 +254,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   box-shadow: var(--shadow);
 }
 .stat {
-  display: grid; grid-template-columns: auto 1fr; grid-template-areas: "v l" "v s"; align-items: center; column-gap: 16px;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px;
   padding: clamp(10px, 1.6vh, 16px) 22px; border-left: 1px solid var(--rule);
 }
-.stat .stat-value { grid-area: v; margin: 0; }
-.stat .stat-label { grid-area: l; align-self: end; }
-.stat .stat-src { grid-area: s; align-self: start; }
+.stat .stat-value { margin: 0; }
+.stat .stat-label { margin: 0; }
 .stat:first-child { border-left: 0; }
 .stat-value { font: 700 clamp(1.7rem, min(3vw, 5vh), 2.6rem)/1 var(--font-body); color: var(--brand); margin-bottom: 6px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .stat-unit { font-size: .55em; margin-left: .12em; font-weight: 700; }
 .stat-label { font-weight: 600; margin-bottom: 2px; line-height: 1.35; font-size: .9375rem; }
 .stat-src { font-size: .75rem; color: var(--muted); margin: 0; }
+.stats-src { font-size: .75rem; color: var(--muted); margin: 8px 0 0; text-align: right; }
 
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; }
   .quick { max-width: 560px; }
-  .stat { grid-template-columns: 1fr; grid-template-areas: "v" "l" "s"; padding: 12px 16px; }
+  .stat { grid-template-columns: 1fr; padding: 12px 16px; }
   .stat .stat-value { margin-bottom: 6px; }
 }
 @media (max-width: 759px) {
@@ -288,7 +288,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .stat, .stat:nth-child(n) { flex: 1 0 30%; min-width: 0; scroll-snap-align: start; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); }
   .stat .stat-value { font-size: 1.45rem; margin-bottom: 4px; }
   .stat-label { font-size: .8125rem; line-height: 1.3; }
-  .stat-src { font-size: .6875rem; line-height: 1.3; }
+  .stats-src { font-size: .6875rem; text-align: left; margin-top: 6px; }
 }
 
 /* =========================================================
@@ -394,8 +394,6 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .dev-switch label { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: .9375rem; color: var(--ink-2); transition: background-color .2s, color .2s; }
 .dev-switch input:checked + label { background: var(--ink); color: #fff; }
 .dev-switch input:focus-visible + label, .fmt-list input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
-.meta-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
-.meta-chips li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--brand-tint); color: var(--brand-strong); font-size: .8125rem; font-weight: 600; white-space: nowrap; }
 
 .dev { display: grid; grid-template-columns: 230px minmax(0, 1fr) 270px; gap: 20px; align-items: start; }
 .fmt-legend { font-size: .8125rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; padding: 0; }
@@ -407,17 +405,15 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 .fmt-list label:hover { border-color: var(--brand); }
 .fmt-name { font-weight: 600; font-size: .875rem; line-height: 1.3; }
-.fmt-size { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fmt-list input:checked + label { background: var(--brand-solid); border-color: var(--brand-solid); color: #fff; }
-.fmt-list input:checked + label .fmt-size { color: rgba(255, 255, 255, .85); }
 
 /* spec card: no description, just the facts */
 .fmt-specs { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .spec { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px 18px; }
 .spec h3 { font-size: 1.15rem; margin-bottom: 10px; }
-.spec dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.spec dl { margin: 0; display: grid; gap: 10px; }
 .spec dl > div { min-width: 0; }
-.spec .dl-wide { grid-column: 1 / -1; padding-top: 10px; border-top: 1px solid var(--rule); }
+.spec dl > div + div { padding-top: 10px; border-top: 1px solid var(--rule); }
 .spec dt { font-size: .75rem; color: var(--muted); margin-bottom: 2px; }
 .spec dd { margin: 0; font-weight: 600; font-size: .875rem; line-height: 1.35; overflow-wrap: anywhere; }
 .spec-cta { align-self: flex-start; }
@@ -511,8 +507,6 @@ tbody th { font-weight: 600; }
   .fx-controls { gap: 8px; margin-bottom: 10px; }
   .dev-switch { flex: none; }
   .dev-switch label { padding: 6px 11px; font-size: .875rem; gap: 6px; }
-  .meta-chips { flex: 1 1 100%; margin-left: 0; gap: 6px; } /* all chips visible, wrapping onto a second line */
-  .meta-chips li { font-size: .75rem; padding: 4px 10px; }
   .dev, .dev-mobile { grid-template-columns: minmax(0, 41%) minmax(0, 1fr); gap: 12px; }
   .fmt-legend { font-size: .75rem; margin-bottom: 6px; }
   .fmt-list {
@@ -521,9 +515,8 @@ tbody th { font-weight: 600; }
     margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
   }
   .fmt-list::-webkit-scrollbar { display: none; }
-  .fmt-list label { flex: none; flex-direction: column; align-items: flex-start; gap: 0; padding: 6px 11px; }
+  .fmt-list label { flex: none; padding: 6px 11px; }
   .fmt-name { white-space: nowrap; font-size: .8125rem; }
-  .fmt-size { font-size: .6875rem; }
   .mock-mobile { padding: 0; background: none; border-radius: 0; }
   .phone { width: 100%; border-width: 7px; border-radius: 24px; padding: 8px 7px 0; }
   .dev-desktop .mock-desktop { grid-column: 1 / -1; width: 100%; }
@@ -531,8 +524,8 @@ tbody th { font-weight: 600; }
   .fmt-specs { gap: 10px; }
   .spec { padding: 12px; }
   .spec h3 { font-size: 1rem; margin-bottom: 8px; }
-  .spec dl { grid-template-columns: 1fr; gap: 8px; }
-  .spec .dl-wide { padding-top: 8px; }
+  .spec dl { gap: 8px; }
+  .spec dl > div + div { padding-top: 8px; }
   .spec dd { font-size: .8125rem; }
   .spec-cta { font-size: .875rem; padding: .6em .9em; }
   .all-specs { margin-top: 12px; }
@@ -653,6 +646,23 @@ tbody th { font-weight: 600; }
   .faq-cols { grid-template-columns: 1fr; }
   .faq-list + .faq-list { border-top: 0; }
   .faq-item summary { padding-block: 10px; font-size: .9375rem; line-height: 1.35; }
+}
+
+/* classifieds banner: a small pointer to the classifieds site, just above the FAQ */
+.classifieds { background: var(--paper); border-top: 1px solid var(--rule); padding-block: 14px; }
+.classifieds-inner {
+  display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap;
+  padding: 12px 16px; border: 1px dashed var(--rule-strong); border-radius: var(--radius); background: var(--surface);
+}
+.cl-ico { color: var(--accent); flex: none; }
+.cl-text { margin: 0; flex: 1 1 260px; font-size: .9375rem; color: var(--ink-2); }
+.cl-text strong { color: var(--ink); margin-right: .3em; }
+.cl-link { flex: none; }
+.classifieds + .section { border-top: 0; }
+@media (max-width: 759px) {
+  .classifieds { padding-block: 10px; }
+  .classifieds-inner { padding: 10px 12px; }
+  .cl-text { font-size: .875rem; }
 }
 
 .sister { background: var(--brand-solid); color: #fff; padding-block: 26px; }
@@ -916,7 +926,7 @@ tbody th { font-weight: 600; }
           "name": "What creative specifications do you accept?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We accept standard IAB sizes in JPG, PNG, GIF and HTML5. See the Ad formats section on this page for sizes and placements; our ad-ops team shares the full specification sheet at booking."
+            "text": "Standard IAB sizes in JPG, PNG, GIF and HTML5. Sizes are listed under Ad formats above; ad-ops shares the full spec sheet at booking."
           }
         },
         {
@@ -941,14 +951,6 @@ tbody th { font-weight: 600; }
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "You'll get impressions, viewability, clicks and CTR for display, plus reads and time spent for branded content, during the campaign and in a final report."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I advertise on Deccan Herald and Prajavani together?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Combined packages reach Karnataka's English and Kannada readers in a single plan. Ask our team for details."
           }
         }
       ]
@@ -989,9 +991,9 @@ tbody th { font-weight: 600; }
             <li aria-current="page">Advertise with us</li>
           </ol>
         </nav>
-        <p class="eyebrow">Advertise with us · Digital</p>
+        
         <h1 id="hero-title">Advertise with Deccan Herald</h1>
-        <p class="lede">Put your brand in front of an engaged, English-reading audience in Bengaluru and across Karnataka: professionals, decision-makers and families who have trusted Deccan Herald since 1948.</p>
+        <p class="lede">Reach engaged English news readers in Bengaluru and across Karnataka, on deccanherald.com.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#contact" data-track="hero-cta">Get in touch <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn-ghost" href="#contact" data-ph="media-kit" data-track="media-kit"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> Download media kit</a>
@@ -1021,19 +1023,17 @@ tbody th { font-weight: 600; }
         <li class="stat">
           <p class="stat-value"><span data-count="7.3">7.3</span><span class="stat-unit">M+</span></p>
           <p class="stat-label">Monthly unique users</p>
-          <p class="stat-src">Source: GA4, November 2026 (website)</p>
         </li>
         <li class="stat">
           <p class="stat-value"><span data-count="16.3">16.3</span><span class="stat-unit">M+</span></p>
           <p class="stat-label">Monthly page views</p>
-          <p class="stat-src">Source: GA4, November 2026 (website)</p>
         </li>
         <li class="stat">
           <p class="stat-value"><span data-count="78">78</span><span class="stat-unit"></span></p>
           <p class="stat-label">Years of trusted journalism</p>
-          <p class="stat-src">First edition: 17 June 1948</p>
         </li>
       </ul>
+      <p class="stats-src">Users and page views: GA4, November 2026, website.</p>
     </div>
   </section>
 
@@ -1051,9 +1051,9 @@ tbody th { font-weight: 600; }
         <div class="why-card why-legacy">
           <h3>A Karnataka institution</h3>
           <ol class="milestones">
-            <li><span class="ms-year">1948</span><span class="ms-text">First edition rolls off the press in Bengaluru, founded by K. N. Guruswamy</span></li>
-            <li><span class="ms-year">1948</span><span class="ms-text">Sister daily Prajavani launches, making us the state&#39;s first bilingual publisher</span></li>
-            <li><span class="ms-year">2023</span><span class="ms-text">Website rebuilt on a modern digital platform</span></li>
+            <li><span class="ms-year">1948</span><span class="ms-text">First edition in Bengaluru, founded by K. N. Guruswamy</span></li>
+            <li><span class="ms-year">1948</span><span class="ms-text">Prajavani launches: Karnataka&#39;s first bilingual publisher</span></li>
+            <li><span class="ms-year">2023</span><span class="ms-text">Website rebuilt on a modern platform</span></li>
           </ol>
           <p class="why-quote">People remember brands by the company they keep.</p>
         </div>
@@ -1062,7 +1062,7 @@ tbody th { font-weight: 600; }
           <h3>Where your ad runs</h3>
           <div class="site-id">
             <svg class="ico site-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            <p><span class="site-name">deccanherald.com</span><span class="site-note">Website only, on mobile and desktop</span></p>
+            <p><span class="site-name">deccanherald.com</span><span class="site-note">Website only: mobile and desktop</span></p>
           </div>
           <dl class="site-stats">
             <div><dt>Visits a month</dt><dd>13.2M</dd></div>
@@ -1070,7 +1070,7 @@ tbody th { font-weight: 600; }
             <div><dt>Visits per reader</dt><dd>1.8</dd></div>
             <div><dt>Average visit</dt><dd>1 min 17 s</dd></div>
           </dl>
-          <p class="src">Source: GA4, November 2026, website.</p>
+          <p class="src">Source: GA4, November 2026.</p>
         </div>
 
         <div class="why-card bars">
@@ -1091,7 +1091,7 @@ tbody th { font-weight: 600; }
               <li><span class="bar-label">Desktop</span><span class="bar-track"><span class="bar-fill" style="--v:21%"></span></span><span class="bar-value">21%</span></li>
             </ul>
           </div>
-          <p class="src">Source: GA4, November 2026, website. Location by share of users, device by share of page views.</p>
+          <p class="src">Source: GA4, November 2026. Location by users, device by page views.</p>
         </div>
 
         <div class="personas">
@@ -1161,23 +1161,18 @@ tbody th { font-weight: 600; }
             <input type="radio" name="device" id="dev-desktop" value="desktop" checked><label for="dev-desktop"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Desktop</label>
             <input type="radio" name="device" id="dev-mobile" value="mobile"><label for="dev-mobile"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg> Mobile</label>
           </fieldset>
-          <ul class="meta-chips">
-            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>Direct &amp; programmatic</span></li>
-            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>City &amp; district targeting</span></li>
-            <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>Section, device &amp; audience</span></li>
-          </ul>
         </div>
         
         <div class="dev dev-desktop">
           <fieldset class="fmt-list">
-            <legend class="fmt-legend">Pick a format here or tap a slot on the page</legend>
-            <input type="radio" name="fmt-desktop" id="f-billboard" value="billboard" checked><label for="f-billboard"><span class="fmt-name">Billboard / masthead</span><span class="fmt-size">970 × 250</span></label>
-            <input type="radio" name="fmt-desktop" id="f-interstitial" value="interstitial"><label for="f-interstitial"><span class="fmt-name">Interstitial</span><span class="fmt-size">800 × 600</span></label>
-            <input type="radio" name="fmt-desktop" id="f-leaderboard" value="leaderboard"><label for="f-leaderboard"><span class="fmt-name">Leaderboard</span><span class="fmt-size">728 × 90</span></label>
-            <input type="radio" name="fmt-desktop" id="f-mpu" value="mpu"><label for="f-mpu"><span class="fmt-name">Medium rectangle</span><span class="fmt-size">300 × 250</span></label>
-            <input type="radio" name="fmt-desktop" id="f-halfpage" value="halfpage"><label for="f-halfpage"><span class="fmt-name">Half page</span><span class="fmt-size">300 × 600</span></label>
-            <input type="radio" name="fmt-desktop" id="f-skinner" value="skinner"><label for="f-skinner"><span class="fmt-name">Skinner / wallpaper</span><span class="fmt-size">Skin</span></label>
-            <input type="radio" name="fmt-desktop" id="f-native" value="native"><label for="f-native"><span class="fmt-name">Native in-feed</span><span class="fmt-size">Native</span></label>
+            <legend class="fmt-legend">Tap a format or an ad slot</legend>
+            <input type="radio" name="fmt-desktop" id="f-billboard" value="billboard" checked><label for="f-billboard"><span class="fmt-name">Billboard / masthead</span></label>
+            <input type="radio" name="fmt-desktop" id="f-interstitial" value="interstitial"><label for="f-interstitial"><span class="fmt-name">Interstitial</span></label>
+            <input type="radio" name="fmt-desktop" id="f-leaderboard" value="leaderboard"><label for="f-leaderboard"><span class="fmt-name">Leaderboard</span></label>
+            <input type="radio" name="fmt-desktop" id="f-mpu" value="mpu"><label for="f-mpu"><span class="fmt-name">Medium rectangle</span></label>
+            <input type="radio" name="fmt-desktop" id="f-halfpage" value="halfpage"><label for="f-halfpage"><span class="fmt-name">Half page</span></label>
+            <input type="radio" name="fmt-desktop" id="f-skinner" value="skinner"><label for="f-skinner"><span class="fmt-name">Skinner / wallpaper</span></label>
+            <input type="radio" name="fmt-desktop" id="f-native" value="native"><label for="f-native"><span class="fmt-name">Native in-feed</span></label>
           </fieldset>
           
           <div class="mock mock-desktop" aria-hidden="true">
@@ -1209,78 +1204,64 @@ tbody th { font-weight: 600; }
               <h3>Billboard / masthead</h3>
               <dl>
                 <div><dt>Size</dt><dd>970 × 250</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-billboard">150 KB</span></dd></div>
-                <div class="dl-wide"><dt>Placement</dt><dd>Top of homepage and section pages, above the fold</dd></div>
+                <div><dt>Placement</dt><dd>Top of homepage and section pages, above the fold</dd></div>
               </dl>
             </div>
             <div class="spec spec-interstitial">
               <h3>Interstitial</h3>
               <dl>
                 <div><dt>Size</dt><dd>800 × 600</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG, HTML5</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-interstitial">250 KB</span></dd></div>
-                <div class="dl-wide"><dt>Placement</dt><dd>Overlay between page views, frequency-capped</dd></div>
+                <div><dt>Placement</dt><dd>Overlay between page views, frequency-capped</dd></div>
               </dl>
             </div>
             <div class="spec spec-leaderboard">
               <h3>Leaderboard</h3>
               <dl>
                 <div><dt>Size</dt><dd>728 × 90</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-leaderboard">150 KB</span></dd></div>
-                <div class="dl-wide"><dt>Placement</dt><dd>Between sections and within article pages</dd></div>
+                <div><dt>Placement</dt><dd>Between sections and within article pages</dd></div>
               </dl>
             </div>
             <div class="spec spec-mpu">
               <h3>Medium rectangle</h3>
               <dl>
                 <div><dt>Size</dt><dd>300 × 250</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-mpu">150 KB</span></dd></div>
-                <div class="dl-wide"><dt>Placement</dt><dd>Right rail and in-article</dd></div>
+                <div><dt>Placement</dt><dd>Right rail and in-article</dd></div>
               </dl>
             </div>
             <div class="spec spec-halfpage">
               <h3>Half page</h3>
               <dl>
                 <div><dt>Size</dt><dd>300 × 600</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-halfpage">200 KB</span></dd></div>
-                <div class="dl-wide"><dt>Placement</dt><dd>Right rail, sticky on scroll</dd></div>
+                <div><dt>Placement</dt><dd>Right rail, sticky on scroll</dd></div>
               </dl>
             </div>
             <div class="spec spec-skinner">
               <h3>Skinner / wallpaper</h3>
               <dl>
                 <div><dt>Size</dt><dd>2 × 160 × 600</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-skinner">250 KB</span></dd></div>
-                <div class="dl-wide"><dt>Placement</dt><dd>Left and right page gutters</dd></div>
+                <div><dt>Placement</dt><dd>Left and right page gutters</dd></div>
               </dl>
             </div>
             <div class="spec spec-native">
               <h3>Native in-feed</h3>
               <dl>
                 <div><dt>Size</dt><dd>1200 × 628 + headline</dd></div>
-                <div><dt>Files</dt><dd>Image + headline (≤ 70 chars) + brand name</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-native">300 KB</span></dd></div>
-                <div class="dl-wide"><dt>Placement</dt><dd>Within homepage and section story lists</dd></div>
+                <div><dt>Placement</dt><dd>Within homepage and section story lists</dd></div>
               </dl>
             </div>
-            <a class="btn btn-primary btn-sm spec-cta" href="#contact" data-track="formats-cta-desktop">Plan a display campaign <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-primary btn-sm spec-cta" href="#contact" data-track="formats-cta-desktop">Plan a campaign <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
         
         <div class="dev dev-mobile">
           <fieldset class="fmt-list">
-            <legend class="fmt-legend">Pick a format here or tap a slot on the page</legend>
-            <input type="radio" name="fmt-mobile" id="f-m-banner" value="m-banner" checked><label for="f-m-banner"><span class="fmt-name">Mobile top banner</span><span class="fmt-size">320 × 100</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-interstitial" value="m-interstitial"><label for="f-m-interstitial"><span class="fmt-name">Mobile interstitial</span><span class="fmt-size">320 × 480</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-mrec" value="m-mrec"><label for="f-m-mrec"><span class="fmt-name">Mobile medium rectangle</span><span class="fmt-size">300 × 250</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-scroll" value="m-scroll"><label for="f-m-scroll"><span class="fmt-name">Scroll reveal</span><span class="fmt-size">320 × 480</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-native" value="m-native"><label for="f-m-native"><span class="fmt-name">Native in-feed</span><span class="fmt-size">Native</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-sticky" value="m-sticky"><label for="f-m-sticky"><span class="fmt-name">Sticky anchor</span><span class="fmt-size">320 × 50</span></label>
+            <legend class="fmt-legend">Tap a format or an ad slot</legend>
+            <input type="radio" name="fmt-mobile" id="f-m-banner" value="m-banner" checked><label for="f-m-banner"><span class="fmt-name">Mobile top banner</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-interstitial" value="m-interstitial"><label for="f-m-interstitial"><span class="fmt-name">Mobile interstitial</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-mrec" value="m-mrec"><label for="f-m-mrec"><span class="fmt-name">Mobile medium rectangle</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-scroll" value="m-scroll"><label for="f-m-scroll"><span class="fmt-name">Scroll reveal</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-native" value="m-native"><label for="f-m-native"><span class="fmt-name">Native in-feed</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-sticky" value="m-sticky"><label for="f-m-sticky"><span class="fmt-name">Sticky anchor</span></label>
           </fieldset>
           
           <div class="mock mock-mobile" aria-hidden="true">
@@ -1304,57 +1285,45 @@ tbody th { font-weight: 600; }
               <h3>Mobile top banner</h3>
               <dl>
                 <div><dt>Size</dt><dd>320 × 100 / 320 × 50</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-banner">80 KB</span></dd></div>
-                <div class="dl-wide"><dt>Placement</dt><dd>Below the header on mobile</dd></div>
+                <div><dt>Placement</dt><dd>Below the header on mobile</dd></div>
               </dl>
             </div>
             <div class="spec spec-m-interstitial">
               <h3>Mobile interstitial</h3>
               <dl>
                 <div><dt>Size</dt><dd>320 × 480</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG, HTML5</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-interstitial">200 KB</span></dd></div>
-                <div class="dl-wide"><dt>Placement</dt><dd>Overlay between page views</dd></div>
+                <div><dt>Placement</dt><dd>Overlay between page views</dd></div>
               </dl>
             </div>
             <div class="spec spec-m-mrec">
               <h3>Mobile medium rectangle</h3>
               <dl>
                 <div><dt>Size</dt><dd>300 × 250</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-mrec">150 KB</span></dd></div>
-                <div class="dl-wide"><dt>Placement</dt><dd>Within articles and section lists</dd></div>
+                <div><dt>Placement</dt><dd>Within articles and section lists</dd></div>
               </dl>
             </div>
             <div class="spec spec-m-scroll">
               <h3>Scroll reveal</h3>
               <dl>
                 <div><dt>Size</dt><dd>320 × 480</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG, HTML5</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-scroll">200 KB</span></dd></div>
-                <div class="dl-wide"><dt>Placement</dt><dd>In-article, mid-story</dd></div>
+                <div><dt>Placement</dt><dd>In-article, mid-story</dd></div>
               </dl>
             </div>
             <div class="spec spec-m-native">
               <h3>Native in-feed</h3>
               <dl>
                 <div><dt>Size</dt><dd>1200 × 628 + headline</dd></div>
-                <div><dt>Files</dt><dd>Image + headline (≤ 70 chars) + brand name</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-native">300 KB</span></dd></div>
-                <div class="dl-wide"><dt>Placement</dt><dd>Within story lists on mobile</dd></div>
+                <div><dt>Placement</dt><dd>Within story lists on mobile</dd></div>
               </dl>
             </div>
             <div class="spec spec-m-sticky">
               <h3>Sticky anchor</h3>
               <dl>
                 <div><dt>Size</dt><dd>320 × 50</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG, GIF</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-sticky">50 KB</span></dd></div>
-                <div class="dl-wide"><dt>Placement</dt><dd>Bottom of screen, all pages</dd></div>
+                <div><dt>Placement</dt><dd>Bottom of screen, all pages</dd></div>
               </dl>
             </div>
-            <a class="btn btn-primary btn-sm spec-cta" href="#contact" data-track="formats-cta-mobile">Plan a display campaign <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-primary btn-sm spec-cta" href="#contact" data-track="formats-cta-mobile">Plan a campaign <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </div>
@@ -1396,10 +1365,9 @@ tbody th { font-weight: 600; }
     </div>
     <div class="wrap section-body branded-grid">
       <div class="branded-copy">
-        <p class="branded-text">DH Brandspot, our branded-content studio, creates clearly labelled stories crafted to editorial standards.</p>
+        <p class="branded-text">Our branded-content studio creates clearly labelled stories, held to editorial standards.</p>
         <ul class="ticks">
-          <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>Sponsored articles, explainers and content series</span></li>
-          <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>Native in-feed placements across the website</span></li>
+          <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>Sponsored articles, explainers and series</span></li>
           <li><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span>Video, photo stories and social amplification</span></li>
         </ul>
         <a class="btn btn-primary" href="#contact" data-track="solution-branded">Brief DH Brandspot <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1490,6 +1458,15 @@ tbody th { font-weight: 600; }
     </div>
   </section>
 
+  <!-- classifieds are booked on a separate site -->
+  <aside class="classifieds" aria-labelledby="classifieds-title">
+    <div class="wrap"><div class="classifieds-inner">
+      <svg class="ico cl-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10v4h4l9 5V5L7 10H3z"/><path d="M19 9a4 4 0 0 1 0 6"/></svg>
+      <p class="cl-text"><strong id="classifieds-title">Looking to place a classified ad?</strong> <span>Book it online on DH Classifieds.</span></p>
+      <a class="btn btn-ghost btn-sm cl-link" href="https://dhclassifieds.com/" data-track="classifieds">Go to DH Classifieds <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div></div>
+  </aside>
+
   <!-- SUPPORTING DETAIL -->
   <section id="faq" class="section faq" aria-labelledby="faq-title">
     
@@ -1515,7 +1492,7 @@ tbody th { font-weight: 600; }
         </details>
         <details class="faq-item">
           <summary>What creative specifications do you accept?</summary>
-          <p>We accept standard IAB sizes in JPG, PNG, GIF and HTML5. See the Ad formats section on this page for sizes and placements; our ad-ops team shares the full specification sheet at booking.</p>
+          <p>Standard IAB sizes in JPG, PNG, GIF and HTML5. Sizes are listed under Ad formats above; ad-ops shares the full spec sheet at booking.</p>
         </details>
       </div>
       <div class="faq-list">
@@ -1530,10 +1507,6 @@ tbody th { font-weight: 600; }
         <details class="faq-item">
           <summary>What reporting will I receive?</summary>
           <p>You&#39;ll get impressions, viewability, clicks and CTR for display, plus reads and time spent for branded content, during the campaign and in a final report.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Can I advertise on Deccan Herald and Prajavani together?</summary>
-          <p>Yes. Combined packages reach Karnataka&#39;s English and Kannada readers in a single plan. Ask our team for details.</p>
         </details>
       </div>
     </div>

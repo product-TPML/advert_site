@@ -182,7 +182,7 @@ function deviceBlock(c, dev, fmts, mock) {
             <legend class="fmt-legend">${t(c.display.hint)}</legend>
             ${fmts
               .map(
-                (f, i) => `<input type="radio" name="fmt-${dev}" id="f-${f.id}" value="${f.id}"${i === 0 ? ' checked' : ''}><label for="f-${f.id}"><span class="fmt-name">${t(f.name)}</span><span class="fmt-size">${esc(f.short || f.size)}</span></label>`
+                (f, i) => `<input type="radio" name="fmt-${dev}" id="f-${f.id}" value="${f.id}"${i === 0 ? ' checked' : ''}><label for="f-${f.id}"><span class="fmt-name">${t(f.name)}</span></label>`
               )
               .join('\n            ')}
           </fieldset>
@@ -194,9 +194,7 @@ function deviceBlock(c, dev, fmts, mock) {
               <h3>${t(f.name)}</h3>
               <dl>
                 <div><dt>${esc(F.labels.size)}</dt><dd>${esc(f.size)}</dd></div>
-                <div><dt>${esc(F.labels.files)}</dt><dd>${t(f.files)}</dd></div>
-                <div><dt>${esc(F.labels.weight)}</dt><dd>${t(f.weight)}</dd></div>
-                <div class="dl-wide"><dt>${esc(F.labels.placement)}</dt><dd>${t(f.placement)}</dd></div>
+                <div><dt>${esc(F.labels.placement)}</dt><dd>${t(f.placement)}</dd></div>
               </dl>
             </div>`
               )
@@ -331,7 +329,7 @@ ${jsonLd(c)}
             <li aria-current="page">${L('breadcrumbPage')}</li>
           </ol>
         </nav>
-        <p class="eyebrow">${t(c.hero.eyebrow)}</p>
+        ${c.hero.eyebrow ? `<p class="eyebrow">${t(c.hero.eyebrow)}</p>` : ''}
         <h1 id="hero-title">${t(c.hero.h1)}</h1>
         <p class="lede">${t(c.hero.lede)}</p>
         <div class="cta-row">
@@ -364,12 +362,13 @@ ${jsonLd(c)}
           .map(
             (s) => `<li class="stat">
           <p class="stat-value">${statValue(s.value)}<span class="stat-unit">${t(s.unit)}</span></p>
-          <p class="stat-label">${t(s.label)}</p>
-          <p class="stat-src">${t(s.source)}</p>
+          <p class="stat-label">${t(s.label)}</p>${s.source ? `
+          <p class="stat-src">${t(s.source)}</p>` : ''}
         </li>`
           )
           .join('\n        ')}
       </ul>
+      ${c.hero.statsSource ? `<p class="stats-src">${t(c.hero.statsSource)}</p>` : ''}
     </div>
   </section>
 
@@ -468,9 +467,6 @@ ${jsonLd(c)}
             <input type="radio" name="device" id="dev-desktop" value="desktop" checked><label for="dev-desktop">${icon('monitor', 'ico ico-sm')} ${esc(c.formats.labels.desktop)}</label>
             <input type="radio" name="device" id="dev-mobile" value="mobile"><label for="dev-mobile">${icon('device', 'ico ico-sm')} ${esc(c.formats.labels.mobile)}</label>
           </fieldset>
-          <ul class="meta-chips">
-            ${c.display.meta.map((m) => `<li>${icon('check', 'ico ico-sm')}<span>${t(m)}</span></li>`).join('\n            ')}
-          </ul>
         </div>
         ${deviceBlock(c, 'desktop', c.formats.desktop, mockDesktop(c, c.formats.desktop))}
         ${deviceBlock(c, 'mobile', c.formats.mobile, mockMobile(c, c.formats.mobile))}
@@ -566,6 +562,15 @@ ${jsonLd(c)}
       </div>
     </div>
   </section>
+
+  <!-- classifieds are booked on a separate site -->
+  <aside class="classifieds" aria-labelledby="classifieds-title">
+    <div class="wrap"><div class="classifieds-inner">
+      ${icon('megaphone', 'ico cl-ico')}
+      <p class="cl-text"><strong id="classifieds-title">${t(c.classifieds.title)}</strong> <span>${t(c.classifieds.text)}</span></p>
+      <a class="btn btn-ghost btn-sm cl-link" href="${esc(c.classifieds.url)}" data-track="classifieds">${t(c.classifieds.link)} ${icon('arrow', 'ico ico-sm')}</a>
+    </div></div>
+  </aside>
 
   <!-- SUPPORTING DETAIL -->
   <section id="faq" class="section faq" aria-labelledby="faq-title">

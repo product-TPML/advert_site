@@ -90,9 +90,8 @@
   ],
 
   "hero": {
-    "eyebrow": "Advertise with us · Digital",
     "h1": "Advertise with Deccan Herald",
-    "lede": "Put your brand in front of an engaged, English-reading audience in Bengaluru and across Karnataka: professionals, decision-makers and families who have trusted Deccan Herald since 1948.",
+    "lede": "Reach engaged English news readers in Bengaluru and across Karnataka, on deccanherald.com.",
     "mediaKitHref": "#contact",
     "quick": {
       "label": "Talk to us directly",
@@ -100,10 +99,11 @@
       "note": "{{ph:reply-time|We reply within one working day.}}"
     },
     "stats": [
-      { "value": "7.3", "unit": "M+", "label": "Monthly unique users", "source": "Source: GA4, November 2026 (website)" },
-      { "value": "16.3", "unit": "M+", "label": "Monthly page views", "source": "Source: GA4, November 2026 (website)" },
-      { "value": "{{years}}", "unit": "", "label": "Years of trusted journalism", "source": "First edition: 17 June 1948" }
-    ]
+      { "value": "7.3", "unit": "M+", "label": "Monthly unique users" },
+      { "value": "16.3", "unit": "M+", "label": "Monthly page views" },
+      { "value": "{{years}}", "unit": "", "label": "Years of trusted journalism" }
+    ],
+    "statsSource": "Users and page views: GA4, November 2026, website."
   },
 
   "why": {
@@ -112,15 +112,15 @@
     "legacy": {
       "title": "A Karnataka institution",
       "items": [
-        { "year": "1948", "text": "First edition rolls off the press in Bengaluru, founded by K. N. Guruswamy" },
-        { "year": "1948", "text": "Sister daily Prajavani launches, making us the state's first bilingual publisher" },
-        { "year": "2023", "text": "Website rebuilt on a modern digital platform" }
+        { "year": "1948", "text": "First edition in Bengaluru, founded by K. N. Guruswamy" },
+        { "year": "1948", "text": "Prajavani launches: Karnataka's first bilingual publisher" },
+        { "year": "2023", "text": "Website rebuilt on a modern platform" }
       ],
       "quote": "People remember brands by the company they keep."
     },
     "audience": {
       "title": "Who you'll reach",
-      "source": "Source: GA4, November 2026, website. Location by share of users, device by share of page views.",
+      "source": "Source: GA4, November 2026. Location by users, device by page views.",
       "blocks": [
         {
           "key": "geo",
@@ -144,14 +144,14 @@
     },
     "platforms": {
       "title": "Where your ad runs",
-      "site": { "name": "deccanherald.com", "note": "Website only, on mobile and desktop" },
+      "site": { "name": "deccanherald.com", "note": "Website only: mobile and desktop" },
       "metrics": [
         { "value": "13.2M", "label": "Visits a month" },
         { "value": "2.1M", "label": "Returning readers" },
         { "value": "1.8", "label": "Visits per reader" },
         { "value": "1 min 17 s", "label": "Average visit" }
       ],
-      "source": "Source: GA4, November 2026, website."
+      "source": "Source: GA4, November 2026."
     },
     "personasTitle": "Audiences brands come to us for:",
     "personas": [
@@ -188,18 +188,16 @@
   "display": {
     "eyebrow": "Display & high-impact",
     "title": "Ad formats that get seen",
-    "meta": ["Direct & programmatic", "City & district targeting", "Section, device & audience"],
-    "hint": "Pick a format here or tap a slot on the page",
-    "cta": "Plan a display campaign"
+    "hint": "Tap a format or an ad slot",
+    "cta": "Plan a campaign"
   },
 
   "branded": {
     "eyebrow": "Branded content · DH Brandspot",
     "title": "Stories your audience will actually read",
-    "text": "DH Brandspot, our branded-content studio, creates clearly labelled stories crafted to editorial standards.",
+    "text": "Our branded-content studio creates clearly labelled stories, held to editorial standards.",
     "points": [
-      "Sponsored articles, explainers and content series",
-      "Native in-feed placements across the website",
+      "Sponsored articles, explainers and series",
       "Video, photo stories and social amplification"
     ],
     "cta": "Brief DH Brandspot",
@@ -283,6 +281,13 @@
     }
   },
 
+  "classifieds": {
+    "title": "Looking to place a classified ad?",
+    "text": "Book it online on DH Classifieds.",
+    "link": "Go to DH Classifieds",
+    "url": "https://dhclassifieds.com/"
+  },
+
   "faq": {
     "eyebrow": "FAQ",
     "title": "Common questions",
@@ -290,11 +295,10 @@
       { "q": "How do I advertise on the Deccan Herald website?", "a": "Share your brief with our team using the contacts or the enquiry form on this page. We'll recommend formats, targeting and a media plan, usually within {{ph:faq-plan-time|two working days}}." },
       { "q": "What is the minimum budget for a digital campaign?", "a": "{{ph:faq-min-budget|Digital campaigns start from ₹X lakh}}. We plan every campaign around your goals and can combine display, high-impact and branded content." },
       { "q": "How much lead time do you need?", "a": "Standard display campaigns can go live within {{ph:faq-lt-display|3–5 working days}} of creative approval. High-impact takeovers and branded content need {{ph:faq-lt-bc|1–2 weeks}}." },
-      { "q": "What creative specifications do you accept?", "a": "We accept standard IAB sizes in JPG, PNG, GIF and HTML5. See the Ad formats section on this page for sizes and placements; our ad-ops team shares the full specification sheet at booking." },
+      { "q": "What creative specifications do you accept?", "a": "Standard IAB sizes in JPG, PNG, GIF and HTML5. Sizes are listed under Ad formats above; ad-ops shares the full spec sheet at booking." },
       { "q": "Can I target only Bengaluru or specific districts of Karnataka?", "a": "Yes. You can target by city, district or state, and also by section, device and audience segment." },
       { "q": "Do you offer programmatic deals?", "a": "Yes. Display inventory is available through programmatic guaranteed and private marketplace deals. Contact our team for deal IDs." },
-      { "q": "What reporting will I receive?", "a": "You'll get impressions, viewability, clicks and CTR for display, plus reads and time spent for branded content, during the campaign and in a final report." },
-      { "q": "Can I advertise on Deccan Herald and Prajavani together?", "a": "Yes. Combined packages reach Karnataka's English and Kannada readers in a single plan. Ask our team for details." }
+      { "q": "What reporting will I receive?", "a": "You'll get impressions, viewability, clicks and CTR for display, plus reads and time spent for branded content, during the campaign and in a final report." }
     ]
   },
 
