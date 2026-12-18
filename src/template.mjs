@@ -195,6 +195,8 @@ function deviceBlock(c, dev, fmts, mock) {
               <dl>
                 <div><dt>${esc(F.labels.size)}</dt><dd>${esc(f.size)}</dd></div>
                 <div><dt>${esc(F.labels.placement)}</dt><dd>${t(f.placement)}</dd></div>
+                <div><dt>${esc(F.labels.files)}</dt><dd>${t(f.files)}</dd></div>
+                <div><dt>${esc(F.labels.weight)}</dt><dd>${t(f.weight)}</dd></div>
               </dl>
             </div>`
               )
