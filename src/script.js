@@ -172,9 +172,6 @@
   /* 6. Format explorer: starts on the Mobile view (set in the markup); the highlight pulse runs only on screen */
   var gallery = document.querySelector('[data-gallery]');
   if (gallery) {
-    // The Mobile/Desktop thumb squashes as it slides, but only once someone uses it (never on page load).
-    var devSwitch = gallery.querySelector('.dev-switch');
-    if (devSwitch) devSwitch.addEventListener('change', function () { devSwitch.classList.add('is-used'); });
     // Tapping a slot in the wireframe selects that format, like tapping it in the list.
     // (Set in code rather than with <label>s, so the radio's spoken name stays clean and focus doesn't jump.)
     gallery.addEventListener('click', function (ev) {
