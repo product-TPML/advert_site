@@ -57,7 +57,7 @@ The preview copy differs from `dist/` in one way: every page says `noindex, nofo
 
 | Step | Section | What's in it |
 |---|---|---|
-| **Hook** | Hero | H1, value line, *Get in touch* and *Media kit*. On the right, a **quick-contact card** (lead contact, Email / Call / Send a brief). Below, a 3-number stat strip with one shared source line. |
+| **Hook** | Hero | H1, value line and *Get in touch* (a *Media kit* button appears once `hero.mediaKitHref` is set). On the right, a **quick-contact card** (lead contact, Email / Call / Send a brief). Below, a 3-number stat strip with one shared source line. |
 | **Proof** | `#why` | Legacy milestones and quote · where your ad runs (the website and its engagement) · audience (geography + device), then persona chips. |
 | | `#work` | One featured case study, plus a 3×2 client-logo grid. |
 | **Offers** | `#formats` | **Display & high-impact**: the interactive ad-format explorer, always open. A Mobile | Desktop switch (Mobile first and selected on load, on every screen size; its thumb glides across as the label colours cross-fade, instant for reduced motion), a format list, a page wireframe that highlights the chosen slot, and a spec card (size, placement, files, max weight) with a full-width *Plan a campaign* button. The spec column is as tall as the wireframe beside it; on phones the card title is hidden visually, since the highlighted chip and slot already name the format. Slots in the wireframe are tappable too: tapping one selects that format, just like the list. The interstitial has no slot to tap, so it is listed second. The full spec table sits in a collapsed row below. |
@@ -157,7 +157,7 @@ The build also flags:
 - `example.com` emails and `00000` phone numbers,
 - placeholder photos and the logo,
 - footer links marked `"verify": true`,
-- the media-kit link while it still points to `#contact`.
+- the media-kit link if it is set to `#contact` or an example.com URL.
 
 Other fields to update in `content/*.json`:
 - **Contacts:** `contact.people[]` takes `name`, `role`, `area`, `email`, `phone` and `photo` (an image URL, ideally square, ≥176×176). **The first person is the hero's quick-contact card**, and their phone number is used by the mobile "Call" button. Set `contact.enquiry.to` to the shared ad-sales inbox; the mobile "Email" button uses it.
@@ -178,7 +178,7 @@ Other fields to update in `content/*.json`:
   - `brandStrong` (the dark legacy card), `brandTint` (light backgrounds) and `barTrack` are derived from the brand colour.
   - If you change `brand`, keep white-on-`brandSolid` at 4.5:1 or above.
 - **Social profiles:** `brand.sameAs` takes official profile URLs for the Organization schema.
-- **Media kit:** `hero.mediaKitHref` takes a PDF URL. Or remove the button in `src/template.mjs` if there is no kit.
+- **Media kit:** there is no kit for now, so the button is hidden. To bring it back, add `"mediaKitHref": "<PDF URL>"` to `hero` in each content file; the label is `ui.mediaKit`.
 
 ---
 

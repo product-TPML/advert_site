@@ -336,7 +336,7 @@ ${jsonLd(c)}
         <p class="lede">${t(c.hero.lede)}</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#contact" data-track="hero-cta">${L('getInTouch')} ${icon('arrow', 'ico ico-sm')}</a>
-          <a class="btn btn-ghost" href="${esc(c.hero.mediaKitHref)}"${/^#|example\.com/.test(c.hero.mediaKitHref) ? ' data-ph="media-kit"' : ''} data-track="media-kit">${icon('download', 'ico ico-sm')} ${L('mediaKit')}</a>
+          ${c.hero.mediaKitHref ? `<a class="btn btn-ghost" href="${esc(c.hero.mediaKitHref)}"${/^#|example\.com/.test(c.hero.mediaKitHref) ? ' data-ph="media-kit"' : ''} data-track="media-kit">${icon('download', 'ico ico-sm')} ${L('mediaKit')}</a>` : ''}
         </div>
       </div>
 
