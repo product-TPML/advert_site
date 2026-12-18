@@ -566,9 +566,9 @@ ${jsonLd(c)}
   <!-- classifieds are booked on a separate site -->
   <aside class="classifieds" aria-labelledby="classifieds-title">
     <div class="wrap"><div class="classifieds-inner">
-      ${icon('megaphone', 'ico cl-ico')}
+      <span class="cl-badge">${icon('newspaper', 'ico')}</span>
       <p class="cl-text"><strong id="classifieds-title">${t(c.classifieds.title)}</strong> <span>${t(c.classifieds.text)}</span></p>
-      <a class="btn btn-ghost btn-sm cl-link" href="${esc(c.classifieds.url)}" data-track="classifieds">${t(c.classifieds.link)} ${icon('arrow', 'ico ico-sm')}</a>
+      <a class="btn btn-light btn-sm cl-link" href="${esc(c.classifieds.url)}" data-track="classifieds">${t(c.classifieds.link)} ${icon('arrow', 'ico ico-sm')}</a>
     </div></div>
   </aside>
 

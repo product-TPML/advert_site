@@ -652,16 +652,19 @@ tbody th { font-weight: 600; }
 .classifieds { background: var(--paper); border-top: 1px solid var(--rule); padding-block: 14px; }
 .classifieds-inner {
   display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap;
-  padding: 12px 16px; border: 1px dashed var(--rule-strong); border-radius: var(--radius); background: var(--surface);
+  padding: 14px 18px; border-radius: var(--radius); background: var(--brand-solid); color: #fff;
 }
-.cl-ico { color: var(--accent); flex: none; }
-.cl-text { margin: 0; flex: 1 1 260px; font-size: .9375rem; color: var(--ink-2); }
-.cl-text strong { color: var(--ink); margin-right: .3em; }
+.cl-badge { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, .16); flex: none; }
+.cl-badge .ico { width: 24px; height: 24px; }
+.cl-text { margin: 0; flex: 1 1 260px; font-size: .9375rem; color: rgba(255, 255, 255, .9); }
+.cl-text strong { color: #fff; margin-right: .3em; }
 .cl-link { flex: none; }
 .classifieds + .section { border-top: 0; }
 @media (max-width: 759px) {
   .classifieds { padding-block: 10px; }
-  .classifieds-inner { padding: 10px 12px; }
+  .classifieds-inner { padding: 12px 14px; }
+  .cl-badge { width: 36px; height: 36px; }
+  .cl-badge .ico { width: 20px; height: 20px; }
   .cl-text { font-size: .875rem; }
 }
 
@@ -1461,9 +1464,9 @@ tbody th { font-weight: 600; }
   <!-- classifieds are booked on a separate site -->
   <aside class="classifieds" aria-labelledby="classifieds-title">
     <div class="wrap"><div class="classifieds-inner">
-      <svg class="ico cl-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10v4h4l9 5V5L7 10H3z"/><path d="M19 9a4 4 0 0 1 0 6"/></svg>
+      <span class="cl-badge"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h14v14a2 2 0 0 1-2 2H4"/><path d="M6 9H2v9a2 2 0 0 0 4 0V4"/><rect x="9.5" y="7" width="7" height="4" rx=".5"/><path d="M9.5 14h7M9.5 17h4.5"/></svg></span>
       <p class="cl-text"><strong id="classifieds-title">Looking to place a classified ad?</strong> <span>Book it online on DH Classifieds.</span></p>
-      <a class="btn btn-ghost btn-sm cl-link" href="https://dhclassifieds.com/" data-track="classifieds">Go to DH Classifieds <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-light btn-sm cl-link" href="https://dhclassifieds.com/" data-track="classifieds">Go to DH Classifieds <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div></div>
   </aside>
 
