@@ -249,7 +249,7 @@
       { "title": "See results", "time": "Live and final reports" }
     ],
     "people": [
-      { "name": "{{ph:contact1-name|Full name}}", "role": "Head – Digital Ad Sales", "area": "National brands & agencies", "email": "name.one@example.com", "phone": "+91 00000 00001", "photo": "" },
+      { "name": "{{ph:contact1-name|Full name}}", "role": "Head – Digital Business", "area": "National brands & agencies", "email": "name.one@example.com", "phone": "+91 00000 00001", "photo": "" },
       { "name": "{{ph:contact2-name|Full name}}", "role": "Senior Manager", "area": "Bengaluru & Karnataka advertisers", "email": "name.two@example.com", "phone": "+91 00000 00002", "photo": "" },
       { "name": "{{ph:contact3-name|Full name}}", "role": "Lead – DH Brandspot", "area": "Branded content & partnerships", "email": "name.three@example.com", "phone": "+91 00000 00003", "photo": "" }
     ],
