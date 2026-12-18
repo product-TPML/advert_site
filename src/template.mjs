@@ -466,12 +466,13 @@ ${jsonLd(c)}
         <div class="fx-controls">
           <fieldset class="dev-switch">
             <legend class="sr-only">${esc(c.formats.labels.device)}</legend>
-            <input type="radio" name="device" id="dev-desktop" value="desktop" checked><label for="dev-desktop">${icon('monitor', 'ico ico-sm')} ${esc(c.formats.labels.desktop)}</label>
-            <input type="radio" name="device" id="dev-mobile" value="mobile"><label for="dev-mobile">${icon('device', 'ico ico-sm')} ${esc(c.formats.labels.mobile)}</label>
+            <input type="radio" name="device" id="dev-mobile" value="mobile" checked><label for="dev-mobile">${icon('device', 'ico ico-sm')} ${esc(c.formats.labels.mobile)}</label>
+            <input type="radio" name="device" id="dev-desktop" value="desktop"><label for="dev-desktop">${icon('monitor', 'ico ico-sm')} ${esc(c.formats.labels.desktop)}</label>
+            <span class="dev-thumb" aria-hidden="true"></span>
           </fieldset>
         </div>
-        ${deviceBlock(c, 'desktop', c.formats.desktop, mockDesktop(c, c.formats.desktop))}
         ${deviceBlock(c, 'mobile', c.formats.mobile, mockMobile(c, c.formats.mobile))}
+        ${deviceBlock(c, 'desktop', c.formats.desktop, mockDesktop(c, c.formats.desktop))}
       </div>
       <details class="all-specs">
         <summary>${icon('layers', 'ico ico-sm')} ${esc(c.formats.labels.allSpecs)}</summary>

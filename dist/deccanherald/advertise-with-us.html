@@ -389,10 +389,27 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    ========================================================= */
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .fx-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 14px; }
-.dev-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: 3px; }
+/* Mobile | Desktop switch: two equal halves and a dark thumb that slides between them, squashing on the way */
+.dev-switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: 3px; }
 .dev-switch input, .fmt-list input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.dev-switch label { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: .9375rem; color: var(--ink-2); transition: background-color .2s, color .2s; }
-.dev-switch input:checked + label { background: var(--ink); color: #fff; }
+.dev-switch label { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 7px 16px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: .9375rem; color: var(--ink-2); transition: color .25s; }
+.dev-switch input:checked + label { color: #fff; }
+.dev-thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--ink); pointer-events: none; }
+#dev-desktop:checked ~ .dev-thumb { transform: translateX(100%); }
+.dev-switch.is-used #dev-mobile:checked ~ .dev-thumb { animation: thumb-to-left .42s var(--ease); }
+.dev-switch.is-used #dev-desktop:checked ~ .dev-thumb { animation: thumb-to-right .42s var(--ease); }
+@keyframes thumb-to-right {
+  0% { transform: translateX(0) scale(1, 1); }
+  40% { transform: translateX(45%) scale(1.22, .78); }
+  75% { transform: translateX(104%) scale(.94, 1.06); }
+  100% { transform: translateX(100%) scale(1, 1); }
+}
+@keyframes thumb-to-left {
+  0% { transform: translateX(100%) scale(1, 1); }
+  40% { transform: translateX(55%) scale(1.22, .78); }
+  75% { transform: translateX(-4%) scale(.94, 1.06); }
+  100% { transform: translateX(0) scale(1, 1); }
+}
 .dev-switch input:focus-visible + label, .fmt-list input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .dev { display: grid; grid-template-columns: 230px minmax(0, 1fr) 270px; gap: 20px; align-items: start; }
@@ -478,7 +495,7 @@ tbody th { font-weight: 600; }
 .mock-desktop .z-overlay { inset: auto; top: 50%; left: 50%; width: 52%; aspect-ratio: 4 / 3; transform: translate(-50%, -50%); }
 .mock-mobile { display: flex; justify-content: center; padding: 18px 12px; }
 .phone {
-  position: relative; width: min(250px, 90%); aspect-ratio: 9 / 18.5; overflow: hidden;
+  position: relative; width: min(250px, 90%, calc((100svh - var(--header-h) - var(--bar-h) - 2 * var(--sec-pad) - 190px) * 9 / 18.5)); aspect-ratio: 9 / 18.5; overflow: hidden;
   background: #fff; border: 9px solid #1D1C1A; border-radius: 32px; padding: 12px 10px 0;
   display: flex; flex-direction: column; gap: 2cqw;
   container-type: inline-size;
@@ -1171,9 +1188,96 @@ tbody th { font-weight: 600; }
         <div class="fx-controls">
           <fieldset class="dev-switch">
             <legend class="sr-only">Device</legend>
-            <input type="radio" name="device" id="dev-desktop" value="desktop" checked><label for="dev-desktop"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Desktop</label>
-            <input type="radio" name="device" id="dev-mobile" value="mobile"><label for="dev-mobile"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg> Mobile</label>
+            <input type="radio" name="device" id="dev-mobile" value="mobile" checked><label for="dev-mobile"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg> Mobile</label>
+            <input type="radio" name="device" id="dev-desktop" value="desktop"><label for="dev-desktop"><svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Desktop</label>
+            <span class="dev-thumb" aria-hidden="true"></span>
           </fieldset>
+        </div>
+        
+        <div class="dev dev-mobile">
+          <fieldset class="fmt-list">
+            <legend class="fmt-legend">Tap a format or an ad slot</legend>
+            <input type="radio" name="fmt-mobile" id="f-m-banner" value="m-banner" checked><label for="f-m-banner"><span class="fmt-name">Mobile top banner</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-interstitial" value="m-interstitial"><label for="f-m-interstitial"><span class="fmt-name">Mobile interstitial</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-mrec" value="m-mrec"><label for="f-m-mrec"><span class="fmt-name">Mobile medium rectangle</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-scroll" value="m-scroll"><label for="f-m-scroll"><span class="fmt-name">Scroll reveal</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-native" value="m-native"><label for="f-m-native"><span class="fmt-name">Native in-feed</span></label>
+            <input type="radio" name="fmt-mobile" id="f-m-sticky" value="m-sticky"><label for="f-m-sticky"><span class="fmt-name">Sticky anchor</span></label>
+          </fieldset>
+          
+          <div class="mock mock-mobile" aria-hidden="true">
+            <div class="phone">
+              <div class="m-nav"><span class="m-logo">DH</span></div>
+              <div class="z z-m-banner " data-pick="f-m-banner"><span class="z-tag">320 × 100</span></div>
+              <div class="m-h"></div><div class="m-h m-short"></div>
+              <div class="m-img"></div>
+              <div class="m-lines"><i></i><i></i><i></i></div>
+              <div class="z z-m-mrec " data-pick="f-m-mrec"><span class="z-tag">300 × 250</span></div>
+              <div class="m-lines"><i></i><i></i></div>
+              <div class="z z-m-scroll " data-pick="f-m-scroll"><span class="z-tag">320 × 480</span></div>
+              <div class="m-lines"><i></i></div>
+              <div class="z z-m-native z-card" data-pick="f-m-native"><span class="z-tag">Native</span></div>
+              <div class="z z-m-sticky z-sticky" data-pick="f-m-sticky"><span class="z-tag">320 × 50</span></div>
+              <div class="z z-m-interstitial z-overlay"><span class="z-tag">320 × 480</span></div>
+            </div>
+          </div>
+          <div class="fmt-specs" aria-live="polite">
+            <div class="spec spec-m-banner">
+              <h3>Mobile top banner</h3>
+              <dl>
+                <div><dt>Size</dt><dd>320 × 100 / 320 × 50</dd></div>
+                <div><dt>Placement</dt><dd>Below the header on mobile</dd></div>
+                <div><dt>Files</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
+                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-banner">80 KB</span></dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-m-interstitial">
+              <h3>Mobile interstitial</h3>
+              <dl>
+                <div><dt>Size</dt><dd>320 × 480</dd></div>
+                <div><dt>Placement</dt><dd>Overlay between page views</dd></div>
+                <div><dt>Files</dt><dd>JPG, PNG, HTML5</dd></div>
+                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-interstitial">200 KB</span></dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-m-mrec">
+              <h3>Mobile medium rectangle</h3>
+              <dl>
+                <div><dt>Size</dt><dd>300 × 250</dd></div>
+                <div><dt>Placement</dt><dd>Within articles and section lists</dd></div>
+                <div><dt>Files</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
+                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-mrec">150 KB</span></dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-m-scroll">
+              <h3>Scroll reveal</h3>
+              <dl>
+                <div><dt>Size</dt><dd>320 × 480</dd></div>
+                <div><dt>Placement</dt><dd>In-article, mid-story</dd></div>
+                <div><dt>Files</dt><dd>JPG, PNG, HTML5</dd></div>
+                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-scroll">200 KB</span></dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-m-native">
+              <h3>Native in-feed</h3>
+              <dl>
+                <div><dt>Size</dt><dd>1200 × 628 + headline</dd></div>
+                <div><dt>Placement</dt><dd>Within story lists on mobile</dd></div>
+                <div><dt>Files</dt><dd>Image + headline (≤ 70 chars) + brand name</dd></div>
+                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-native">300 KB</span></dd></div>
+              </dl>
+            </div>
+            <div class="spec spec-m-sticky">
+              <h3>Sticky anchor</h3>
+              <dl>
+                <div><dt>Size</dt><dd>320 × 50</dd></div>
+                <div><dt>Placement</dt><dd>Bottom of screen, all pages</dd></div>
+                <div><dt>Files</dt><dd>JPG, PNG, GIF</dd></div>
+                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-sticky">50 KB</span></dd></div>
+              </dl>
+            </div>
+            <a class="btn btn-primary btn-sm spec-cta" href="#contact" data-track="formats-cta-mobile">Plan a campaign <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
         </div>
         
         <div class="dev dev-desktop">
@@ -1277,92 +1381,6 @@ tbody th { font-weight: 600; }
               </dl>
             </div>
             <a class="btn btn-primary btn-sm spec-cta" href="#contact" data-track="formats-cta-desktop">Plan a campaign <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-        </div>
-        
-        <div class="dev dev-mobile">
-          <fieldset class="fmt-list">
-            <legend class="fmt-legend">Tap a format or an ad slot</legend>
-            <input type="radio" name="fmt-mobile" id="f-m-banner" value="m-banner" checked><label for="f-m-banner"><span class="fmt-name">Mobile top banner</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-interstitial" value="m-interstitial"><label for="f-m-interstitial"><span class="fmt-name">Mobile interstitial</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-mrec" value="m-mrec"><label for="f-m-mrec"><span class="fmt-name">Mobile medium rectangle</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-scroll" value="m-scroll"><label for="f-m-scroll"><span class="fmt-name">Scroll reveal</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-native" value="m-native"><label for="f-m-native"><span class="fmt-name">Native in-feed</span></label>
-            <input type="radio" name="fmt-mobile" id="f-m-sticky" value="m-sticky"><label for="f-m-sticky"><span class="fmt-name">Sticky anchor</span></label>
-          </fieldset>
-          
-          <div class="mock mock-mobile" aria-hidden="true">
-            <div class="phone">
-              <div class="m-nav"><span class="m-logo">DH</span></div>
-              <div class="z z-m-banner " data-pick="f-m-banner"><span class="z-tag">320 × 100</span></div>
-              <div class="m-h"></div><div class="m-h m-short"></div>
-              <div class="m-img"></div>
-              <div class="m-lines"><i></i><i></i><i></i></div>
-              <div class="z z-m-mrec " data-pick="f-m-mrec"><span class="z-tag">300 × 250</span></div>
-              <div class="m-lines"><i></i><i></i></div>
-              <div class="z z-m-scroll " data-pick="f-m-scroll"><span class="z-tag">320 × 480</span></div>
-              <div class="m-lines"><i></i></div>
-              <div class="z z-m-native z-card" data-pick="f-m-native"><span class="z-tag">Native</span></div>
-              <div class="z z-m-sticky z-sticky" data-pick="f-m-sticky"><span class="z-tag">320 × 50</span></div>
-              <div class="z z-m-interstitial z-overlay"><span class="z-tag">320 × 480</span></div>
-            </div>
-          </div>
-          <div class="fmt-specs" aria-live="polite">
-            <div class="spec spec-m-banner">
-              <h3>Mobile top banner</h3>
-              <dl>
-                <div><dt>Size</dt><dd>320 × 100 / 320 × 50</dd></div>
-                <div><dt>Placement</dt><dd>Below the header on mobile</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-banner">80 KB</span></dd></div>
-              </dl>
-            </div>
-            <div class="spec spec-m-interstitial">
-              <h3>Mobile interstitial</h3>
-              <dl>
-                <div><dt>Size</dt><dd>320 × 480</dd></div>
-                <div><dt>Placement</dt><dd>Overlay between page views</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG, HTML5</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-interstitial">200 KB</span></dd></div>
-              </dl>
-            </div>
-            <div class="spec spec-m-mrec">
-              <h3>Mobile medium rectangle</h3>
-              <dl>
-                <div><dt>Size</dt><dd>300 × 250</dd></div>
-                <div><dt>Placement</dt><dd>Within articles and section lists</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG, GIF, HTML5</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-mrec">150 KB</span></dd></div>
-              </dl>
-            </div>
-            <div class="spec spec-m-scroll">
-              <h3>Scroll reveal</h3>
-              <dl>
-                <div><dt>Size</dt><dd>320 × 480</dd></div>
-                <div><dt>Placement</dt><dd>In-article, mid-story</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG, HTML5</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-scroll">200 KB</span></dd></div>
-              </dl>
-            </div>
-            <div class="spec spec-m-native">
-              <h3>Native in-feed</h3>
-              <dl>
-                <div><dt>Size</dt><dd>1200 × 628 + headline</dd></div>
-                <div><dt>Placement</dt><dd>Within story lists on mobile</dd></div>
-                <div><dt>Files</dt><dd>Image + headline (≤ 70 chars) + brand name</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-native">300 KB</span></dd></div>
-              </dl>
-            </div>
-            <div class="spec spec-m-sticky">
-              <h3>Sticky anchor</h3>
-              <dl>
-                <div><dt>Size</dt><dd>320 × 50</dd></div>
-                <div><dt>Placement</dt><dd>Bottom of screen, all pages</dd></div>
-                <div><dt>Files</dt><dd>JPG, PNG, GIF</dd></div>
-                <div><dt>Max weight</dt><dd><span class="ph" data-ph="w-m-sticky">50 KB</span></dd></div>
-              </dl>
-            </div>
-            <a class="btn btn-primary btn-sm spec-cta" href="#contact" data-track="formats-cta-mobile">Plan a campaign <svg class="ico ico-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </div>
@@ -1752,13 +1770,12 @@ tbody th { font-weight: 600; }
         window.addEventListener('resize', markRegion, { passive: true });
   }
 
-  /* 6. Format explorer: phones start on the mobile view; the highlight pulse runs only on screen */
+  /* 6. Format explorer: starts on the Mobile view (set in the markup); the highlight pulse runs only on screen */
   var gallery = document.querySelector('[data-gallery]');
   if (gallery) {
-    if (window.innerWidth < 760) {
-      var mob = document.getElementById('dev-mobile');
-      if (mob) mob.checked = true;
-    }
+    // The Mobile/Desktop thumb squashes as it slides, but only once someone uses it (never on page load).
+    var devSwitch = gallery.querySelector('.dev-switch');
+    if (devSwitch) devSwitch.addEventListener('change', function () { devSwitch.classList.add('is-used'); });
     // Tapping a slot in the wireframe selects that format, like tapping it in the list.
     // (Set in code rather than with <label>s, so the radio's spoken name stays clean and focus doesn't jump.)
     gallery.addEventListener('click', function (ev) {

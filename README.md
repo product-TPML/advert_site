@@ -60,7 +60,7 @@ The preview copy differs from `dist/` in one way: every page says `noindex, nofo
 | **Hook** | Hero | H1, value line, *Get in touch* and *Media kit*. On the right, a **quick-contact card** (lead contact, Email / Call / Send a brief). Below, a 3-number stat strip with one shared source line. |
 | **Proof** | `#why` | Legacy milestones and quote · where your ad runs (the website and its engagement) · audience (geography + device), then persona chips. |
 | | `#work` | One featured case study, plus a 3×2 client-logo grid. |
-| **Offers** | `#formats` | **Display & high-impact**: the interactive ad-format explorer, always open. Desktop/Mobile switch, a format list, a page wireframe that highlights the chosen slot, and a spec card (size, placement, files, max weight) with a full-width *Plan a campaign* button. The spec column is as tall as the wireframe beside it; on phones the card title is hidden visually, since the highlighted chip and slot already name the format. Slots in the wireframe are tappable too: tapping one selects that format, just like the list. The interstitial has no slot to tap, so it is listed second. The full spec table sits in a collapsed row below. |
+| **Offers** | `#formats` | **Display & high-impact**: the interactive ad-format explorer, always open. A Mobile | Desktop switch (Mobile first and selected on load, on every screen size; its thumb squashes as it slides, skipped for reduced motion), a format list, a page wireframe that highlights the chosen slot, and a spec card (size, placement, files, max weight) with a full-width *Plan a campaign* button. The spec column is as tall as the wireframe beside it; on phones the card title is hidden visually, since the highlighted chip and slot already name the format. Slots in the wireframe are tappable too: tapping one selects that format, just like the list. The interstitial has no slot to tap, so it is listed second. The full spec table sits in a collapsed row below. |
 | | `#branded` | **Branded content** (DH Brandspot / PV's studio): short pitch, 2 points, and a story-feed wireframe with a highlighted card labelled "Featured". |
 | **Contact** | `#contact` | A 4-step "what happens next" row, 3 contact cards, and the brief form (name, company, interest, optional budget, message). |
 | Supporting | classifieds banner | A one-line banner sending classified advertisers to [DH Classifieds](https://dhclassifieds.com/). |
@@ -70,7 +70,7 @@ The preview copy differs from `dist/` in one way: every page says `noindex, nofo
 - The header shows the logo and *Get in touch* only. It **slides away while you scroll down and comes back on a small scroll up**; the sticky section bar moves up and down with it.
 - The quick-contact card is replaced by a **sticky Call · Email · Send a brief bar**, which hides while Contact is on screen.
 - The "why us" cards (with dots) and the format chips **swipe sideways**. The three hero stats fit side by side.
-- The format explorer starts on the Mobile view, with the phone wireframe next to its spec card. When a format is chosen (in the row or by tapping the phone), the row slides sideways so that format is in view. The page itself never moves.
+- The format explorer starts on the Mobile view (on desktop too), with the phone wireframe next to its spec card. When a format is chosen (in the row or by tapping the phone), the row slides sideways so that format is in view. The page itself never moves.
 
 **Smoothness:**
 - On phones nothing uses backdrop blur.
